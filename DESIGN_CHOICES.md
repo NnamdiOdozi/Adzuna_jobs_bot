@@ -773,3 +773,10 @@ compilation and real archived-week inventory were checked locally. Missing
 Thursday evidence correctly marks the inventory incomplete. Runtime Copilot
 authentication, report publication and ntfy delivery require the first deployed
 manual run and are not established by these offline checks.
+
+The initial deployed dispatch 46468771272 failed before execution because the
+compiled conclusion job requires issues:write, absent from the caller. The
+caller now grants that permission to the reusable workflow; the inference job
+retains read-only permissions. Code checks now include a skipped weekly-call
+permission contract, causing GitHub to validate the nested graph without paid
+inference. Compilation alone did not catch this caller/callee mismatch.

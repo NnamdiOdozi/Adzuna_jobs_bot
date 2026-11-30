@@ -53,6 +53,8 @@ jobs:
     permissions:
       contents: read
       actions: read
+      # Required by gh-aw's conclusion job; the inference job remains read-only.
+      issues: write
     uses: ./.github/workflows/weekly-review-agent.lock.yml
     with:
       source_run_id: ${{ github.run_id }}
