@@ -1,3 +1,5 @@
+"""Check weekly evidence inventories and permitted proposal paths offline."""
+
 import hashlib
 import json
 import tempfile
@@ -6,11 +8,20 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
-from jobs_bot.weekly_review import check_outcome, collect, markdown, patch_paths, week_start
+from jobs_bot.weekly_review import (
+    check_outcome,
+    collect,
+    markdown,
+    patch_paths,
+    week_start,
+)
 
 
 class WeeklyReviewTests(unittest.TestCase):
+    """Validate review dates and incomplete archived evidence."""
+
     def test_preceding_completed_week_for_each_day(self):
+        """Verify preceding completed week for each day."""
         for day in range(23, 30):
             with self.subTest(day=day):
                 expected = date(2026, 11, 16) if day < 28 else date(2026, 11, 23)
@@ -19,6 +30,7 @@ class WeeklyReviewTests(unittest.TestCase):
 
     @patch("jobs_bot.weekly_review._source_policies")
     def test_missing_days_and_files_are_incomplete(self, policies):
+        """Verify missing days and files are incomplete."""
         policies.return_value = {
             "config.toml": "[candidate]\nprofile = 'example'",
             "prompts/jev_suitability.json": "{}",
@@ -40,13 +52,15 @@ class WeeklyReviewTests(unittest.TestCase):
             result = collect(root, date(2026, 11, 28))
         self.assertFalse(result["complete"])
         self.assertIn(
-            "manifest file missing: absent.json", result["days"]["2026-11-23"][0]["errors"]
+            "manifest file missing: absent.json",
+            result["days"]["2026-11-23"][0]["errors"],
         )
         self.assertIn("review incomplete", markdown(result))
         self.assertIn("No archived daily runs found", markdown(result))
 
     @patch("jobs_bot.weekly_review._source_policies")
     def test_integrity_and_all_attempts_are_reported(self, policies):
+        """Verify integrity and all attempts are reported."""
         policies.return_value = {
             "config.toml": "[candidate]\nprofile = 'example'",
             "prompts/jev_suitability.json": "{}",
@@ -75,7 +89,9 @@ class WeeklyReviewTests(unittest.TestCase):
                             "source_local_time": "2026-11-23T06:30:00+00:00",
                             "source_commit": "a" * 40,
                             "sha256": {
-                                "job-candidates/a.json": hashlib.sha256(b"wrong").hexdigest()
+                                "job-candidates/a.json": hashlib.sha256(
+                                    b"wrong"
+                                ).hexdigest()
                             },
                         }
                     )
@@ -92,6 +108,7 @@ class WeeklyReviewTests(unittest.TestCase):
 
     @patch("jobs_bot.weekly_review._source_policies")
     def test_complete_week_and_unavailable_historical_salary_policy(self, policies):
+        """Verify complete week and unavailable historical salary policy."""
         policies.return_value = {
             "config.toml": "[jev]\nsalary_policy_path = 'prompts/jev_salary.json'",
             "prompts/jev_suitability.json": "{}",
@@ -136,20 +153,30 @@ class WeeklyReviewTests(unittest.TestCase):
             result = collect(root, date(2026, 11, 28))
         self.assertFalse(result["complete"])
         self.assertIn(
-            "source salary policy unavailable", result["days"]["2026-11-23"][0]["errors"]
+            "source salary policy unavailable",
+            result["days"]["2026-11-23"][0]["errors"],
         )
 
 
 def _diff(path, extra=""):
-    return f"diff --git a/{path} b/{path}\n{extra}--- a/{path}\n+++ b/{path}\n@@ -1 +1 @@\n-a\n+b\n"
+    return (
+        f"diff --git a/{path} b/{path}\n{extra}"
+        f"--- a/{path}\n+++ b/{path}\n@@ -1 +1 @@\n-a\n+b\n"
+    )
 
 
 class PatchValidationTests(unittest.TestCase):
+    """Keep proposed changes inside the reviewed publication boundary."""
+
     def test_allowed_paths(self):
+        """Verify allowed paths."""
         patch = _diff("prompts/jev_salary.json") + _diff("tests/test_new.py")
-        self.assertEqual(patch_paths(patch), ["prompts/jev_salary.json", "tests/test_new.py"])
+        self.assertEqual(
+            patch_paths(patch), ["prompts/jev_salary.json", "tests/test_new.py"]
+        )
 
     def test_rejected_paths_and_changes(self):
+        """Verify rejected paths and changes."""
         for path in (
             ".github/workflows/daily-jobs.yml",
             "state/delivery.json",
@@ -171,9 +198,34 @@ class PatchValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             patch_paths(_diff("config.toml") + "x" * 70_000)
 
+    def test_actual_apply_headers_cannot_target_a_different_file(self):
+        """Reject patches whose declared safe path hides a protected actual target."""
+        patch = _diff("config.toml").replace(
+            "--- a/config.toml\n+++ b/config.toml",
+            "--- a/.github/workflows/weekly-review.yml\n"
+            "+++ b/.github/workflows/weekly-review.yml",
+        )
+        with self.assertRaisesRegex(ValueError, "do not match"):
+            patch_paths(patch)
+        for text in (
+            "--- a/config.toml\n+++ b/config.toml\n",
+            "diff --git a/config.toml b/config.toml\n",
+        ):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                patch_paths(text)
+
+    def test_new_regular_file_headers_are_supported(self):
+        """Permit a new regression test while checking its actual destination."""
+        patch = _diff("tests/test_new.py", "new file mode 100644\n")
+        patch = patch.replace("--- a/tests/test_new.py", "--- /dev/null")
+        self.assertEqual(patch_paths(patch), ["tests/test_new.py"])
+
     def test_outcome_rules(self):
+        """Verify outcome rules."""
         patch = _diff("config.toml")
-        self.assertEqual(check_outcome("Material findings: yes\n", patch), ["config.toml"])
+        self.assertEqual(
+            check_outcome("Material findings: yes\n", patch), ["config.toml"]
+        )
         self.assertEqual(check_outcome("Material findings: no\n", ""), [])
         for review, text in (
             ("Material findings: yes\n", ""),

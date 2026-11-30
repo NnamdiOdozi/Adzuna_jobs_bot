@@ -108,8 +108,8 @@ establish inbox delivery, and the archive inventory cannot prove that no run
 went unarchived. Agent, inventory or publication failures appear on the Actions
 run and trigger one Ntfy alert naming the failed stage and linking the run;
 success sends no notification. GitHub must allow Actions to create pull
-requests. The review does not call Adzuna, JSearch or Jev, send email, or
-modify prompts, code or delivery history.
+requests. The review does not call Adzuna, JSearch, Exa or Jev, send email, or
+change daily delivery history. Proposed source edits remain unmerged for your review.
 
 Add these **repository Actions secrets** (Settings → Secrets and variables →
 Actions); they are separate from the Cloudflare Worker's secrets:
@@ -124,6 +124,6 @@ If the Ntfy secrets are missing, the alert job fails visibly instead of
 sending. Notification delivery is unverified until you test it. The workflow
 cannot be dispatched until it exists on the default branch. After merging, run
 **Actions → Weekly job quality review → Run workflow** on the default branch,
-confirm the agent job authenticates, a report-only PR opens, and that a
-deliberate failure test (for example temporarily removing `COPILOT_GITHUB_TOKEN`)
+confirm the agent job authenticates, a report/proposed-change PR opens, and that a
+deliberate failure test (use a separate controlled test, not removal of a working credential)
 produces an Ntfy alert.

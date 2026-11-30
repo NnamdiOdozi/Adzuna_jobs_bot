@@ -1,4 +1,10 @@
-"""Inventory the preceding London Monday–Friday's archived daily evidence."""
+"""Prepare weekly review evidence and validate the agent's proposed patch.
+
+The scheduled/manual workflow runs this command before Copilot to inventory
+archives and historical policies. Separate verification/publication jobs use
+``--check-outcome`` to restrict which files an agent proposal can change.
+This module neither runs inference nor changes daily delivery history.
+"""
 
 import argparse
 import hashlib
@@ -9,7 +15,6 @@ import tomllib
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
-
 
 POLICIES = ("config.toml", "prompts/jev_suitability.json", "prompts/jev_salary.json")
 REPORT_FILES = (
@@ -74,7 +79,9 @@ def collect(root, today):
         errors = []
         manifest_path = folder / "manifest.json"
         if not manifest_path.is_file():
-            days[day].append({"directory": relative, "errors": ["manifest.json missing"]})
+            days[day].append(
+                {"directory": relative, "errors": ["manifest.json missing"]}
+            )
             continue
         try:
             manifest = _read_json(manifest_path)
@@ -243,14 +250,37 @@ def patch_paths(patch):
     if _REJECTED_PATCH_LINES.search(patch):
         raise ValueError("Patch contains a rename, delete, mode or binary change")
     paths = []
+    headers, in_hunk, new_file = 0, False, False
     for line in patch.splitlines():
         if line.startswith("diff --git "):
+            if paths and headers != 2:
+                raise ValueError("Patch file headers missing")
             match = re.fullmatch(r"diff --git a/(\S+) b/(\S+)", line)
             if not match or match[1] != match[2]:
                 raise ValueError("Unsupported patch header")
             paths.append(match[1])
-        elif line.startswith(("--- ", "+++ ")) and ".." in line.split("\t")[0]:
-            raise ValueError("Path traversal in patch")
+            headers, in_hunk, new_file = 0, False, False
+        elif not in_hunk and line == "new file mode 100644":
+            new_file = True
+        elif line.startswith("@@"):
+            if headers != 2:
+                raise ValueError("Patch file headers missing before hunk")
+            in_hunk = True
+        elif not in_hunk and line.startswith(("--- ", "+++ ")):
+            # Git applies these headers, not just the diff --git path above.
+            # Require exact agreement before any proposal reaches publication.
+            if not paths or headers >= 2:
+                raise ValueError("Unexpected patch file header")
+            expected = (
+                ("--- /dev/null" if new_file else f"--- a/{paths[-1]}")
+                if headers == 0
+                else f"+++ b/{paths[-1]}"
+            )
+            if line != expected:
+                raise ValueError("Patch file headers do not match declared path")
+            headers += 1
+    if paths and headers != 2:
+        raise ValueError("Patch file headers missing")
     if len(paths) > MAX_PATCH_FILES or len(set(paths)) != len(paths):
         raise ValueError("Too many or repeated patch files")
     for path in paths:
@@ -268,13 +298,18 @@ def check_outcome(review, patch):
     if found[0] == "yes" and not paths:
         raise ValueError("Material findings require a proposed change; none supplied")
     if found[0] == "no" and paths:
-        raise ValueError("A change was proposed although no material finding was declared")
+        raise ValueError(
+            "A change was proposed although no material finding was declared"
+        )
     return paths
 
 
 def main():
+    """Build the inventory or check a proposed report/patch outcome."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check-outcome", nargs=2, metavar=("REVIEW", "PATCH"), type=Path)
+    parser.add_argument(
+        "--check-outcome", nargs=2, metavar=("REVIEW", "PATCH"), type=Path
+    )
     parser.add_argument("--today", type=date.fromisoformat)
     parser.add_argument("--output", type=Path, default=Path("artifacts/weekly"))
     args = parser.parse_args()
