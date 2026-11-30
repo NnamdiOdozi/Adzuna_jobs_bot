@@ -171,3 +171,11 @@ and explanations of their relevance. Independent verification compares them
 with the original inventory artifact before publishing. Missing or unsupported
 acknowledgements block publication. This proves source linkage, not comprehension;
 the owner still judges whether the proposed changes apply the lessons sensibly.
+
+Weekly artifact downloads automatically retry once after 20 seconds, configured
+under `[transfer]` in `config.weekly-review.toml`. This only repeats the file
+transfer, not Copilot inference. A second failure stops the stage and uses the
+existing failure-alert job. Missing/expired artifacts and permission failures
+will usually still fail on retry; the retry is intended for temporary connection
+failures such as GitHub's observed ECONNRESET. Inference, tests and publication
+are not automatically repeated, avoiding duplicate paid reviews or pull requests.

@@ -105,3 +105,17 @@ jobs:
         run: |
           gh aw compile agentic-ranking weekly-review-agent --strict
           git diff --exit-code -- .github/workflows/agentic-ranking.lock.yml .github/workflows/weekly-review-agent.lock.yml .github/aw/actions-lock.json
+
+      - name: Save a small artifact for the weekly transfer smoke check
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: weekly-transfer-smoke
+          path: config.weekly-review.toml
+          retention-days: 1
+      - name: Exercise the weekly artifact transfer wrapper without inference
+        uses: ./.github/actions/download-weekly-artifact
+        with:
+          name: weekly-transfer-smoke
+          path: ${{ runner.temp }}/weekly-transfer-smoke
+      - name: Verify the transferred file matches
+        run: cmp config.weekly-review.toml "$RUNNER_TEMP/weekly-transfer-smoke/config.weekly-review.toml"

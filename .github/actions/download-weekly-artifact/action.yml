@@ -1,0 +1,48 @@
+name: Download weekly evidence with one retry
+description: Retry a failed artifact transfer once without repeating Copilot inference.
+inputs:
+  name:
+    description: Artifact name
+    required: true
+  path:
+    description: Local destination
+    required: true
+  run-id:
+    description: Source workflow run, or this run when omitted
+    required: false
+  github-token:
+    description: Token needed only for an explicit cross-run download
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Download saved evidence
+      id: first
+      continue-on-error: true
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        run-id: ${{ inputs.run-id || github.run_id }}
+        github-token: ${{ inputs.github-token }}
+    - name: Wait before retrying the failed transfer
+      if: ${{ steps.first.outcome == 'failure' }}
+      shell: bash
+      run: |
+        python3 - <<'PY'
+        import time, tomllib
+        from pathlib import Path
+        seconds = tomllib.loads(Path('config.weekly-review.toml').read_text())['transfer']['retry_wait_seconds']
+        if type(seconds) is not int or not 0 < seconds <= 60:
+            raise ValueError('Artifact retry wait must be 1–60 seconds')
+        print(f'Artifact download failed; retrying once after {seconds} seconds.')
+        time.sleep(seconds)
+        PY
+    - name: Retry saved evidence download, failing visibly if unavailable
+      if: ${{ steps.first.outcome == 'failure' }}
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        run-id: ${{ inputs.run-id || github.run_id }}
+        github-token: ${{ inputs.github-token }}

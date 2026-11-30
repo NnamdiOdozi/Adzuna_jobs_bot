@@ -42,7 +42,7 @@ jobs:
   agent:
     timeout-minutes: 15
 steps:
-  - uses: actions/download-artifact@v4
+  - uses: ./.github/actions/download-weekly-artifact
     with:
       name: weekly-inventory
       run-id: ${{ inputs.source_run_id }}

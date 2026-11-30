@@ -17,3 +17,7 @@ max_advert_chars = 12000
 lessons = "docs/WEEKLY_REVIEW_LESSONS.md"
 cases = "docs/weekly_review_cases.json"
 reviews_directory = "reports/weekly"
+
+[transfer]
+# One retry is allowed after a failed artifact download, without rerunning inference.
+retry_wait_seconds = 20

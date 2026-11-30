@@ -840,3 +840,17 @@ whitespace on both source and quote, preserving words, case and punctuation.
 The regression test uses a wrapped source and unwrapped quote; fabricated words
 remain rejected. Reusing the saved draft avoids another model call. The review
 correctly identified already-resolved recommendations and proposed no code edits.
+
+### 2026-11-30 — Artifact transfer recovery
+
+The quotation fix passed against the saved draft. The first verification retry
+then failed before checking it because GitHub's inventory-artifact connection
+reset (ECONNRESET). A second failed-jobs-only retry passed verification without
+repeating Copilot. Weekly downloads now share a small composite action allowing
+one retry after a configured 20-second wait. Final failure still fails the job
+and invokes its existing alert. Code checks exercise a real upload/download of
+the nonsecret weekly settings file and compare its contents, without inference
+or provider calls. This verifies normal transfer wiring, not a guaranteed live
+recovery from every GitHub outage. Uploads, inference and PR publication retain
+their existing failure handling; no blanket rerun can duplicate model spending
+or PR creation.
