@@ -116,9 +116,12 @@ def _salary_line(job):
         period = (
             "per year" if detail.get("period") == "YEAR" else "pay period not stated"
         )
-        return (
-            f"Salary: {amount} {detail['currency']} ({period}; extracted from advert)"
+        source = (
+            "third-party estimate"
+            if detail.get("source") == "third_party_estimate"
+            else "extracted from advert"
         )
+        return f"Salary: {amount} {detail['currency']} ({period}; {source})"
     return (
         f"Salary: {job.get('salary_min', 'not supplied')} to "
         f"{job.get('salary_max', 'not supplied')} {job.get('salary_currency', 'GBP')}"

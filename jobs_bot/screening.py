@@ -60,7 +60,7 @@ def screen_jobs(jobs, settings, provider):
 def salary_details(job, assessment):
     """Attach copied advert pay and Jev's category without estimating a salary.
 
-    Only interpret explicit salary phrases when Jev found current base pay.
+    Copy explicit employer pay or a supplied estimate when Jev found usable pay.
     Unknown or commission-only pay stays null. Numeric provider fields remain
     untouched; these separate fields show exactly what the extra check added.
     """
@@ -78,15 +78,30 @@ def salary_details(job, assessment):
     if category == "unknown":
         return result
     number = r"\d[\d,]*(?:\.\d+)?[kK]?"
-    match = re.search(
-        rf"salary(?:\s+(?:ranging from|of|is))?\s*:?\s*"
-        rf"(?P<upper>up to\s+)?(?:£|GBP\s*)\s*(?P<first>{number})"
-        rf"(?:\s*(?:to|[-–—])\s*(?:£|GBP\s*)?\s*(?P<last>{number}))?",
-        job.get("description", ""),
-        re.IGNORECASE,
+    prefix = (
+        r"(?P<predicted>predicted\s+|estimated\s+)?salary"
+        r"(?:\s+(?:ranging from|of|is))?\s*:?\s*(?:between\s+)?"
+        r"(?P<upper>up to\s+)?"
     )
-    if not match:
+    patterns = (
+        prefix + rf"(?:£|GBP\s*)\s*(?P<first>{number})"
+        rf"(?:\s*(?:to|[-–—])\s*(?:£|GBP\s*)?\s*(?P<last>{number}))?",
+        prefix + rf"(?P<first>{number})"
+        rf"(?:\s*(?:to|[-–—])\s*(?P<last>{number}))?\s*(?:£|GBP\b)",
+    )
+    text = job.get("description", "")
+    matches = []
+    for pattern in patterns:
+        for candidate in re.finditer(pattern, text, re.I):
+            suffix = text[candidate.end() : candidate.end() + 35].split("\n")[0]
+            predicted = bool(candidate["predicted"]) or bool(
+                re.search(r"\best\.|\bestimated\b|\bpredicted\b", suffix, re.I)
+            )
+            matches.append((predicted, candidate))
+    if not matches:
         return result
+    # Employer-stated pay takes precedence even if an estimate appears first.
+    predicted, match = min(matches, key=lambda pair: (pair[0], pair[1].start()))
 
     def amount(value):
         multiplier = 1000 if value.lower().endswith("k") else 1
@@ -102,7 +117,7 @@ def salary_details(job, assessment):
         period="YEAR"
         if re.search(r"annual|per annum|per year|p\.a\.", context, re.I)
         else None,
-        source="advert_description",
+        source="third_party_estimate" if predicted else "advert_description",
         evidence=match.group(0),
     )
     return result

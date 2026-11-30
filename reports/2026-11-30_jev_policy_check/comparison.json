@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Private Bank and Wealth Management Graduate Programme 2027 Jersey",
+    "before": {
+      "suitability": "strong_fit",
+      "salary_category": "within_cap",
+      "selected": true
+    },
+    "after": {
+      "suitability": "unlikely_fit",
+      "salary_category": "within_cap",
+      "selected": false
+    }
+  },
+  {
+    "title": "Commercial Finance Graduate: 2-Year Rotational Programme",
+    "before": {
+      "suitability": "strong_fit",
+      "salary_category": "above_cap",
+      "selected": false
+    },
+    "after": {
+      "suitability": "strong_fit",
+      "salary_category": "above_cap",
+      "selected": false
+    }
+  },
+  {
+    "title": "Future Finance Graduate Programme",
+    "before": {
+      "suitability": "strong_fit",
+      "salary_category": "within_cap",
+      "selected": true
+    },
+    "after": {
+      "suitability": "insufficient_information",
+      "salary_category": "within_cap",
+      "selected": false
+    }
+  },
+  {
+    "title": "Investment Internship",
+    "before": {
+      "suitability": "strong_fit",
+      "salary_category": "within_cap",
+      "selected": true
+    },
+    "after": {
+      "suitability": "insufficient_information",
+      "salary_category": "within_cap",
+      "selected": false
+    }
+  },
+  {
+    "title": "Accounts Payable Administrator",
+    "before": {
+      "suitability": "possible_fit",
+      "salary_category": "unknown",
+      "selected": true
+    },
+    "after": {
+      "suitability": "unlikely_fit",
+      "salary_category": "unknown",
+      "selected": false
+    }
+  },
+  {
+    "title": "Graduate Business Administrator",
+    "before": {
+      "suitability": "possible_fit",
+      "salary_category": "within_cap",
+      "selected": true
+    },
+    "after": {
+      "suitability": "insufficient_information",
+      "salary_category": "within_cap",
+      "selected": false
+    }
+  },
+  {
+    "title": "Graduate Finance Assistant",
+    "before": {
+      "suitability": "strong_fit",
+      "salary_category": "within_cap",
+      "selected": true
+    },
+    "after": {
+      "suitability": "strong_fit",
+      "salary_category": "within_cap",
+      "selected": true
+    }
+  }
+]

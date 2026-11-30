@@ -1,0 +1,262 @@
+{
+  "status": "success",
+  "selected_ids": [
+    "jsearch:Z0UyakZLb2JIa09BVzNOaUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZblZqTnpOVU1HVTRkR3BoTm5GWGJtczNXalY1YkVwcFZFTnBVRU5YWkdFdE9WQnlYMmwzVFhOM01HRkZaM2RKUjI1U04xaHlaV05GWm14dU5FSlRiMWRrVjA5WVFXWlhVMUpxZWtaTVJsQjZPVk50YVRWQ1F6TXhTMVJqTVV4eGJEaFNiV3g0YkVoU1RXaFpWa2t6U1Vkc1UxaFJXbVpqVkU5MWRGSlhPV0Y2UkV4NVNVSVNGMHhvWjA1aE9GTTNUbVJ4VkhObFRWQXlaWFZJTWxGckdpSkJTRTR3UlRkR04yTnhObWhhYTBORVVEQXdUbWRMTURsM1pVMDRjV2d3WTNWbjpkNGQ0YTJiYg",
+    "jsearch:Ry1BbkpjQ19KZWxkR3RzZkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVkoyWDA5WWNFMW1OVXBvY2tWZmVEQjFia3RCUVVKaWRUVm9XbVJEYW1aYU9ITjFRMGt6TmxaMllqWkRlSEpzYTBaYWIzVjZUblpPV0VjeVowWnlieTFHVW1sdlpFUmxlRmRGWmpCa2VGbENVVmhRTlVSUlFtOXlZamR5YVhNMFRqaEpaemxuZHkxa1IxRktOMUozTWxGTlRtSnZialJ0U0dkSFJuZHhUMHhrWkhoMWJHNFNGMmxsVFVoaE9WTm5URTE1WVhCMFVWQTFTa2RZTFZGakdpSkJTRTR3UlRkSVVFTmZaR2c0VVRsellrSkljMHQzTVc4eWVscGtabDlCZDNwUjo0YTZjZGE0NA",
+    "jsearch:X1RsOFY3ZnlaazA1NTdyRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbDl5TFVGWVUyVjZkV2ROZWsxVWVUSlNZbTF0YVY5R0xVVjZPSFoxYXpnMVEyNWpVVFZVV1MxRVExTjFkVlpwYWpScU5GQjFhVVIyUVhwSmIxQjZTSFYyY0VvNVVrSlNjVjlyT1hZMFFrZEpaQzEyVVVoNmJVeHFORXg0ZGpaWlJuWXhVSGszVWw4M2JuRTNPVUZvYzBwUVFXMUVkM0pWVGtoc1J6Vk5OblpNUnpOUE5GUVNGM0Y1VFVwaExXbHZTa296VW5kamMxQXpMWEpLYVVFNEdpSkJTRTR3UlRkRlQxTnhXbmhWYm1OSVZrcEhNMjFQVFhWdVVVRTFlRnBpVDJkMzowZmU0NTdlOA",
+    "jsearch:MnpjVkI1bnRWSkZtMl9FX0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFY1VGsxQmRVMVNNVzU2Y1c0MVJYQlpUMEYwZVRjeFpGRnFTblZoZFZoclNXUnNVVk5MVFd4a2RtRXRja0phUVdoTFFYWmpiVU56WmkxdFFYTkRZbTVaUzAxYWNUTnJPRTgwU1MxRVYza3RXWEI2VDNOSFZFMVdhMUJTVm0xMmMwbElOR3hGT1ZwTVlUbERNMGRWVFd0bE9YWnNSalZxZFVSek9HeENORGxwWHpSUldGa1NGMHg0WjA1aE5ISlVUamw1WjI1bGMxQTFjMTh6TFVFNEdpSkJTRTR3UlRkRk4xcFdkVFpIVDE5RU5tZ3dkemxJTmtSc1QyWlBTRTlRTW01bjowMzk2MGVmYw",
+    "jsearch:NFh5cHRHOTZ1ODc4Tnh2b0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV1pzWmtWVFFtcE1OV3RTZG1aa01XbHlWR3R5TmpWVkxTMVVZbVZLY2xsck1YTm9XbXBsWjAxcVFUaGhYMEp2Ukc1UWEyVlZkRkU0VmtZekxUaGFaR0YzTUd0TmFFcGtibEJQTkdGSVNtRkRiVkpTWDJGeU0zVnVSbVZqUm10U1psVnZNVzFQVmpsWlowNWhUamREYmtNMFFqVkljazAwTjIxeVJtMW9YMng1UjNJeGNtSVNGM0Y1VFVwaExXbHZTa296VW5kamMxQXpMWEpLYVVFNEdpSkJTRTR3UlRkR2JXcE1VazVKUld4Q1VYUm1OVUZHZW5oYVZWOURNekpsTm1WbjpkNmQzMTBmMQ",
+    "jsearch:ZkpfcHBjajktMzVramhPQkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFF5U0dKa05XSnJjM2xHY25SbFdtdHhRVXRPV0U5ek5sOVhVa1kzYUhJeVVGVTBXRGt0UzJRd1pqVm1ibVJxV0hSVVVGUlpkakZ4WTB0QmRsUkZUSE5TVHpGNlRVUTNablI0TjFOT1FWZ3RUWEJwVDBST2MwbFdSWEJrYWpKWmNWSTVVek5IUTB4WE1EbHNlVWhDWkhGTWExZHZjVlIyTmxGM2RIUjZka0k1WlRSNGJsOFNGMjlKUVVkaE4zcEtUVGt0TkcxTVVWQjJOV0pMZFZGbkdpSkJTRTR3UlRkRlEzaFRjMXAwVjFWMFlVeExkVVoyWlhkdFNUZG1ORUZTUzBGMzoyMTllZGUzNw"
+  ],
+  "receipt": {
+    "model": "jev-1.14.0",
+    "calls": 1,
+    "attempted_calls": 1,
+    "assessments": [
+      {
+        "id": "jsearch:ZkpfcHBjajktMzVramhPQkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFF5U0dKa05XSnJjM2xHY25SbFdtdHhRVXRPV0U5ek5sOVhVa1kzYUhJeVVGVTBXRGt0UzJRd1pqVm1ibVJxV0hSVVVGUlpkakZ4WTB0QmRsUkZUSE5TVHpGNlRVUTNablI0TjFOT1FWZ3RUWEJwVDBST2MwbFdSWEJrYWpKWmNWSTVVek5IUTB4WE1EbHNlVWhDWkhGTWExZHZjVlIyTmxGM2RIUjZka0k1WlRSNGJsOFNGMjlKUVVkaE4zcEtUVGt0TkcxTVVWQjJOV0pMZFZGbkdpSkJTRTR3UlRkRlEzaFRjMXAwVjFWMFlVeExkVVoyWlhkdFNUZG1ORUZTUzBGMzoyMTllZGUzNw",
+        "suitability": "strong_fit",
+        "probabilities": {
+          "strong_fit": 0.44,
+          "possible_fit": 0.09,
+          "unlikely_fit": 0.33,
+          "insufficient_information": 0.14
+        },
+        "salary_category": "within_cap",
+        "salary_probabilities": {
+          "above_cap": 0.01,
+          "within_cap": 0.64,
+          "crosses_cap": 0.03,
+          "unknown": 0.32
+        },
+        "salary_assessment": {
+          "category": "within_cap",
+          "probabilities": {
+            "above_cap": 0.01,
+            "within_cap": 0.64,
+            "crosses_cap": 0.03,
+            "unknown": 0.32
+          },
+          "min": null,
+          "max": null,
+          "currency": null,
+          "period": null,
+          "source": "not_established",
+          "evidence": null
+        }
+      },
+      {
+        "id": "jsearch:dzNJdDNsRGlPYUlDZDRBckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWHBSTld0SFpYZHZjM2RFV2xKM05UTkZSV3gzWW1kV1ZIRnpkVkl3TXpKamJITTFaRGxvWkhFM2RGaE1ZV1JZV1VOWGFqVmtWM0Z2YlVoWmQxTllhaTExUW1OclRFeFliMlpIWm05ZlV6WnBXa2RCWkY5RVh6Tk9UekYwYkhGdGJrZFZURWgwUlZOc2J6SnRaVjh3VURGTlVFbDBXVFV5VFdjdE9FSTFkSGxyVms1dmVXd1NGMHg1T0VaaE5XcHNRMlJ5VVRWT2IxQjZUVXQzYlVFMEdpSkJTRTR3UlRkRmQwMW5NMlY1ZW5CbVpuaGFiRmhGVUVKbmRVRk1OMUZKZVdKUjoxMWU3ZjY2NA",
+        "suitability": "strong_fit",
+        "probabilities": {
+          "strong_fit": 0.54,
+          "possible_fit": 0.19,
+          "unlikely_fit": 0.06,
+          "insufficient_information": 0.21
+        },
+        "salary_category": "above_cap",
+        "salary_probabilities": {
+          "above_cap": 0.52,
+          "within_cap": 0.0,
+          "crosses_cap": 0.0,
+          "unknown": 0.48
+        },
+        "salary_assessment": {
+          "category": "above_cap",
+          "probabilities": {
+            "above_cap": 0.52,
+            "within_cap": 0.0,
+            "crosses_cap": 0.0,
+            "unknown": 0.48
+          },
+          "min": 63000.0,
+          "max": 77000.0,
+          "currency": "GBP",
+          "period": "YEAR",
+          "source": "third_party_estimate",
+          "evidence": "predicted salary is between 63000 - 77000 \u00a3"
+        }
+      },
+      {
+        "id": "jsearch:X1RsOFY3ZnlaazA1NTdyRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbDl5TFVGWVUyVjZkV2ROZWsxVWVUSlNZbTF0YVY5R0xVVjZPSFoxYXpnMVEyNWpVVFZVV1MxRVExTjFkVlpwYWpScU5GQjFhVVIyUVhwSmIxQjZTSFYyY0VvNVVrSlNjVjlyT1hZMFFrZEpaQzEyVVVoNmJVeHFORXg0ZGpaWlJuWXhVSGszVWw4M2JuRTNPVUZvYzBwUVFXMUVkM0pWVGtoc1J6Vk5OblpNUnpOUE5GUVNGM0Y1VFVwaExXbHZTa296VW5kamMxQXpMWEpLYVVFNEdpSkJTRTR3UlRkRlQxTnhXbmhWYm1OSVZrcEhNMjFQVFhWdVVVRTFlRnBpVDJkMzowZmU0NTdlOA",
+        "suitability": "strong_fit",
+        "probabilities": {
+          "strong_fit": 0.66,
+          "possible_fit": 0.04,
+          "unlikely_fit": 0.0,
+          "insufficient_information": 0.3
+        },
+        "salary_category": "within_cap",
+        "salary_probabilities": {
+          "above_cap": 0.0,
+          "within_cap": 0.99,
+          "crosses_cap": 0.0,
+          "unknown": 0.01
+        },
+        "salary_assessment": {
+          "category": "within_cap",
+          "probabilities": {
+            "above_cap": 0.0,
+            "within_cap": 0.99,
+            "crosses_cap": 0.0,
+            "unknown": 0.01
+          },
+          "min": null,
+          "max": null,
+          "currency": null,
+          "period": null,
+          "source": "not_established",
+          "evidence": null
+        }
+      },
+      {
+        "id": "jsearch:NFh5cHRHOTZ1ODc4Tnh2b0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV1pzWmtWVFFtcE1OV3RTZG1aa01XbHlWR3R5TmpWVkxTMVVZbVZLY2xsck1YTm9XbXBsWjAxcVFUaGhYMEp2Ukc1UWEyVlZkRkU0VmtZekxUaGFaR0YzTUd0TmFFcGtibEJQTkdGSVNtRkRiVkpTWDJGeU0zVnVSbVZqUm10U1psVnZNVzFQVmpsWlowNWhUamREYmtNMFFqVkljazAwTjIxeVJtMW9YMng1UjNJeGNtSVNGM0Y1VFVwaExXbHZTa296VW5kamMxQXpMWEpLYVVFNEdpSkJTRTR3UlRkR2JXcE1VazVKUld4Q1VYUm1OVUZHZW5oYVZWOURNekpsTm1WbjpkNmQzMTBmMQ",
+        "suitability": "strong_fit",
+        "probabilities": {
+          "strong_fit": 0.44,
+          "possible_fit": 0.2,
+          "unlikely_fit": 0.04,
+          "insufficient_information": 0.32
+        },
+        "salary_category": "within_cap",
+        "salary_probabilities": {
+          "above_cap": 0.0,
+          "within_cap": 0.98,
+          "crosses_cap": 0.0,
+          "unknown": 0.02
+        },
+        "salary_assessment": {
+          "category": "within_cap",
+          "probabilities": {
+            "above_cap": 0.0,
+            "within_cap": 0.98,
+            "crosses_cap": 0.0,
+            "unknown": 0.02
+          },
+          "min": 28119.0,
+          "max": 28119.0,
+          "currency": "GBP",
+          "period": null,
+          "source": "advert_description",
+          "evidence": "Salary \u00a328119"
+        }
+      },
+      {
+        "id": "jsearch:MnpjVkI1bnRWSkZtMl9FX0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFY1VGsxQmRVMVNNVzU2Y1c0MVJYQlpUMEYwZVRjeFpGRnFTblZoZFZoclNXUnNVVk5MVFd4a2RtRXRja0phUVdoTFFYWmpiVU56WmkxdFFYTkRZbTVaUzAxYWNUTnJPRTgwU1MxRVYza3RXWEI2VDNOSFZFMVdhMUJTVm0xMmMwbElOR3hGT1ZwTVlUbERNMGRWVFd0bE9YWnNSalZxZFVSek9HeENORGxwWHpSUldGa1NGMHg0WjA1aE5ISlVUamw1WjI1bGMxQTFjMTh6TFVFNEdpSkJTRTR3UlRkRk4xcFdkVFpIVDE5RU5tZ3dkemxJTmtSc1QyWlBTRTlRTW01bjowMzk2MGVmYw",
+        "suitability": "possible_fit",
+        "probabilities": {
+          "strong_fit": 0.07,
+          "possible_fit": 0.6,
+          "unlikely_fit": 0.15,
+          "insufficient_information": 0.18
+        },
+        "salary_category": "unknown",
+        "salary_probabilities": {
+          "above_cap": 0.0,
+          "within_cap": 0.0,
+          "crosses_cap": 0.0,
+          "unknown": 1.0
+        },
+        "salary_assessment": {
+          "category": "unknown",
+          "probabilities": {
+            "above_cap": 0.0,
+            "within_cap": 0.0,
+            "crosses_cap": 0.0,
+            "unknown": 1.0
+          },
+          "min": null,
+          "max": null,
+          "currency": null,
+          "period": null,
+          "source": "not_established",
+          "evidence": null
+        }
+      },
+      {
+        "id": "jsearch:Ry1BbkpjQ19KZWxkR3RzZkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVkoyWDA5WWNFMW1OVXBvY2tWZmVEQjFia3RCUVVKaWRUVm9XbVJEYW1aYU9ITjFRMGt6TmxaMllqWkRlSEpzYTBaYWIzVjZUblpPV0VjeVowWnlieTFHVW1sdlpFUmxlRmRGWmpCa2VGbENVVmhRTlVSUlFtOXlZamR5YVhNMFRqaEpaemxuZHkxa1IxRktOMUozTWxGTlRtSnZialJ0U0dkSFJuZHhUMHhrWkhoMWJHNFNGMmxsVFVoaE9WTm5URTE1WVhCMFVWQTFTa2RZTFZGakdpSkJTRTR3UlRkSVVFTmZaR2c0VVRsellrSkljMHQzTVc4eWVscGtabDlCZDNwUjo0YTZjZGE0NA",
+        "suitability": "possible_fit",
+        "probabilities": {
+          "strong_fit": 0.18,
+          "possible_fit": 0.55,
+          "unlikely_fit": 0.03,
+          "insufficient_information": 0.24
+        },
+        "salary_category": "within_cap",
+        "salary_probabilities": {
+          "above_cap": 0.0,
+          "within_cap": 1.0,
+          "crosses_cap": 0.0,
+          "unknown": 0.0
+        },
+        "salary_assessment": {
+          "category": "within_cap",
+          "probabilities": {
+            "above_cap": 0.0,
+            "within_cap": 1.0,
+            "crosses_cap": 0.0,
+            "unknown": 0.0
+          },
+          "min": null,
+          "max": null,
+          "currency": null,
+          "period": null,
+          "source": "not_established",
+          "evidence": null
+        }
+      },
+      {
+        "id": "jsearch:Z0UyakZLb2JIa09BVzNOaUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZblZqTnpOVU1HVTRkR3BoTm5GWGJtczNXalY1YkVwcFZFTnBVRU5YWkdFdE9WQnlYMmwzVFhOM01HRkZaM2RKUjI1U04xaHlaV05GWm14dU5FSlRiMWRrVjA5WVFXWlhVMUpxZWtaTVJsQjZPVk50YVRWQ1F6TXhTMVJqTVV4eGJEaFNiV3g0YkVoU1RXaFpWa2t6U1Vkc1UxaFJXbVpqVkU5MWRGSlhPV0Y2UkV4NVNVSVNGMHhvWjA1aE9GTTNUbVJ4VkhObFRWQXlaWFZJTWxGckdpSkJTRTR3UlRkR04yTnhObWhhYTBORVVEQXdUbWRMTURsM1pVMDRjV2d3WTNWbjpkNGQ0YTJiYg",
+        "suitability": "strong_fit",
+        "probabilities": {
+          "strong_fit": 0.72,
+          "possible_fit": 0.2,
+          "unlikely_fit": 0.0,
+          "insufficient_information": 0.08
+        },
+        "salary_category": "within_cap",
+        "salary_probabilities": {
+          "above_cap": 0.0,
+          "within_cap": 1.0,
+          "crosses_cap": 0.0,
+          "unknown": 0.0
+        },
+        "salary_assessment": {
+          "category": "within_cap",
+          "probabilities": {
+            "above_cap": 0.0,
+            "within_cap": 1.0,
+            "crosses_cap": 0.0,
+            "unknown": 0.0
+          },
+          "min": 29220.0,
+          "max": 29220.0,
+          "currency": "GBP",
+          "period": "YEAR",
+          "source": "advert_description",
+          "evidence": "Salary: \u00a329,220"
+        }
+      }
+    ],
+    "token_usage": {
+      "input_tokens": 27404,
+      "output_tokens": 716
+    },
+    "input_hash": "6c2617f1332518fb39af18f936b5536532ca0d8c591b67614723c1ef2693ffd6",
+    "truncation": [
+      "jsearch:X1RsOFY3ZnlaazA1NTdyRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbDl5TFVGWVUyVjZkV2ROZWsxVWVUSlNZbTF0YVY5R0xVVjZPSFoxYXpnMVEyNWpVVFZVV1MxRVExTjFkVlpwYWpScU5GQjFhVVIyUVhwSmIxQjZTSFYyY0VvNVVrSlNjVjlyT1hZMFFrZEpaQzEyVVVoNmJVeHFORXg0ZGpaWlJuWXhVSGszVWw4M2JuRTNPVUZvYzBwUVFXMUVkM0pWVGtoc1J6Vk5OblpNUnpOUE5GUVNGM0Y1VFVwaExXbHZTa296VW5kamMxQXpMWEpLYVVFNEdpSkJTRTR3UlRkRlQxTnhXbmhWYm1OSVZrcEhNMjFQVFhWdVVVRTFlRnBpVDJkMzowZmU0NTdlOA"
+    ],
+    "batches": [
+      {
+        "vacancies": 7,
+        "questions": 14,
+        "request_bytes": 130039,
+        "description_characters": 49509
+      }
+    ],
+    "salary_exclusions": [
+      "jsearch:dzNJdDNsRGlPYUlDZDRBckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWHBSTld0SFpYZHZjM2RFV2xKM05UTkZSV3gzWW1kV1ZIRnpkVkl3TXpKamJITTFaRGxvWkhFM2RGaE1ZV1JZV1VOWGFqVmtWM0Z2YlVoWmQxTllhaTExUW1OclRFeFliMlpIWm05ZlV6WnBXa2RCWkY5RVh6Tk9UekYwYkhGdGJrZFZURWgwUlZOc2J6SnRaVjh3VURGTlVFbDBXVFV5VFdjdE9FSTFkSGxyVms1dmVXd1NGMHg1T0VaaE5XcHNRMlJ5VVRWT2IxQjZUVXQzYlVFMEdpSkJTRTR3UlRkRmQwMW5NMlY1ZW5CbVpuaGFiRmhGVUVKbmRVRk1OMUZKZVdKUjoxMWU3ZjY2NA"
+    ],
+    "elapsed_seconds": 0.37223850601003505
+  }
+}

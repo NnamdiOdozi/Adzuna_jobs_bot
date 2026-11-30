@@ -1,10 +1,10 @@
 {
-  "question": "Does this advert explicitly state a current annual GBP BASE salary above {cap_gbp}? Use the advert text only. Do not infer pay from job title, seniority or industry. Do not treat commission, OTE, bonuses, later earnings after training, company turnover or benefits as current base salary. Do not annualise hourly/daily pay or convert currencies. If current annual GBP base pay is not stated clearly, answer unknown.",
+  "question": "Does the supplied current annual GBP base salary exceed {cap_gbp}? Prefer employer-stated base pay. If no employer-stated pay is supplied, accept an explicitly provided third-party predicted or estimated salary for this vacancy and apply the same cap. Do not invent a salary from the title, industry or seniority. Ignore pay for related vacancies and unrelated page content. Do not count commission, OTE, bonuses, future earnings, benefits or company turnover as current base pay. Do not annualise hourly/daily pay or convert currencies. If neither usable employer pay nor an explicit estimate is supplied, answer unknown.",
   "criteria": {
-    "above_cap": "An explicit current annual GBP base salary, or the lower end of its range, is strictly above {cap_gbp}.",
-    "within_cap": "An explicit current annual GBP base salary or entire base salary range is at most {cap_gbp}; an explicit upper bound at most the cap also qualifies.",
-    "crosses_cap": "An explicit current annual GBP base salary range starts at or below {cap_gbp} and ends above it. An explicit base-salary upper bound above {cap_gbp}, such as up to \u00a365k, also belongs here even if the lower bound is omitted.",
-    "unknown": "No unambiguous current annual GBP base salary can be determined. Only commission, OTE, future earnings, hourly/daily pay, foreign currency or unrelated amounts are given, or the wording is ambiguous."
+    "above_cap": "The chosen annual GBP salary, or the lower end of its range, is strictly above {cap_gbp}. Choose employer-stated base pay first; use a supplied third-party estimate only when employer pay is absent.",
+    "within_cap": "The chosen annual GBP salary or entire range is at most {cap_gbp}; an explicit upper bound at most the cap also qualifies. Choose employer-stated base pay first; use a supplied third-party estimate only when employer pay is absent.",
+    "crosses_cap": "The chosen annual GBP salary range starts at or below {cap_gbp} and ends above it. An upper bound above the cap, such as up to £65k, also qualifies even without a lower bound. Choose employer-stated base pay first; use a supplied third-party estimate only when employer pay is absent.",
+    "unknown": "Neither employer-stated annual GBP base pay nor a usable supplied third-party estimate is available. Only commission, OTE, future earnings, hourly/daily pay, foreign currency, unrelated amounts or ambiguous pay is given."
   },
   "excluded_labels": [
     "above_cap",
