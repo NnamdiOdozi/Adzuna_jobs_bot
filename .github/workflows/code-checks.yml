@@ -91,5 +91,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh aw compile agentic-ranking --strict
-          git diff --exit-code -- .github/workflows/agentic-ranking.lock.yml .github/aw/actions-lock.json
+          gh aw compile agentic-ranking weekly-review-agent --strict
+          git diff --exit-code -- .github/workflows/agentic-ranking.lock.yml .github/workflows/weekly-review-agent.lock.yml .github/aw/actions-lock.json

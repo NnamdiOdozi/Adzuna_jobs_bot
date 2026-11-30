@@ -82,3 +82,21 @@ The archive is not currently monitored by the Cloudflare delivery watchdog.
 Hashes establish unchanged file contents, not model correctness or job truth.
 Filename restrictions do not guarantee absence of contact information in public
 advert text; raw runner logs and email headers are deliberately excluded.
+
+## Weekly quality review
+
+After the weekly review workflow is merged into the default branch, GitHub
+Actions starts it every Saturday at 02:00 Europe/London. GitHub may delay a
+scheduled start. To run it manually, open **Actions → Weekly job quality
+review → Run workflow**. It reviews the most recently completed Monday–Friday,
+using saved archives and each source commit's configuration, not live searches.
+
+The workflow inventories the evidence, then gives the Copilot agent a 12-minute,
+24-turn limit. A separate publisher opens a pull request changing only the
+dated `reports/weekly/` report; the report requires your approval. Missing or
+invalid evidence is labelled **review incomplete**. Gmail acceptance does not
+establish inbox delivery, and the archive inventory cannot prove that no run
+went unarchived. Agent, inventory or publication failures appear on the Actions
+run; GitHub must allow Actions to create pull requests. The review does not
+call Adzuna, JSearch or Jev, send email, or modify prompts, code or delivery
+history.

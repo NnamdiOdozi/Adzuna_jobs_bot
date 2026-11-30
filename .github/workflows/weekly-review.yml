@@ -1,0 +1,114 @@
+name: Weekly job quality review
+
+on:
+  schedule:
+    - cron: '0 2 * * 6'
+      timezone: Europe/London
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: weekly-job-quality-review
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      monday: ${{ steps.inventory.outputs.monday }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Inventory saved evidence and source policies
+        id: inventory
+        run: |
+          python -m jobs_bot.weekly_review
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path("artifacts/weekly/inventory.json").read_text())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"monday={data['monday']}", file=out)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(Path("artifacts/weekly/inventory.md").read_text())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: weekly-inventory
+          path: artifacts/weekly/
+          if-no-files-found: error
+          retention-days: 30
+
+  review:
+    needs: inventory
+    permissions:
+      contents: read
+      actions: read
+      copilot-requests: write
+    uses: ./.github/workflows/weekly-review-agent.lock.yml
+    with:
+      source_run_id: ${{ github.run_id }}
+
+  publish:
+    needs: [inventory, review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: weekly-inventory
+          path: artifacts/weekly
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: weekly-review-draft
+          path: artifacts/weekly
+      - name: Publish only the dated report for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONDAY: ${{ needs.inventory.outputs.monday }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          date = os.environ["MONDAY"]
+          if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+              raise ValueError("Invalid report date")
+          inventory = Path("artifacts/weekly/inventory.md").read_text(encoding="utf-8")
+          review = Path("artifacts/weekly/review.md").read_text(encoding="utf-8")
+          if not review.strip() or len(review.encode("utf-8")) > 100_000:
+              raise ValueError("Empty or oversized review")
+          output = Path("reports/weekly") / f"{date}.md"
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(inventory + "\n" + review.strip() + "\n", encoding="utf-8")
+          PY
+          branch="weekly-review-${MONDAY}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "reports/weekly/${MONDAY}.md"
+          if git diff --cached --quiet; then
+            echo 'No report change to publish.' >&2
+            exit 1
+          fi
+          git commit -m "Review job evidence for week of ${MONDAY}"
+          git push origin "HEAD:refs/heads/${branch}"
+          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+            --title "Weekly job review: week of ${MONDAY}" \
+            --body "Review the dated report only. Missing evidence is identified in the report. The workflow does not modify prompts, code, history or daily emails."
