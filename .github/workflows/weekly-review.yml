@@ -53,10 +53,11 @@ jobs:
     permissions:
       contents: read
       actions: read
-      copilot-requests: write
     uses: ./.github/workflows/weekly-review-agent.lock.yml
     with:
       source_run_id: ${{ github.run_id }}
+    secrets:
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
 
   publish:
     needs: [inventory, review]
@@ -112,3 +113,34 @@ jobs:
           gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
             --title "Weekly job review: week of ${MONDAY}" \
             --body "Review the dated report only. Missing evidence is identified in the report. The workflow does not modify prompts, code, history or daily emails."
+
+  notify-failure:
+    needs: [inventory, review, publish]
+    if: ${{ always() && (needs.inventory.result == 'failure' || needs.review.result == 'failure' || needs.publish.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Publish failure alert to Ntfy
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          INVENTORY: ${{ needs.inventory.result }}
+          REVIEW: ${{ needs.review.result }}
+          PUBLISH: ${{ needs.publish.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          stage=""
+          [ "$INVENTORY" = failure ] && stage="inventory"
+          [ -z "$stage" ] && [ "$REVIEW" = failure ] && stage="agent"
+          [ -z "$stage" ] && [ "$PUBLISH" = failure ] && stage="publication"
+          if [ -z "$NTFY_URL" ] || [ -z "$NTFY_TOPIC" ]; then
+            echo "::error::Weekly review failed at ${stage} but NTFY_URL/NTFY_TOPIC secrets are not set; no alert sent."
+            exit 1
+          fi
+          case "$NTFY_URL" in https://*) ;; *) echo "::error::NTFY_URL must use HTTPS"; exit 1 ;; esac
+          curl --fail --silent --show-error --max-time 10 --retry 2 \
+            -H "Title: Adzuna jobs bot: weekly review failed" \
+            -H "Priority: high" -H "Tags: warning" \
+            -d "Failed stage: ${stage}. Run: ${RUN_URL}" \
+            "${NTFY_URL%/}/${NTFY_TOPIC}"

@@ -12,7 +12,6 @@ on:
 permissions:
   contents: read
   actions: read
-  copilot-requests: write
 safe-outputs:
   threat-detection: false
   create-issue: false

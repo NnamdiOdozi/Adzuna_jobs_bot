@@ -97,6 +97,24 @@ dated `reports/weekly/` report; the report requires your approval. Missing or
 invalid evidence is labelled **review incomplete**. Gmail acceptance does not
 establish inbox delivery, and the archive inventory cannot prove that no run
 went unarchived. Agent, inventory or publication failures appear on the Actions
-run; GitHub must allow Actions to create pull requests. The review does not
-call Adzuna, JSearch or Jev, send email, or modify prompts, code or delivery
-history.
+run and trigger one Ntfy alert naming the failed stage and linking the run;
+success sends no notification. GitHub must allow Actions to create pull
+requests. The review does not call Adzuna, JSearch or Jev, send email, or
+modify prompts, code or delivery history.
+
+Add these **repository Actions secrets** (Settings → Secrets and variables →
+Actions); they are separate from the Cloudflare Worker's secrets:
+
+| Secret | Purpose |
+|---|---|
+| `COPILOT_GITHUB_TOKEN` | Personal Copilot token for the review agent (the only secret passed to it) |
+| `NTFY_URL` | Ntfy server base address, HTTPS, no topic |
+| `NTFY_TOPIC` | Topic you subscribe to; only the final alert job sees it |
+
+If the Ntfy secrets are missing, the alert job fails visibly instead of
+sending. Notification delivery is unverified until you test it. The workflow
+cannot be dispatched until it exists on the default branch. After merging, run
+**Actions → Weekly job quality review → Run workflow** on the default branch,
+confirm the agent job authenticates, a report-only PR opens, and that a
+deliberate failure test (for example temporarily removing `COPILOT_GITHUB_TOKEN`)
+produces an Ntfy alert.
