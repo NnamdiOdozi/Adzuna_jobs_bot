@@ -21,6 +21,21 @@ REPORT_FILES = (
 )
 
 
+ALLOWED_PATCH_PATHS = (
+    re.compile(r"config\.toml"),
+    re.compile(r"prompts/[A-Za-z0-9_.-]+\.(?:json|md)"),
+    re.compile(r"jobs_bot/(?!weekly_review\.py)[A-Za-z0-9_]+\.py"),
+    re.compile(r"tests/test_(?!weekly_review\.py)[A-Za-z0-9_]+\.py"),
+)
+MAX_PATCH_BYTES = 60_000
+MAX_PATCH_FILES = 12
+_REJECTED_PATCH_LINES = re.compile(
+    r"^(?:rename |copy |deleted file mode|old mode|new mode|similarity index|"
+    r"new file mode 120000|GIT binary patch|Binary files )",
+    re.MULTILINE,
+)
+
+
 def week_start(today):
     """Return Monday of the most recently completed Monday–Friday."""
     days = today.weekday() + (7 if today.weekday() < 5 else 0)
@@ -221,11 +236,54 @@ def markdown(inventory):
     return "\n".join(lines)
 
 
+def patch_paths(patch):
+    """Return changed paths of a proposed patch or raise ValueError if unsafe."""
+    if len(patch.encode("utf-8")) > MAX_PATCH_BYTES:
+        raise ValueError("Patch is oversized")
+    if _REJECTED_PATCH_LINES.search(patch):
+        raise ValueError("Patch contains a rename, delete, mode or binary change")
+    paths = []
+    for line in patch.splitlines():
+        if line.startswith("diff --git "):
+            match = re.fullmatch(r"diff --git a/(\S+) b/(\S+)", line)
+            if not match or match[1] != match[2]:
+                raise ValueError("Unsupported patch header")
+            paths.append(match[1])
+        elif line.startswith(("--- ", "+++ ")) and ".." in line.split("\t")[0]:
+            raise ValueError("Path traversal in patch")
+    if len(paths) > MAX_PATCH_FILES or len(set(paths)) != len(paths):
+        raise ValueError("Too many or repeated patch files")
+    for path in paths:
+        if not any(pattern.fullmatch(path) for pattern in ALLOWED_PATCH_PATHS):
+            raise ValueError(f"Patch path is not allowed: {path}")
+    return paths
+
+
+def check_outcome(review, patch):
+    """Require a declared finding status; material findings need a safe patch."""
+    found = re.findall(r"^Material findings: (yes|no)[ \t]*$", review, re.MULTILINE)
+    if len(found) != 1:
+        raise ValueError("Review must declare exactly one 'Material findings: yes|no'")
+    paths = patch_paths(patch) if patch.strip() else []
+    if found[0] == "yes" and not paths:
+        raise ValueError("Material findings require a proposed change; none supplied")
+    if found[0] == "no" and paths:
+        raise ValueError("A change was proposed although no material finding was declared")
+    return paths
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-outcome", nargs=2, metavar=("REVIEW", "PATCH"), type=Path)
     parser.add_argument("--today", type=date.fromisoformat)
     parser.add_argument("--output", type=Path, default=Path("artifacts/weekly"))
     args = parser.parse_args()
+    if args.check_outcome:
+        review, patch = args.check_outcome
+        patch_text = patch.read_text(encoding="utf-8") if patch.exists() else ""
+        for path in check_outcome(review.read_text(encoding="utf-8"), patch_text):
+            print(path)
+        return
     root = Path.cwd()
     today = args.today or datetime.now(ZoneInfo("Europe/London")).date()
     inventory = collect(root, today)

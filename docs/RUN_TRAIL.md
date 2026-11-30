@@ -92,8 +92,17 @@ review → Run workflow**. It reviews the most recently completed Monday–Frida
 using saved archives and each source commit's configuration, not live searches.
 
 The workflow inventories the evidence, then gives the Copilot agent a 12-minute,
-24-turn limit. A separate publisher opens a pull request changing only the
-dated `reports/weekly/` report; the report requires your approval. Missing or
+24-turn limit. For a material finding the agent also edits
+the working tree; a patch is captured and a credential-free job validates it
+(only `config.toml`, `prompts/`, existing `jobs_bot/*.py` except
+`weekly_review.py`, and `tests/test_*.py`; no renames, deletions, binaries or
+oversized patches) and runs `python -m unittest discover -s tests`. A separate
+publisher then opens a pull request with the dated `reports/weekly/` report plus
+the validated patch. The review must declare `Material findings: yes|no`; a
+material finding with no change, or a change without a finding, fails
+publication and alerts you rather than opening a report-only pull request.
+Proposed fixes are unproven until you review them and Code checks pass. The
+publisher never merges. Missing or
 invalid evidence is labelled **review incomplete**. Gmail acceptance does not
 establish inbox delivery, and the archive inventory cannot prove that no run
 went unarchived. Agent, inventory or publication failures appear on the Actions

@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
-from jobs_bot.weekly_review import collect, markdown, week_start
+from jobs_bot.weekly_review import check_outcome, collect, markdown, patch_paths, week_start
 
 
 class WeeklyReviewTests(unittest.TestCase):
@@ -138,6 +138,51 @@ class WeeklyReviewTests(unittest.TestCase):
         self.assertIn(
             "source salary policy unavailable", result["days"]["2026-11-23"][0]["errors"]
         )
+
+
+def _diff(path, extra=""):
+    return f"diff --git a/{path} b/{path}\n{extra}--- a/{path}\n+++ b/{path}\n@@ -1 +1 @@\n-a\n+b\n"
+
+
+class PatchValidationTests(unittest.TestCase):
+    def test_allowed_paths(self):
+        patch = _diff("prompts/jev_salary.json") + _diff("tests/test_new.py")
+        self.assertEqual(patch_paths(patch), ["prompts/jev_salary.json", "tests/test_new.py"])
+
+    def test_rejected_paths_and_changes(self):
+        for path in (
+            ".github/workflows/daily-jobs.yml",
+            "state/delivery.json",
+            "archive/2026-11-23/manifest.json",
+            ".coverage-check.toml",
+            "jobs_bot/weekly_review.py",
+            "tests/test_weekly_review.py",
+            "jobs_bot/sub/x.py",
+            "../etc/passwd",
+        ):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                patch_paths(_diff(path))
+        with self.assertRaises(ValueError):
+            patch_paths(_diff("config.toml", "deleted file mode 100644\n"))
+        with self.assertRaises(ValueError):
+            patch_paths(_diff("config.toml", "new file mode 120000\n"))
+        with self.assertRaises(ValueError):
+            patch_paths(_diff("config.toml") + _diff("config.toml"))
+        with self.assertRaises(ValueError):
+            patch_paths(_diff("config.toml") + "x" * 70_000)
+
+    def test_outcome_rules(self):
+        patch = _diff("config.toml")
+        self.assertEqual(check_outcome("Material findings: yes\n", patch), ["config.toml"])
+        self.assertEqual(check_outcome("Material findings: no\n", ""), [])
+        for review, text in (
+            ("Material findings: yes\n", ""),
+            ("Material findings: no\n", patch),
+            ("No declaration\n", ""),
+            ("Material findings: yes\nMaterial findings: no\n", patch),
+        ):
+            with self.subTest(review=review), self.assertRaises(ValueError):
+                check_outcome(review, text)
 
 
 if __name__ == "__main__":
