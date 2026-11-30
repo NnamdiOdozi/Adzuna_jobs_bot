@@ -24,12 +24,12 @@
   Findings and limitations are recorded in `docs/WEB_ENRICHMENT.md`.
   No additional paid trial scheduled.
 
-- 2026-11-30 — Source: weekly review PRs #3/#4. Report #3 merged. PR #4 is
-  implementing Saturday/manual Copilot reviews; owner supplied COPILOT_GITHUB_TOKEN.
-  Authentication wiring, failure alerts and end-to-end publication remain unverified.
-  Owner now requires concrete proposed source/prompt diffs and offline tests with
-  substantive recommendations, not only prose. Requested from Copilot on PR #4;
-  trusted publisher must support constrained changes before this is operational.
+- 2026-11-30 — Source: deployed weekly review PR #4 and manual run 46470691476.
+  End-to-end review, independent verification and proposed-change publication
+  succeeded, producing PR #5 for owner review. Remaining: owner explicitly
+  deferred adding GitHub NTFY_URL/NTFY_TOPIC. Out-of-band failure alerts cannot
+  be delivered until those repository secrets are supplied and tested; the
+  Cloudflare settings do not supply them.
 
 - 2026-11-22 21:29 GMT — Source: authorised four-day Jev replay. Revised policy
   removes several weak matches but drops an Accounts Payable Assistant and adds

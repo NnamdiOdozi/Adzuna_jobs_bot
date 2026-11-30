@@ -789,3 +789,9 @@ read-only cat/head/cd command families. The prompt discourages command chains
 and retry loops; the same 24-turn and 12-minute ceilings remain. That run also
 proved the alert route is unconfigured in GitHub (NTFY_URL/NTFY_TOPIC missing);
 Cloudflare secrets are not inherited. This must be supplied by the owner.
+
+Manual run 46470691476 then completed inventory, Copilot review, independent
+patch verification (225 tests) and publication, creating PR #5 with a report,
+prompt proposal and regression test. The proposal was not merged. Reported
+AWF usage was 48.66304 AIC, an estimate rather than the owner's native Copilot
+credit counter. Ntfy delivery remains explicitly deferred by the owner.
