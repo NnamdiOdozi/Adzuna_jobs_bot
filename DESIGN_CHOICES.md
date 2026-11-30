@@ -780,3 +780,12 @@ caller now grants that permission to the reusable workflow; the inference job
 retains read-only permissions. Code checks now include a skipped weekly-call
 permission contract, causing GitHub to validate the nested graph without paid
 inference. Compilation alone did not catch this caller/callee mismatch.
+
+The second deployed run authenticated and made model calls, but Python3 and
+compound shell commands were denied by overly narrow bash tool declarations.
+Repeated attempts consumed its 24-turn limit before producing a review. The
+authored tools now explicitly allow python/python3 argument families and the
+read-only cat/head/cd command families. The prompt discourages command chains
+and retry loops; the same 24-turn and 12-minute ceilings remain. That run also
+proved the alert route is unconfigured in GitHub (NTFY_URL/NTFY_TOPIC missing);
+Cloudflare secrets are not inherited. This must be supplied by the owner.

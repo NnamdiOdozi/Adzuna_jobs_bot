@@ -33,8 +33,11 @@ network:
 tools:
   edit:
   bash:
-    - python
-    - cat
+    - python:*
+    - python3:*
+    - cat:*
+    - head:*
+    - cd:*
 jobs:
   agent:
     timeout-minutes: 15
@@ -70,7 +73,10 @@ selected and rejected vacancies, not just titles: inspect archived candidates,
 assessments, shortlists, email bodies, ranking receipts and manifests for every
 weekday and separately consider failed, preview, test and repeat attempts.
 
-Use Python only to inspect saved JSON and print manageable batches. When source
+Use Python to inspect saved JSON and print manageable batches. Python and
+Python3 argument forms are allowed. Prefer one Python command per operation,
+using repository-relative paths, rather than shell command chains. Do not spend
+turns retrying a denied command: report the exact missing permission and stop. When source
 policies changed, judge each run by its own source policies in the inventory,
 then distinguish changes already present in main from new recommendations.
 Examine experience, languages, specialist qualifications, salary,
