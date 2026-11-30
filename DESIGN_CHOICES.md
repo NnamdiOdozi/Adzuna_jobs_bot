@@ -830,3 +830,13 @@ Live Copilot execution remains to be verified after publication. Existing
 12-minute/24-turn limits and independent patch checks stay in place. Failures
 appear in Actions; Ntfy delivery remains unavailable until the owner supplies
 and tests its separately deferred repository secrets.
+
+### 2026-11-30 — Live quotation-check correction
+
+Run 46511268302 completed inference but verification rejected an accurate
+accepted-lesson quote because Markdown wrapped the sentence across two lines.
+The agent returned the same words on one line. The comparison now normalizes
+whitespace on both source and quote, preserving words, case and punctuation.
+The regression test uses a wrapped source and unwrapped quote; fabricated words
+remain rejected. Reusing the saved draft avoids another model call. The review
+correctly identified already-resolved recommendations and proposed no code edits.

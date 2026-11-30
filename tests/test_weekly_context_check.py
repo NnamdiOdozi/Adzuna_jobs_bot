@@ -17,7 +17,10 @@ class ContextCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             directory = Path(name)
             original = "Protect junior roles and do not assume specialist experience."
-            reading = {"docs/lessons.md": original, "reports/weekly/old.md": original}
+            reading = {
+                "docs/lessons.md": original.replace("and do", "and\n do"),
+                "reports/weekly/old.md": original,
+            }
             digest = hashlib.sha256(b"bundle").hexdigest()
             (directory / "bundle.md").write_text("bundle")
             (directory / "context_manifest.json").write_text(

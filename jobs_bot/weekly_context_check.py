@@ -25,13 +25,15 @@ def check_reading(directory):
             "Acknowledge accepted lessons and every included earlier review"
         )
     minimum = index["settings"]["min_quote_chars"]
+    # Markdown wraps sentences across lines; wrapping does not change the words.
+    # Normalize whitespace on BOTH sides while preserving case and punctuation.
     for path, original in index["required_reading"].items():
         entry = sources[path]
         quote, application = entry.get("quote", ""), entry.get("application", "")
         if (
             not isinstance(quote, str)
             or len(quote.strip()) < minimum
-            or quote not in original
+            or " ".join(quote.split()) not in " ".join(original.split())
         ):
             raise ValueError(f"Missing or unsupported source quotation: {path}")
         if not isinstance(application, str) or len(application.strip()) < minimum:
