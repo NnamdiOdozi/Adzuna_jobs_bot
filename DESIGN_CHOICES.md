@@ -759,3 +759,17 @@ not validated. The owner accepted publishing location and salary changes only.
 The active candidate profile and work-rights wording remain as before; known
 passport/permanent-status facts and further clarification are recorded in
 DEFERRED_WORK.md. Trial policies and receipts are evidence, not active settings.
+
+## 2026-11-30: finish the weekly review before deployment
+
+PR #4 uses the owner's personal Copilot token, passed only to the reusable
+review workflow. A credential-free verification job checks the proposed patch
+and tests before a separate writer opens a pull request. The review never
+merges proposals into daily operation. Final review reproduced a header mismatch
+that let a patch declare config.toml while targeting a workflow; both actual
+file headers now must agree with the declared allowed path. Regression tests
+cover mismatches, missing headers and permitted new test files. Strict gh-aw
+compilation and real archived-week inventory were checked locally. Missing
+Thursday evidence correctly marks the inventory incomplete. Runtime Copilot
+authentication, report publication and ntfy delivery require the first deployed
+manual run and are not established by these offline checks.

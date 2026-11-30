@@ -82,3 +82,48 @@ The archive is not currently monitored by the Cloudflare delivery watchdog.
 Hashes establish unchanged file contents, not model correctness or job truth.
 Filename restrictions do not guarantee absence of contact information in public
 advert text; raw runner logs and email headers are deliberately excluded.
+
+## Weekly quality review
+
+After the weekly review workflow is merged into the default branch, GitHub
+Actions starts it every Saturday at 02:00 Europe/London. GitHub may delay a
+scheduled start. To run it manually, open **Actions → Weekly job quality
+review → Run workflow**. It reviews the most recently completed Monday–Friday,
+using saved archives and each source commit's configuration, not live searches.
+
+The workflow inventories the evidence, then gives the Copilot agent a 12-minute,
+24-turn limit. For a material finding the agent also edits
+the working tree; a patch is captured and a credential-free job validates it
+(only `config.toml`, `prompts/`, existing `jobs_bot/*.py` except
+`weekly_review.py`, and `tests/test_*.py`; no renames, deletions, binaries or
+oversized patches) and runs `python -m unittest discover -s tests`. A separate
+publisher then opens a pull request with the dated `reports/weekly/` report plus
+the validated patch. The review must declare `Material findings: yes|no`; a
+material finding with no change, or a change without a finding, fails
+publication and alerts you rather than opening a report-only pull request.
+Proposed fixes are unproven until you review them and Code checks pass. The
+publisher never merges. Missing or
+invalid evidence is labelled **review incomplete**. Gmail acceptance does not
+establish inbox delivery, and the archive inventory cannot prove that no run
+went unarchived. Agent, inventory or publication failures appear on the Actions
+run and trigger one Ntfy alert naming the failed stage and linking the run;
+success sends no notification. GitHub must allow Actions to create pull
+requests. The review does not call Adzuna, JSearch, Exa or Jev, send email, or
+change daily delivery history. Proposed source edits remain unmerged for your review.
+
+Add these **repository Actions secrets** (Settings → Secrets and variables →
+Actions); they are separate from the Cloudflare Worker's secrets:
+
+| Secret | Purpose |
+|---|---|
+| `COPILOT_GITHUB_TOKEN` | Personal Copilot token for the review agent (the only secret passed to it) |
+| `NTFY_URL` | Ntfy server base address, HTTPS, no topic |
+| `NTFY_TOPIC` | Topic you subscribe to; only the final alert job sees it |
+
+If the Ntfy secrets are missing, the alert job fails visibly instead of
+sending. Notification delivery is unverified until you test it. The workflow
+cannot be dispatched until it exists on the default branch. After merging, run
+**Actions → Weekly job quality review → Run workflow** on the default branch,
+confirm the agent job authenticates, a report/proposed-change PR opens, and that a
+deliberate failure test (use a separate controlled test, not removal of a working credential)
+produces an Ntfy alert.
