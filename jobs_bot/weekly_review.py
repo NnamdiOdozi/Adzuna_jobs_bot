@@ -16,6 +16,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from jobs_bot.weekly_context import prepare_context
+
 POLICIES = ("config.toml", "prompts/jev_suitability.json", "prompts/jev_salary.json")
 REPORT_FILES = (
     "report.json",
@@ -29,8 +31,12 @@ REPORT_FILES = (
 ALLOWED_PATCH_PATHS = (
     re.compile(r"config\.toml"),
     re.compile(r"prompts/[A-Za-z0-9_.-]+\.(?:json|md)"),
-    re.compile(r"jobs_bot/(?!weekly_review\.py)[A-Za-z0-9_]+\.py"),
-    re.compile(r"tests/test_(?!weekly_review\.py)[A-Za-z0-9_]+\.py"),
+    re.compile(
+        r"jobs_bot/(?!weekly_(?:review|context|context_read|context_check)\.py)[A-Za-z0-9_]+\.py"
+    ),
+    re.compile(
+        r"tests/test_(?!weekly_(?:review|context|context_read|context_check)\.py)[A-Za-z0-9_]+\.py"
+    ),
 )
 MAX_PATCH_BYTES = 60_000
 MAX_PATCH_FILES = 12
@@ -327,6 +333,8 @@ def main():
         json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (args.output / "inventory.md").write_text(markdown(inventory), encoding="utf-8")
+    context = prepare_context(root, inventory, args.output)
+    print("Context coverage:", context.get("coverage", "unknown"))
     print(f"Review period: {inventory['monday']} to {inventory['friday']}")
     print("Evidence complete:", inventory["complete"])
 

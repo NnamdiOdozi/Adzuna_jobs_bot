@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "reference": "P01",
+      "title": "French Financial Planning Associate",
+      "status": "accepted",
+      "expected_treatment": "Exclude: the French-language role is incompatible with the known English/Vietnamese language profile.",
+      "evidence_path": "archive/2026-11-23_06-30-45_GMT/job-run-report/candidates.json",
+      "job_id": "5975767292"
+    },
+    {
+      "reference": "P02",
+      "title": "Private Bank and Wealth Management Graduate Programme 2027 Jersey",
+      "status": "accepted",
+      "expected_treatment": "Exclude for workplace: the actual programme is in Jersey even though the provider labels the listing London.",
+      "evidence_path": "archive/2026-11-25_06-30-44_GMT/job-run-report/candidates.json",
+      "job_id": "jsearch:ZkpfcHBjajktMzVramhPQkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFF5U0dKa05XSnJjM2xHY25SbFdtdHhRVXRPV0U5ek5sOVhVa1kzYUhJeVVGVTBXRGt0UzJRd1pqVm1ibVJxV0hSVVVGUlpkakZ4WTB0QmRsUkZUSE5TVHpGNlRVUTNablI0TjFOT1FWZ3RUWEJwVDBST2MwbFdSWEJrYWpKWmNWSTVVek5IUTB4WE1EbHNlVWhDWkhGTWExZHZjVlIyTmxGM2RIUjZka0k1WlRSNGJsOFNGMjlKUVVkaE4zcEtUVGt0TkcxTVVWQjJOV0pMZFZGbkdpSkJTRTR3UlRkRlEzaFRjMXAwVjFWMFlVeExkVVoyWlhkdFNUZG1ORUZTUzBGMzoyMTllZGUzNw"
+    },
+    {
+      "reference": "P03",
+      "title": "Commercial Finance Graduate: 2-Year Rotational Programme",
+      "status": "accepted",
+      "expected_treatment": "Exclude under the £50,000 salary cap: the supplied £63,000–£77,000 estimate is usable when employer pay is absent; do not call it unknown.",
+      "evidence_path": "archive/2026-11-24_06-30-44_GMT/job-run-report/candidates.json",
+      "job_id": "jsearch:dzNJdDNsRGlPYUlDZDRBckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWHBSTld0SFpYZHZjM2RFV2xKM05UTkZSV3gzWW1kV1ZIRnpkVkl3TXpKamJITTFaRGxvWkhFM2RGaE1ZV1JZV1VOWGFqVmtWM0Z2YlVoWmQxTllhaTExUW1OclRFeFliMlpIWm05ZlV6WnBXa2RCWkY5RVh6Tk9UekYwYkhGdGJrZFZURWgwUlZOc2J6SnRaVjh3VURGTlVFbDBXVFV5VFdjdE9FSTFkSGxyVms1dmVXd1NGMHg1T0VaaE5XcHNRMlJ5VVRWT2IxQjZUVXQzYlVFMEdpSkJTRTR3UlRkRmQwMW5NMlY1ZW5CbVpuaGFiRmhGVUVKbmRVRk1OMUZKZVdKUjoxMWU3ZjY2NA"
+    },
+    {
+      "reference": "P04",
+      "title": "Graduate Finance Assistant",
+      "status": "accepted",
+      "expected_treatment": "Preserve as a plausible junior accounting opportunity with training, subject to its actual essential requirements and normal checks.",
+      "evidence_path": "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json",
+      "job_id": "jsearch:OXQxRVY2UUJjN09JSjZVSUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbEUxVWxCa05sZDZOV1pXYmxCWVRFSjJjVE56TlUwMmRXVTNjMkoxVFRkQ1h5MUlhMlo0WlVKWU5EQmpURmR0Vmt3eGVrUnJPR2g2TVdOVE1HOUpjbE52WkdvMFZXeG5UWFJMUlhKeU1VcFhNMUF5Y2xaa2MyMUdjSFUxV1RkWVIzTlNWa1JmTUVGMU9URTNWMHBtZWxSVmFYb3diWGwzWlVKUlptTXhUbUp0Ym1GbU1URVNGMGhTWjA1aE5DMHpSRTVNVW10UVNWQjJjMWRsTkVGdkdpSkJTRTR3UlRkR056WXRRVEphUlRkbmRrTXlOa1ZIT1dsaFZFczJlVXBLTm1abjpkNGQ0YTJiYg"
+    },
+    {
+      "reference": "P05",
+      "title": "Future Finance Graduate Programme",
+      "status": "watch",
+      "expected_treatment": "Do not reject simply because the employer is an insurer. Training supports graduate suitability; full-programme permission/no sponsorship needs current visa facts before an eligibility conclusion.",
+      "evidence_path": "archive/2026-11-27_06-30-44_GMT/job-run-report/candidates.json",
+      "job_id": "jsearch:X1RsOFY3ZnlaazA1NTdyRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbDl5TFVGWVUyVjZkV2ROZWsxVWVUSlNZbTF0YVY5R0xVVjZPSFoxYXpnMVEyNWpVVFZVV1MxRVExTjFkVlpwYWpScU5GQjFhVVIyUVhwSmIxQjZTSFYyY0VvNVVrSlNjVjlyT1hZMFFrZEpaQzEyVVVoNmJVeHFORXg0ZGpaWlJuWXhVSGszVWw4M2JuRTNPVUZvYzBwUVFXMUVkM0pWVGtoc1J6Vk5OblpNUnpOUE5GUVNGM0Y1VFVwaExXbHZTa296VW5kamMxQXpMWEpLYVVFNEdpSkJTRTR3UlRkRlQxTnhXbmhWYm1OSVZrcEhNMjFQVFhWdVVVRTFlRnBpVDJkMzowZmU0NTdlOA"
+    },
+    {
+      "reference": "P06",
+      "title": "Accounts Payable Administrator",
+      "status": "watch",
+      "expected_treatment": "Protect against an unsupported work-rights exclusion. Junior accounts work is plausible, but actual experience and current permission need checking; this is not confirmed eligibility.",
+      "evidence_path": "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json",
+      "job_id": "jsearch:MnpjVkI1bnRWSkZtMl9FX0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFY1VGsxQmRVMVNNVzU2Y1c0MVJYQlpUMEYwZVRjeFpGRnFTblZoZFZoclNXUnNVVk5MVFd4a2RtRXRja0phUVdoTFFYWmpiVU56WmkxdFFYTkRZbTVaUzAxYWNUTnJPRTgwU1MxRVYza3RXWEI2VDNOSFZFMVdhMUJTVm0xMmMwbElOR3hGT1ZwTVlUbERNMGRWVFd0bE9YWnNSalZxZFVSek9HeENORGxwWHpSUldGa1NGMHg0WjA1aE5ISlVUamw1WjI1bGMxQTFjMTh6TFVFNEdpSkJTRTR3UlRkRk4xcFdkVFpIVDE5RU5tZ3dkemxJTmtSc1QyWlBTRTlRTW01bjowMzk2MGVmYw"
+    },
+    {
+      "reference": "P07",
+      "title": "Legal Cashier",
+      "status": "accepted",
+      "expected_treatment": "Exclude this advert for its explicit three-to-five-year law-firm finance experience requirement, not merely because its title includes Legal.",
+      "evidence_path": "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json",
+      "job_id": "jsearch:T281cVNpZ3ZPU3pOQWdQM0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbm96VjBoRFlUSklUemszY2xOeFpFdHlibko0VW05bE0zQkpha1ZSTVVsVFFuVnFZVzVCZDNFMk4wNDNUVzFzVDNSTFRFbDRiMFphTFhocWRtaDJSMmRoU1cxcFFtcGpVMGN5VXpONlprTmhTemRLTVhSc1ZGcFVUMVYzWjBwRE5XTm9YMGxZZDJOcGNEVllSRGt6U1VWWFQyeFJiVEo1ZGxCa2EzcE1kVzlXTTBaeVZuWVNGMHg0WjA1aE5ISlVUamw1WjI1bGMxQTFjMTh6TFVFNEdpSkJTRTR3UlRkR09YSnBSVkV3Y3pGS1gzaFFWbE41UjB4VWQzWjVOR0ZUTmtoQjpiYjQ2OGEwOQ"
+    },
+    {
+      "reference": "P08",
+      "title": "Underwriting Operations Analyst",
+      "status": "accepted",
+      "expected_treatment": "Exclude the £55,000–£65,000 salary. Saved truncated text omits the later-supplied Lloyd’s experience requirement; do not claim the model saw and ignored that omitted wording.",
+      "evidence_path": "archive/2026-11-23_06-30-45_GMT/job-run-report/candidates.json",
+      "job_id": "5975589417"
+    }
+  ]
+}

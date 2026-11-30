@@ -795,3 +795,38 @@ patch verification (225 tests) and publication, creating PR #5 with a report,
 prompt proposal and regression test. The proposal was not merged. Reported
 AWF usage was 48.66304 AIC, an estimate rather than the owner's native Copilot
 credit counter. Ntfy delivery remains explicitly deferred by the owner.
+
+## 2026-11-30 — Bounded weekly review memory
+
+The weekly review now separates owner-approved lessons and protected real cases
+from unapproved prior review excerpts. A deterministic Python builder includes
+current policies once and compact latest-week decisions, with explicit omissions.
+Already-published same-week reports are included on repeat runs so the reviewer
+does not rediscover today's recommendations. Six prior excerpts are the maximum,
+not six weeks of full adverts. New settings live in config.weekly-review.toml.
+
+The bundle has a character cap. An indexed reader separately limits unique
+adverts and cumulative returned text with locked accounting for parallel calls.
+The assembler remains cohesive at roughly 340 lines: validating settings,
+selecting saved evidence and rendering its bounded derived bundle. Retrieval and
+publication acknowledgement checks are separate modules. Daily fetching, Jev,
+email and state writers are unchanged. No new dependencies are required.
+
+Before publication, a separate job verifies exact quotations and explanations
+for accepted lessons and each included review against the original bundle and
+fingerprint. This establishes source linkage, not comprehension. A reviewer can
+still quote correctly and recommend a bad change. Protected examples and owner
+review mitigate that risk; no automatic merge is allowed. Reader usage is saved
+with the report, but agent tools remain broad enough to read other repository
+files, so neither accounting nor the bundle cap proves a global token/cost cap.
+
+Offline readiness: 238/238 Python tests passed, coverage 89.79% against the
+unchanged 85% minimum. The actual 23–27 November archive produced 226 indexed
+vacancies, eight protected cases, one prior report and an explicitly limited
+bundle below 40,000 characters. Missing-source, budget, duplicate, parallel-read,
+path and acknowledgement failures are covered. Local source-reader and
+acknowledgement wiring were exercised without model/provider calls or email.
+Live Copilot execution remains to be verified after publication. Existing
+12-minute/24-turn limits and independent patch checks stay in place. Failures
+appear in Actions; Ntfy delivery remains unavailable until the owner supplies
+and tests its separately deferred repository secrets.

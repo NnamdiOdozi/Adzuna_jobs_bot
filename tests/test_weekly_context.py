@@ -1,0 +1,242 @@
+"""Check bounded review context using synthetic archives without paid services."""
+
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from jobs_bot.weekly_context import load_settings, prepare_context
+
+
+class WeeklyContextTests(unittest.TestCase):
+    """Keep previous decisions compact without hiding missing evidence."""
+
+    def setUp(self):
+        """Create a tiny repository with independently recognisable advert text."""
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.settings = {
+            "min_quote_chars": 10,
+            "max_initial_chars": 5000,
+            "max_lessons_chars": 1000,
+            "max_history_reviews": 2,
+            "max_history_chars": 400,
+            "max_protected_cases": 3,
+            "max_case_summary_chars": 200,
+            "max_digest_entry_chars": 200,
+            "max_full_adverts": 2,
+            "max_retrieved_chars": 2000,
+            "max_advert_chars": 1000,
+        }
+        self.write_config()
+        (self.root / "docs").mkdir()
+        (self.root / "docs/lessons.md").write_text("Owner-approved: protect juniors.")
+        self.write_json("docs/cases.json", {"schema_version": 1, "cases": []})
+        (self.root / "config.toml").write_text(
+            '[candidate]\nprofile="Junior finance graduate"\n'
+            '[search]\nlocation="London"\nmax_salary_gbp=50000\n'
+        )
+        for name in ("jev_suitability", "jev_salary"):
+            self.write_json(f"prompts/{name}.json", {"rule": name})
+        self.inventory = {
+            "monday": "2026-11-23",
+            "friday": "2026-11-27",
+            "complete": True,
+            "days": {"2026-11-23": []},
+        }
+        self.output = self.root / "out"
+
+    def write_config(self):
+        """Write test-owned budgets rather than mutating the real project."""
+        text = "[context]\n" + "\n".join(
+            f"{key} = {value}" for key, value in self.settings.items()
+        )
+        text += (
+            '\n[sources]\nlessons="docs/lessons.md"\n'
+            'cases="docs/cases.json"\nreviews_directory="reports/weekly"\n'
+        )
+        (self.root / "config.weekly-review.toml").write_text(text)
+
+    def write_json(self, name, value):
+        """Persist one test evidence file."""
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value))
+
+    def add_run(self, suffix, jobs, selected=()):
+        """Add an archived attempt with assessments separate from selection."""
+        directory = f"archive/2026-11-23_{suffix}_GMT"
+        base = directory + "/job-run-report/"
+        self.write_json(base + "candidates.json", jobs)
+        self.write_json(
+            base + "assessments.json",
+            [
+                {
+                    "id": job["id"],
+                    "suitability": "possible_fit",
+                    "salary_category": "unknown",
+                }
+                for job in jobs
+            ],
+        )
+        self.write_json(base + "shortlist.json", [{"id": key} for key in selected])
+        self.inventory["days"]["2026-11-23"].append(
+            {"directory": directory, "manifest": {"source_commit": "a" * 40}}
+        )
+        return base + "candidates.json"
+
+    def job(self, identity, title="Accounts Assistant"):
+        """Return a job whose full wording must stay out of the initial pack."""
+        return {
+            "id": identity,
+            "title": title,
+            "description": "SECRET_ADVERT_TEXT",
+            "original_description": "ORIGINAL_ADVERT_TEXT",
+            "fetched_index": 1,
+        }
+
+    def test_pack_is_deterministic_and_descriptions_are_not_bulk_included(self):
+        """Preserve selected and unselected decisions without their long texts."""
+        self.add_run("06-30-00", [self.job("one"), self.job("two")], ["one"])
+        first = prepare_context(self.root, self.inventory, self.output)
+        text = (self.output / "bundle.md").read_text()
+        index = json.loads((self.output / "context_index.json").read_text())
+        self.assertEqual(first, prepare_context(self.root, self.inventory, self.output))
+        self.assertEqual(first["candidate_total"], 2)
+        self.assertEqual(first["candidate_included"], 2)
+        self.assertIn("selected |", text)
+        self.assertIn("nonselected |", text)
+        self.assertNotIn("SECRET_ADVERT_TEXT", text)
+        self.assertNotIn("ORIGINAL_ADVERT_TEXT", json.dumps(index))
+        self.assertEqual(first["sha256"], hashlib.sha256(text.encode()).hexdigest())
+        self.assertEqual(index["cases"]["C001"]["source_commit"], "a" * 40)
+
+    def test_latest_attempt_replaces_same_id(self):
+        """A repeated advert is counted once and retains the latest evidence."""
+        self.add_run("06-30-00", [self.job("one", "Old title")], ["one"])
+        latest = self.add_run("08-30-00", [self.job("one", "New title")])
+        manifest = prepare_context(self.root, self.inventory, self.output)
+        cases = json.loads((self.output / "context_index.json").read_text())["cases"]
+        self.assertEqual(manifest["duplicates_collapsed"], 1)
+        self.assertEqual(cases["C001"]["path"], latest)
+        self.assertFalse(cases["C001"]["selected"])
+        self.assertNotIn("Old title", (self.output / "bundle.md").read_text())
+
+    def test_initial_limit_omits_digest_but_keeps_retrieval_index(self):
+        """Every omitted candidate remains addressable and is explicitly counted."""
+        self.add_run(
+            "06-30-00", [self.job(str(i), "Long finance title " * 5) for i in range(30)]
+        )
+        self.settings["max_initial_chars"] = 1800
+        self.write_config()
+        manifest = prepare_context(self.root, self.inventory, self.output)
+        cases = json.loads((self.output / "context_index.json").read_text())["cases"]
+        self.assertLessEqual(manifest["initial_characters"], 1800)
+        self.assertGreater(manifest["candidate_omitted"], 0)
+        self.assertEqual(len(cases), 30)
+        self.assertEqual(manifest["coverage"], "limited")
+
+    def test_old_reviews_are_bounded_and_not_accepted_memory(self):
+        """Include already-published same-week reviews, never future weeks."""
+        for day in (
+            "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30"
+        ):
+            path = self.root / "reports/weekly" / f"{day}.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                "# Header\n\n## Findings\n"
+                + day
+                + " finding " * 100
+                + "\n\nSECOND_PARAGRAPH\n"
+            )
+        manifest = prepare_context(self.root, self.inventory, self.output)
+        text = (self.output / "bundle.md").read_text()
+        self.assertIn("UNAPPROVED prior review excerpts", text)
+        self.assertIn("2026-11-16.md", text)
+        self.assertNotIn("2026-11-02.md", text)
+        self.assertIn("2026-11-23.md", text)
+        self.assertNotIn("2026-11-30.md", text)
+        self.assertNotIn("SECOND_PARAGRAPH", text)
+        self.assertEqual(manifest["prior_reviews_included"], 2)
+        self.assertEqual(manifest["prior_reviews_omitted"], 2)
+        self.assertTrue(manifest["shortened_sections"])
+
+    def test_protected_cases_are_linked_to_real_ids(self):
+        """A protected expectation does not manufacture an absent vacancy."""
+        path = self.add_run("06-30-00", [self.job("one")])
+        case = {
+            "reference": "P01",
+            "status": "watch",
+            "title": "Accounts",
+            "expected_treatment": "Do not assume permanent work rights.",
+            "evidence_path": path,
+            "job_id": "one",
+        }
+        self.write_json("docs/cases.json", {"schema_version": 1, "cases": [case]})
+        manifest = prepare_context(self.root, self.inventory, self.output)
+        index = json.loads((self.output / "context_index.json").read_text())
+        self.assertEqual(index["cases"]["P01"]["id"], "one")
+        self.assertIn("[watch]", (self.output / "bundle.md").read_text())
+        self.assertEqual(manifest["missing_evidence"], [])
+        case["job_id"] = "absent"
+        self.write_json("docs/cases.json", {"schema_version": 1, "cases": [case]})
+        manifest = prepare_context(self.root, self.inventory, self.output)
+        self.assertIn("P01", manifest["missing_evidence"][0])
+
+    def test_missing_archives_and_unassessed_jobs_are_not_hidden(self):
+        """Describe missing coverage instead of claiming no problems occurred."""
+        self.add_run("06-30-00", [self.job("one")])
+        self.inventory["complete"] = False
+        self.inventory["days"]["2026-11-23"].append(
+            {"directory": "archive/2026-11-23_09-00-00_GMT"}
+        )
+        self.write_json(
+            "archive/2026-11-23_06-30-00_GMT/job-run-report/assessments.json", []
+        )
+        manifest = prepare_context(self.root, self.inventory, self.output)
+        self.assertEqual(manifest["coverage"], "limited")
+        self.assertEqual(len(manifest["missing_evidence"]), 2)
+        self.assertIn("unassessed", (self.output / "bundle.md").read_text())
+
+    def test_mandatory_lessons_are_never_silently_truncated(self):
+        """Fail visibly when accepted memory cannot fit rather than forgetting it."""
+        self.settings["max_lessons_chars"] = 2
+        self.write_config()
+        with self.assertRaisesRegex(ValueError, "Accepted lessons"):
+            prepare_context(self.root, self.inventory, self.output)
+        self.settings["max_lessons_chars"] = 1000
+        self.settings["max_initial_chars"] = 20
+        self.write_config()
+        with self.assertRaisesRegex(ValueError, "Mandatory review context"):
+            prepare_context(self.root, self.inventory, self.output)
+
+    def test_invalid_settings_and_escaping_paths_are_refused(self):
+        """Reject zero budgets, traversal, secret names and escaping symlinks."""
+        self.settings["max_full_adverts"] = 0
+        self.write_config()
+        with self.assertRaisesRegex(ValueError, "positive integer"):
+            load_settings(self.root)
+        self.settings["max_full_adverts"] = 2
+        self.write_config()
+        for path in ("../outside.toml", ".env", "/tmp/other.toml"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                load_settings(self.root, path)
+        (self.root / "escape.toml").symlink_to("/tmp/outside.toml")
+        with self.assertRaises(ValueError):
+            load_settings(self.root, "escape.toml")
+
+    def test_missing_mandatory_lessons_fails(self):
+        """An absent owner memory file must not look like no lessons exist."""
+        (self.root / "config.weekly-review.toml").write_text(
+            (self.root / "config.weekly-review.toml")
+            .read_text()
+            .replace("docs/lessons.md", "docs/absent.md")
+        )
+        with self.assertRaises(FileNotFoundError):
+            prepare_context(self.root, self.inventory, self.output)
+
+
+if __name__ == "__main__":
+    unittest.main()

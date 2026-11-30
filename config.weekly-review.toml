@@ -1,0 +1,19 @@
+# Weekly Copilot review only. These limits do not change daily job selection.
+# Characters are measured before the reviewer runs; they are not token counts.
+[context]
+min_quote_chars = 40
+max_initial_chars = 40000
+max_lessons_chars = 6000
+max_history_reviews = 6
+max_history_chars = 6000
+max_protected_cases = 12
+max_case_summary_chars = 300
+max_digest_entry_chars = 300
+max_full_adverts = 12
+max_retrieved_chars = 80000
+max_advert_chars = 12000
+
+[sources]
+lessons = "docs/WEEKLY_REVIEW_LESSONS.md"
+cases = "docs/weekly_review_cases.json"
+reviews_directory = "reports/weekly"

@@ -5,6 +5,13 @@ have already been emailed, and sends a daily shortlist through Gmail. It can
 run locally or on GitHub Actions, triggered each morning by Cloudflare. Python
 owns fetching, history and email delivery; suitability can use rules, Jev or Qwen.
 
+A separate Saturday Copilot review examines saved evidence and proposes changes
+for approval. It reads a bounded bundle of the latest week, accepted lessons and
+previous reviews, rather than rereading the entire archive. Required source
+acknowledgements are checked before publication. See the
+[weekly review guide](docs/RUN_TRAIL.md#weekly-quality-review) for limits,
+manual runs and the record of accepted decisions.
+
 JSearch is currently selected, with Adzuna fallback disabled. Its eight-page
 search is followed by Jev ranking. A £50,000 cap excludes known annual GBP salary
 figures above that amount, including estimates; missing pay or unknown units

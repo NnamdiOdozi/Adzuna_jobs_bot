@@ -91,11 +91,12 @@ scheduled start. To run it manually, open **Actions → Weekly job quality
 review → Run workflow**. It reviews the most recently completed Monday–Friday,
 using saved archives and each source commit's configuration, not live searches.
 
-The workflow inventories the evidence, then gives the Copilot agent a 12-minute,
+The workflow inventories the latest completed week and prepares a compact
+reading bundle before giving the Copilot agent a 12-minute,
 24-turn limit. For a material finding the agent also edits
 the working tree; a patch is captured and a credential-free job validates it
 (only `config.toml`, `prompts/`, existing `jobs_bot/*.py` except
-`weekly_review.py`, and `tests/test_*.py`; no renames, deletions, binaries or
+the weekly-review/context helpers and their tests; no renames, deletions, binaries or
 oversized patches) and runs `python -m unittest discover -s tests`. A separate
 publisher then opens a pull request with the dated `reports/weekly/` report plus
 the validated patch. The review must declare `Material findings: yes|no`; a
@@ -127,3 +128,46 @@ cannot be dispatched until it exists on the default branch. After merging, run
 confirm the agent job authenticates, a report/proposed-change PR opens, and that a
 deliberate failure test (use a separate controlled test, not removal of a working credential)
 produces an Ntfy alert.
+
+### Keeping weekly reviews useful without rereading everything
+
+The reviewer starts with `artifacts/weekly/bundle.md`. Python assembles it from
+current policies, [accepted lessons](WEEKLY_REVIEW_LESSONS.md), eight real
+[protected examples](weekly_review_cases.json), the latest week's compact job
+records and up to six older review excerpts. Those excerpts are explicitly
+unapproved suggestions. The reviewer cannot edit accepted lessons or its own
+limits. Changes to lessons need a separate owner-approved edit, so an agent's
+recommendation cannot become policy just through repetition.
+
+[config.weekly-review.toml](../config.weekly-review.toml) caps the initial bundle
+at 40,000 characters and further advert reading at 80,000 characters across at
+most 12 distinct adverts. These are characters, not tokens. The digest includes
+both selected and nonselected jobs. To investigate a concern the reviewer asks
+for a specific C/P reference, retrieves archived wording and checks protected
+examples affected by its proposed fix. Missing or omitted evidence limits the
+review's conclusion; “nothing material to improve” remains an acceptable result.
+
+The inventory artifact includes `context_manifest.json` (counts, omissions and
+limits) and `context_index.json` (references to saved evidence). The draft
+artifact includes `context_usage.json` when the reader was used. The published
+report has an adjacent `.context.json` preserving that accounting beyond artifact
+expiry. The report explains substantive findings; counts alone do not prove the
+reviewer understood the adverts or judged suitability correctly. Copilot still
+has repository tools, so reader limits are not a hard cap on total model context
+or spending. Human approval of proposed changes remains necessary.
+
+To inspect the same bundle locally, run `python -m jobs_bot.weekly_review` from
+the repository root. To read one indexed advert, run
+`python -m jobs_bot.weekly_context_read C001 --directory artifacts/weekly`.
+These commands use saved files and Git history only. They make no API calls,
+send no email and leave normal seen/delivery history untouched. Missing required
+policies/lessons or an oversized mandatory section fails visibly rather than
+silently discarding accepted instructions. GitHub's existing failure alert path
+still needs the separately configured Ntfy secrets; it is not changed here.
+
+Accepted lessons and every included earlier review are mandatory reading. The
+agent supplies `context_ack.json` with the bundle fingerprint, exact quotations
+and explanations of their relevance. Independent verification compares them
+with the original inventory artifact before publishing. Missing or unsupported
+acknowledgements block publication. This proves source linkage, not comprehension;
+the owner still judges whether the proposed changes apply the lessons sensibly.
