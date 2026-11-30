@@ -1,5 +1,11 @@
 # Open work
 
+- 2026-11-30 — Source: live seven-vacancy Jev comparison. Work-rights prompt
+  changes withheld after a plausible Accounts Payable role dropped. Recipient
+  has no British passport or permanent UK work rights; current permission,
+  expiry and sponsorship needs need clarification. Keep active handling unchanged
+  pending a focused refinement. See reports/2026-11-30_jev_policy_comparison.md.
+
 - 2026-11-26 — Source: failed enriched Jev replay. Preserve enriched vacancy
   evidence before ranking can fail; the failed GitHub run retained only original
   JSearch text. Local realistic replay now saves enrichment first and succeeded.
@@ -18,13 +24,12 @@
   Findings and limitations are recorded in `docs/WEB_ENRICHMENT.md`.
   No additional paid trial scheduled.
 
-- 2026-11-22 — Source: requested weekly native Copilot review. Proposed Saturday
-  02:00 Europe/London review of the preceding Monday–Friday's archived vacancies,
-  assessments, emails and run outcomes. Read-only analysis; evidence-linked
-  recommendations or an explicit no-material-findings report. Missing evidence
-  must mean incomplete review. No searches, Jev calls or changes to delivery.
-  Status: design proposed; workflow, Copilot authentication, report publication
-  and failure notification still to be agreed and implemented.
+- 2026-11-30 — Source: weekly review PRs #3/#4. Report #3 merged. PR #4 is
+  implementing Saturday/manual Copilot reviews; owner supplied COPILOT_GITHUB_TOKEN.
+  Authentication wiring, failure alerts and end-to-end publication remain unverified.
+  Owner now requires concrete proposed source/prompt diffs and offline tests with
+  substantive recommendations, not only prose. Requested from Copilot on PR #4;
+  trusted publisher must support constrained changes before this is operational.
 
 - 2026-11-22 21:29 GMT — Source: authorised four-day Jev replay. Revised policy
   removes several weak matches but drops an Accounts Payable Assistant and adds

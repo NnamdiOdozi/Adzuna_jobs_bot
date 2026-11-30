@@ -296,7 +296,12 @@ Use `[ranking] method = "jev"` or `"qwen"` to choose the model;
 The profile records spoken English and Vietnamese. The shared Jev/Qwen policy
 treats missing essential eligibility or boilerplate-only adverts as needing more
 information, while preserving plausible junior, temporary and accounting-support
-jobs. Model-ranked emails retain Adzuna's estimated-salary label and pay units.
+jobs. Model-ranked emails retain salary units and distinguish Adzuna estimates,
+third-party estimates extracted from descriptions, and employer-stated pay.
+Employer-stated pay takes precedence; otherwise a supplied estimate is accepted
+and subject to the same £50,000 cap. Jev uses the actual workplace in the advert
+ahead of conflicting provider metadata. The proposed work-rights refinement is deferred after live testing exposed a
+potential false negative; see `reports/2026-11-30_jev_policy_comparison.md`.
 Model assessment receipts appear as **job-ranking-receipts** Actions artifacts.
 An Adzuna response of 25 jobs or fewer triggers one JSearch top-up before ranking;
 the threshold is editable under `[search].jsearch_top_up_threshold`.

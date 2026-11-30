@@ -724,3 +724,38 @@ Unknown model failures do not silently fall back to rules or send partial result
 The workflow timeout is twenty minutes to accommodate configured JSearch waits
 and the existing ranking time limit. Offline tests prove recovery and budget
 bounds; they do not guarantee remote-service availability or correct suitability.
+
+## 2026-11-30: action weekly-review findings using the owner's preferences
+
+The owner accepts explicit third-party salary estimates when employer-stated
+pay is absent, applying the same £50,000 cap. This supersedes the merged weekly
+report's recommendation to ignore estimates. Jev's existing salary question
+now expresses that preference; Python copies supplied estimated figures and
+labels them third_party_estimate in JSON and the email. It does not invent pay.
+Employer-stated salary wording takes precedence when both appear.
+
+Actual workplace wording overrides conflicting provider location metadata;
+ambiguous conflicts need review. Saved Jersey evidence motivates this change.
+The trial candidate profile included the absence of a British passport and
+permanent UK work rights; current permission, expiry and sponsorship needs are
+unknown. A light check inside existing suitability classification was tested,
+then withheld after a potential false negative. Active work-rights handling
+remains unchanged pending clarification, as recorded below.
+
+The archive audit found work-rights/sponsorship wording in 20/494 unique fetched
+IDs and 5/105 accepted-send shortlist IDs (17–30 November). Counts cover saved
+text only and do not establish employer policies for silent adverts. See the
+2026-11-30 work-rights report and CSV. Offline tests verify salary extraction,
+priority and labels. Revised semantic prompt behaviour has not been live-tested;
+no new job-provider, Exa or Jev calls, email or delivery-state changes were made.
+Weekly-review source-diff generation is requested on PR #4, not yet deployed.
+
+### Deployment decision after the live comparison
+
+2026-11-30: three live Jev calls on seven saved adverts supported the location
+correction and retained the intended estimated-pay exclusion. The combined
+work-rights/profile revision dropped a plausible Accounts Payable role and was
+not validated. The owner accepted publishing location and salary changes only.
+The active candidate profile and work-rights wording remain as before; known
+passport/permanent-status facts and further clarification are recorded in
+DEFERRED_WORK.md. Trial policies and receipts are evidence, not active settings.
