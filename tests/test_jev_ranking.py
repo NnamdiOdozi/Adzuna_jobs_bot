@@ -16,6 +16,13 @@ from jobs_bot.model_ranking import RankingFailure
 
 
 class JevRankingTests(unittest.TestCase):
+    def test_policy_rejects_sales_roles_and_expired_deadlines(self):
+        policy = json.loads(Path("prompts/jev_suitability.json").read_text())
+        unlikely = policy["criteria"]["unlikely_fit"]
+        self.assertIn("outbound sales", unlikely)
+        self.assertIn("deadline", unlikely)
+        self.assertIn("already passed", unlikely)
+
     """Test complete probabilities, bounded requests and normal-workflow wiring."""
 
     def setUp(self):
