@@ -118,8 +118,9 @@ using a relative path from `reports/weekly/`, explain the problem and propose a
 specific improvement. Clearly distinguish demonstrated mistakes from
 uncertainty. Say "No material improvements identified" only if the evidence
 permits it. Include a short Context coverage section: counts included/omitted, retrieval
-usage, missing evidence and affected protected examples. Character limits are
-not token counts or proof of comprehension. Explicitly acknowledge any missing coverage and do not claim a
+usage, missing archive evidence and affected protected examples. Initial context
+has a word limit; advert retrieval has character limits. Neither measures model
+tokens or proves comprehension. Explicitly acknowledge any missing coverage and do not claim a
 comprehensive review if the turn or context limit prevents one. A trusted
 publisher will prepend the inventory and incomplete status.
 

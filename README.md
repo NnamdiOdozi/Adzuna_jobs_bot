@@ -6,7 +6,9 @@ run locally or on GitHub Actions, triggered each morning by Cloudflare. Python
 owns fetching, history and email delivery; suitability can use rules, Jev or Qwen.
 
 A separate Saturday Copilot review examines saved evidence and proposes changes
-for approval. It reads a bounded bundle of the latest week, accepted lessons and
+for approval when code or policy changes are proposed. Report-only results save
+automatically under `reports/weekly/` on main. It reads a bounded bundle of the
+latest week, accepted lessons and
 previous reviews, rather than rereading the entire archive. Required source
 acknowledgements are checked before publication. See the
 [weekly review guide](docs/RUN_TRAIL.md#weekly-quality-review) for limits,

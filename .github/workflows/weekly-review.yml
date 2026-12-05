@@ -115,7 +115,7 @@ jobs:
         with:
           name: weekly-review-draft
           path: artifacts/weekly
-      - name: Publish the dated report and validated proposal for approval
+      - name: Save report automatically or propose changes for approval
         env:
           GH_TOKEN: ${{ github.token }}
           MONDAY: ${{ needs.inventory.outputs.monday }}
@@ -138,8 +138,10 @@ jobs:
           usage_path = Path("artifacts/weekly/context_usage.json")
           usage = json.loads(usage_path.read_text()) if usage_path.exists() else None
           coverage = ("\n## Review context\n\n"
-                      f"Bundle coverage: {context['coverage']}. "
-                      f"Initial characters: {context['initial_characters']}. "
+                      f"Archive evidence: {'complete' if context['archive_complete'] else 'missing or invalid files'}. "
+                      f"Vacancy summaries: {context['candidate_included']}/{context['candidate_total']}. "
+                      f"Older-context reading limits: {'applied' if context['reading_limited'] else 'none'}. "
+                      f"Initial words: {context['initial_words']}; characters: {context['initial_characters']}. "
                       "See the adjacent .context.json for limits, omissions and retrieval accounting. "
                       "Accounting records tool output, not understanding or semantic correctness.\n")
           output.write_text(inventory + coverage + "\n" + review.strip() + "\n", encoding="utf-8")
@@ -147,28 +149,34 @@ jobs:
               json.dumps({"context": context, "retrieval": usage,
                           "reading": json.loads(Path("artifacts/weekly/context_ack.json").read_text())}, indent=2) + "\n")
           PY
-          branch="weekly-review-${MONDAY}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           paths="$(python -m jobs_bot.weekly_review --check-outcome artifacts/weekly/review.md artifacts/weekly/proposal.patch)"
           if [ -n "$paths" ]; then
+            branch="weekly-review-${MONDAY}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            git switch -c "$branch"
             git apply artifacts/weekly/proposal.patch
             printf '%s\n' "$paths" | xargs git add --
             body="Review the dated report and the proposed changes. Offline tests (python -m unittest discover -s tests) passed on the proposed patch in a credential-free job; Code checks, live behaviour and ranking quality are not verified until this PR's checks and your review. The report lists the evidence for each change."
-          else
-            body="Review the dated report only; no material finding was declared. Missing evidence is identified in the report."
           fi
           git add -- "reports/weekly/${MONDAY}.md" "reports/weekly/${MONDAY}.context.json"
           if git diff --cached --quiet; then
-            echo 'No report change to publish.' >&2
-            exit 1
+            echo 'The report is already saved; no changes to publish.'
+            exit 0
           fi
           git commit -m "Review job evidence for week of ${MONDAY}"
-          git push origin "HEAD:refs/heads/${branch}"
-          gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
-            --title "Weekly job review: week of ${MONDAY}" \
-            --body "$body The workflow never merges, and does not modify history, archives, credentials or workflows."
+          if [ -n "$paths" ]; then
+            git push origin "HEAD:refs/heads/${branch}"
+            gh pr create --base "$DEFAULT_BRANCH" --head "$branch" \
+              --title "Weekly job review: week of ${MONDAY}" \
+              --body "$body Archive completeness and reading limits are listed separately. The workflow never merges proposed changes."
+          else
+            # Report-only publication cannot include an agent patch. Rebase keeps
+            # any newer daily archive/history commits rather than overwriting them.
+            git pull --rebase origin "$DEFAULT_BRANCH"
+            git push origin "HEAD:refs/heads/${DEFAULT_BRANCH}"
+            echo "Saved reports/weekly/${MONDAY}.md directly; no approval required."
+          fi
 
   notify-failure:
     needs: [inventory, review, verify, publish]

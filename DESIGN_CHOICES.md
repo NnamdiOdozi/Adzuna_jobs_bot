@@ -865,3 +865,34 @@ Offline tests cover GMT/BST, ignored Sundays, request shape and exhausted retry
 alerting. No provider, model or notification service was contacted. Live Worker
 code/settings deployment and retiring the native GitHub schedule remain pending
 owner dashboard setup. The weekly route does not add a completion watchdog.
+
+## 2026-12-05 — Complete weekly digest and unattended report publication
+
+PR #7 had complete archive evidence for all five days, but the 40,000-character
+reading cap omitted 109/319 summaries, including all 71 Friday vacancies. The
+generic PR body incorrectly described this as missing evidence. The owner
+clarified that the intended scale was 40,000 tokens or words. We use a directly
+measurable 40,000-word initial-bundle cap. The complete real bundle is 6,396 words
+and 52,874 characters, including 319 summaries, policies and historical context.
+All saved descriptions total 1,790,712 characters; they are not bulk-included.
+Targeted full-advert retrieval retains its separate limits. Actual model token
+counts and semantic comprehension are not proved by these word/character counts.
+
+The builder now fails with required size if a complete digest cannot fit, instead
+of favouring earlier weekdays. Manifest/report fields distinguish missing or
+invalid archives from older-context reading limits. Report-only results commit
+only the dated Markdown/context files to main, rebasing over newer daily history.
+A nonempty validated patch still uses a separate PR and is never auto-merged.
+Unchanged report publication is a successful no-op. Report context JSON joins
+Markdown in Code checks' path exclusions, preventing unnecessary report-only
+checks; code and prompt changes still trigger them. This avoids needing another
+credential just to save unattended reports. Branch protection or a conflicting
+push can still block publication and must remain a visible failure/alert.
+
+Offline validation exercised the actual publisher shell with fake Git/GitHub
+commands: report-only targets main and never calls PR creation; material changes
+target a proposal branch and create a PR. No model/provider call, real push or
+email occurred in those tests. Regression tests cover oversize failure and the
+distinction between archive completeness and shortened historical reading. The
+real archive replay includes every weekday and all 319 summaries. The already
+created PR #7 remains an older limited review; it was not rerun or merged.

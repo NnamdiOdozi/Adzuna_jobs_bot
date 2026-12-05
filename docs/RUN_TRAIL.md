@@ -98,8 +98,9 @@ the working tree; a patch is captured and a credential-free job validates it
 (only `config.toml`, `prompts/`, existing `jobs_bot/*.py` except
 the weekly-review/context helpers and their tests; no renames, deletions, binaries or
 oversized patches) and runs `python -m unittest discover -s tests`. A separate
-publisher then opens a pull request with the dated `reports/weekly/` report plus
-the validated patch. The review must declare `Material findings: yes|no`; a
+publisher saves report-only results directly under `reports/weekly/` on main,
+without an approval step. If there is a validated patch, it opens a pull request
+containing the report and proposed changes instead. The review must declare `Material findings: yes|no`; a
 material finding with no change, or a change without a finding, fails
 publication and alerts you rather than opening a report-only pull request.
 Proposed fixes are unproven until you review them and Code checks pass. The
@@ -140,8 +141,11 @@ limits. Changes to lessons need a separate owner-approved edit, so an agent's
 recommendation cannot become policy just through repetition.
 
 [config.weekly-review.toml](../config.weekly-review.toml) caps the initial bundle
-at 40,000 characters and further advert reading at 80,000 characters across at
-most 12 distinct adverts. These are characters, not tokens. The digest includes
+at 40,000 words and further advert reading at 80,000 characters across at
+most 12 distinct adverts. These are explicit word/character counts, not model
+tokens. The initial digest must contain every vacancy summary; exceeding the word
+cap fails visibly with the required size, rather than dropping later weekdays.
+The digest includes
 both selected and nonselected jobs. To investigate a concern the reviewer asks
 for a specific C/P reference, retrieves archived wording and checks protected
 examples affected by its proposed fix. Missing or omitted evidence limits the
@@ -149,7 +153,9 @@ review's conclusion; “nothing material to improve” remains an acceptable res
 
 The inventory artifact includes `context_manifest.json` (counts, omissions and
 limits) and `context_index.json` (references to saved evidence). The draft
-artifact includes `context_usage.json` when the reader was used. The published
+artifact includes `context_usage.json` when the reader was used. Archive
+completeness and limitations on older-context reading are reported separately.
+The published
 report has an adjacent `.context.json` preserving that accounting beyond artifact
 expiry. The report explains substantive findings; counts alone do not prove the
 reviewer understood the adverts or judged suitability correctly. Copilot still

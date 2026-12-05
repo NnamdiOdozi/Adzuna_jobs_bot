@@ -4,7 +4,7 @@
 The pack includes current requirements, owner-approved lessons, protected examples
 and compact weekly decisions. Full adverts remain in the archive, referenced by
 an index for ``weekly_context_read`` to retrieve only when a finding needs them.
-Character limits control this pack, not the model's entire conversation or tokens.
+The word limit controls this pack, not the model's entire conversation or tokens.
 """
 
 import hashlib
@@ -14,7 +14,7 @@ import tomllib
 from pathlib import Path
 
 _BUDGETS = (
-    "max_initial_chars",
+    "max_initial_words",
     "max_lessons_chars",
     "max_history_reviews",
     "max_history_chars",
@@ -44,14 +44,14 @@ def _path(root, name, *, archive=False):
 
 
 def load_settings(root, config_path="config.weekly-review.toml"):
-    """Load character limits and repository-relative evidence locations.
+    """Load review limits and repository-relative evidence locations.
 
     Parameters
     ----------
     root : pathlib.Path
         Repository root containing the configuration.
     config_path : str
-        TOML file with ``context`` budgets and ``sources`` paths.
+        TOML file with word/character ``context`` budgets and ``sources`` paths.
 
     Returns
     -------
@@ -230,7 +230,7 @@ def prepare_context(root, inventory, output):
     Returns
     -------
     dict
-        Character usage, omissions, missing evidence and bundle fingerprint.
+        Word/character usage, missing evidence and bundle fingerprint.
 
     Raises
     ------
@@ -281,9 +281,9 @@ def prepare_context(root, inventory, output):
         f"\nCoverage: {total} indexed; {total} digest entries omitted. "
         "See context_manifest.json for missing evidence and character budgets.\n"
     )
-    limit = settings["max_initial_chars"] - len(footer)
-    if len(text) > limit:
-        raise ValueError("Mandatory review context exceeds max_initial_chars")
+    if len(text.split()) > settings["max_initial_words"]:
+        raise ValueError("Mandatory review context exceeds max_initial_words")
+    entries = []
     for reference, row in cases.items():
         entry = (
             _short(
@@ -295,18 +295,23 @@ def prepare_context(root, inventory, output):
             )
             + "\n"
         )
-        if len(text) + len(entry) > limit:
-            continue
-        text += entry
-        included += 1
-    text += footer.replace(f"{total} digest", f"{total - included} digest")
-    if included < total:
-        shortened.append("latest-week decision digest")
+        entries.append(entry)
+    required = len((text + "".join(entries) + footer).split())
+    if required > settings["max_initial_words"]:
+        raise ValueError(
+            "The complete vacancy digest exceeds max_initial_words: "
+            f"{required} words required for {total} vacancies; "
+            f"configured limit {settings['max_initial_words']}. No vacancies omitted."
+        )
+    included = total
+    text += "".join(entries)
+    text += footer.replace(f"{total} digest", "0 digest")
     manifest = {
         "settings": settings,
         "monday": inventory["monday"],
         "friday": inventory["friday"],
         "initial_characters": len(text),
+        "initial_words": len(text.split()),
         "candidate_total": total,
         "candidate_included": included,
         "candidate_omitted": total - included,
@@ -316,6 +321,9 @@ def prepare_context(root, inventory, output):
         "prior_reviews_omitted": old_omitted,
         "missing_evidence": missing,
         "shortened_sections": shortened,
+        "archive_complete": not missing,
+        "digest_complete": True,
+        "reading_limited": bool(shortened or old_omitted),
         "coverage": "limited" if missing or shortened or old_omitted else "complete",
         "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
     }

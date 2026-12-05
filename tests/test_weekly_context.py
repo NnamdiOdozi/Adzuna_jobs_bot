@@ -19,7 +19,7 @@ class WeeklyContextTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.settings = {
             "min_quote_chars": 10,
-            "max_initial_chars": 5000,
+            "max_initial_words": 5000,
             "max_lessons_chars": 1000,
             "max_history_reviews": 2,
             "max_history_chars": 400,
@@ -124,24 +124,35 @@ class WeeklyContextTests(unittest.TestCase):
         self.assertFalse(cases["C001"]["selected"])
         self.assertNotIn("Old title", (self.output / "bundle.md").read_text())
 
-    def test_initial_limit_omits_digest_but_keeps_retrieval_index(self):
-        """Every omitted candidate remains addressable and is explicitly counted."""
+    def test_initial_limit_never_silently_drops_a_weekday(self):
+        """Refuse an oversized complete digest rather than omit later jobs."""
         self.add_run(
             "06-30-00", [self.job(str(i), "Long finance title " * 5) for i in range(30)]
         )
-        self.settings["max_initial_chars"] = 1800
+        self.settings["max_initial_words"] = 200
         self.write_config()
-        manifest = prepare_context(self.root, self.inventory, self.output)
-        cases = json.loads((self.output / "context_index.json").read_text())["cases"]
-        self.assertLessEqual(manifest["initial_characters"], 1800)
-        self.assertGreater(manifest["candidate_omitted"], 0)
-        self.assertEqual(len(cases), 30)
-        self.assertEqual(manifest["coverage"], "limited")
+        with self.assertRaisesRegex(ValueError, "complete vacancy digest.*required"):
+            prepare_context(self.root, self.inventory, self.output)
+
+    def test_archive_status_is_separate_from_reading_limits(self):
+        """A valid archive remains complete when an older excerpt is shortened."""
+        p = self.root / "reports/weekly/2026-11-16.md"
+        p.parent.mkdir(parents=True)
+        p.write_text("## Findings\n" + "Earlier recommendation. " * 100)
+        m = prepare_context(self.root, self.inventory, self.output)
+        self.assertTrue(m["archive_complete"])
+        self.assertTrue(m["digest_complete"])
+        self.assertEqual(m["missing_evidence"], [])
+        self.assertTrue(m["reading_limited"])
 
     def test_old_reviews_are_bounded_and_not_accepted_memory(self):
         """Include already-published same-week reviews, never future weeks."""
         for day in (
-            "2026-11-02", "2026-11-09", "2026-11-16", "2026-11-23", "2026-11-30"
+            "2026-11-02",
+            "2026-11-09",
+            "2026-11-16",
+            "2026-11-23",
+            "2026-11-30",
         ):
             path = self.root / "reports/weekly" / f"{day}.md"
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -207,7 +218,7 @@ class WeeklyContextTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Accepted lessons"):
             prepare_context(self.root, self.inventory, self.output)
         self.settings["max_lessons_chars"] = 1000
-        self.settings["max_initial_chars"] = 20
+        self.settings["max_initial_words"] = 20
         self.write_config()
         with self.assertRaisesRegex(ValueError, "Mandatory review context"):
             prepare_context(self.root, self.inventory, self.output)

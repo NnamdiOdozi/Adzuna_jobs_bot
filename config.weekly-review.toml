@@ -1,8 +1,8 @@
 # Weekly Copilot review only. These limits do not change daily job selection.
-# Characters are measured before the reviewer runs; they are not token counts.
+# Initial context is limited in words; advert retrieval uses character limits.
 [context]
 min_quote_chars = 40
-max_initial_chars = 40000
+max_initial_words = 40000
 max_lessons_chars = 6000
 max_history_reviews = 6
 max_history_chars = 6000

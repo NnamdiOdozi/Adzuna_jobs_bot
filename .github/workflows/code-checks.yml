@@ -12,6 +12,7 @@ on:
       - archive/README.md
       - docs/**.md
       - reports/**.md
+      - reports/weekly/*.context.json
       - state/seen.json
       - state/delivery.json
       - archive/[0-9]*/manifest.json
@@ -41,6 +42,7 @@ on:
       - archive/README.md
       - docs/**.md
       - reports/**.md
+      - reports/weekly/*.context.json
 
 permissions:
   contents: read
