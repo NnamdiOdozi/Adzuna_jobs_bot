@@ -1,9 +1,6 @@
 name: Weekly job quality review
 
 on:
-  schedule:
-    - cron: '0 2 * * 6'
-      timezone: Europe/London
   workflow_dispatch:
 
 permissions: {}

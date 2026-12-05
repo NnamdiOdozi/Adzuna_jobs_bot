@@ -75,12 +75,10 @@ manually-triggered run is expected: Cloudflare uses GitHub's manual-dispatch API
 Open it to check review, verification and publication. The result should be a
 review pull request, not an email. Copilot usage applies.
 
-Once the Cloudflare code, both variables and cron are deployed, disable the
-native GitHub Saturday schedule to avoid two independent weekly triggers. Ask
-the coding agent to remove only `on.schedule` from
-`.github/workflows/weekly-review.yml`, preserving `workflow_dispatch`. Until that
-handover is completed, both schedulers remain enabled. Do not leave both enabled
-for the next Saturday. Cloudflare does not disable GitHub's schedule itself.
+Handover completed on 2026-12-05: the owner confirmed deploying the Cloudflare
+code, variables and cron. GitHub's native Saturday schedule has been removed;
+`workflow_dispatch` and its manual button remain. The next scheduled dispatch
+and completed review still need verification.
 
 For this missed week, run it manually today: **GitHub → Actions → Weekly job
 quality review → Run workflow → Branch: main → Run workflow**. That avoids a

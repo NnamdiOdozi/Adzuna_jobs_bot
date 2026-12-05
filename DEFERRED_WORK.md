@@ -236,9 +236,7 @@ supporting wording so a person can check important judgments. If model confidenc
 labels are used, define their meanings and check their usefulness against the
 reviewed examples rather than treating them as calibrated probabilities.
 
-- 2026-12-05 — Source: missed weekly review and approved Cloudflare timer route.
-  Code and offline checks are ready. Owner must deploy the updated Worker, add
-  WEEKLY_WORKFLOW=weekly-review.yml and WEEKLY_TIME=02:00, and add Saturday cron
-  per cloudflare/WEEKLY_REVIEW_SETUP.md. After confirmation, remove only the
-  weekly workflow's native on.schedule to prevent duplicate model runs. Verify
-  the scheduled dispatch and completed review; neither is established locally.
+- 2026-12-05 — Owner confirms deploying the Cloudflare weekly timer. Native
+  GitHub Saturday schedule removed; manual dispatch preserved. Remaining: verify
+  the next scheduled Cloudflare dispatch and completed review. Dashboard setup
+  is owner-reported, not independently verified. See cloudflare/WEEKLY_REVIEW_SETUP.md.

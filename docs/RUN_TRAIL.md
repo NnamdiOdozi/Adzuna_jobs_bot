@@ -85,9 +85,9 @@ advert text; raw runner logs and email headers are deliberately excluded.
 
 ## Weekly quality review
 
-After the weekly review workflow is merged into the default branch, GitHub
-Actions starts it every Saturday at 02:00 Europe/London. GitHub may delay a
-scheduled start. To run it manually, open **Actions → Weekly job quality
+Cloudflare triggers the weekly review every Saturday at 02:00 Europe/London.
+The native GitHub schedule was removed on 2026-12-05 after the owner confirmed
+Cloudflare deployment. To run it manually, open **Actions → Weekly job quality
 review → Run workflow**. It reviews the most recently completed Monday–Friday,
 using saved archives and each source commit's configuration, not live searches.
 
