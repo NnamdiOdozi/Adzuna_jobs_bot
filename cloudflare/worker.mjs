@@ -68,12 +68,15 @@ async function notify(env, context, status) {
       server.search || server.hash || !env.NTFY_TOPIC) {
     throw new Error("Set a valid HTTPS NTFY_URL and private NTFY_TOPIC");
   }
-  const message = status === "missing"
+  const weekly = status === "weekly_dispatch_failed";
+  const message = weekly
+    ? `Adzuna jobs bot ${context.date}: unable to confirm weekly review dispatch after retries. Check Cloudflare logs and GitHub Actions before retrying; a request may have reached GitHub.`
+    : status === "missing"
     ? `Adzuna jobs bot ${context.date}: today's email-submission record is missing. Check GitHub Actions; this does not prove inbox delivery failed.`
     : `Adzuna jobs bot ${context.date}: unable to confirm today's email submission because GitHub history could not be checked. The email may or may not have been sent. Check GitHub Actions.`;
   await request(env, `${server.href.replace(/\/$/, "")}/${encodeURIComponent(env.NTFY_TOPIC)}`,
     { method: "POST", body: message, headers: {
-      Title: "Adzuna jobs bot: delivery unconfirmed", Priority: "high", Tags: "warning",
+      Title: weekly ? "Adzuna jobs bot: weekly dispatch unconfirmed" : "Adzuna jobs bot: delivery unconfirmed", Priority: "high", Tags: "warning",
     } }, context, "ntfy_alert", "Ntfy alert");
 }
 
@@ -92,6 +95,22 @@ export default {
     const time = `${fields.hour}:${fields.minute}`;
     const context = { scheduled: scheduled.toISOString(), mode,
       date: `${fields.year}-${fields.month}-${fields.day}` };
+    // Weekly reviews have no daily-email mode input and no delivery-history check.
+    // The two UTC cron hours are filtered here to keep 02:00 London all year.
+    if (env.WEEKLY_WORKFLOW && fields.weekday === "Sat" && time === env.WEEKLY_TIME) {
+      try {
+        await request(env,
+          `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${env.WEEKLY_WORKFLOW}/dispatches`,
+          { method: "POST", headers: githubHeaders(env),
+            body: JSON.stringify({ ref: env.GITHUB_REF }) },
+          { ...context, workflow: env.WEEKLY_WORKFLOW },
+          "weekly_workflow_dispatch", "Weekly GitHub dispatch");
+      } catch (error) {
+        await notify(env, context, "weekly_dispatch_failed");
+        throw error;
+      }
+      return;
+    }
     const recovery = time === env.RECOVERY_TIME;
     const alert = time === env.ALERT_TIME;
     // Both UTC hours may fire; only the matching London time performs each task.

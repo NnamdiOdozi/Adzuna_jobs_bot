@@ -206,3 +206,45 @@ test("watchdog checks delivery before independent recovery and alerts", async (t
     });
   }
 });
+
+test("weekly review uses its own workflow and London Saturday time", async (t) => {
+  t.mock.method(console, "log", () => {});
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls.push({ url, body: JSON.parse(options.body) });
+    return { ok: true, status: 204 };
+  });
+  const weekly = { ...env, WEEKLY_WORKFLOW: "weekly-review.yml", WEEKLY_TIME: "02:00" };
+  for (const [when, count] of [
+    ["2026-12-12T01:00:00Z", 0], ["2026-12-12T02:00:00Z", 1],
+    ["2026-07-18T01:00:00Z", 1], ["2026-07-18T02:00:00Z", 0],
+    ["2026-12-13T02:00:00Z", 0],
+  ]) {
+    const before = calls.length;
+    await worker.scheduled({ scheduledTime: Date.parse(when) }, weekly);
+    assert.equal(calls.length - before, count, when);
+  }
+  assert.ok(calls.every(({ url }) => url.endsWith("/weekly-review.yml/dispatches")));
+  assert.deepEqual(calls[0].body, { ref: "main" });
+});
+
+test("weekly review preserves bounded GitHub retries and alerts on exhaustion", async (t) => {
+  t.mock.method(console, "log", () => {});
+  t.mock.method(globalThis, "setTimeout", (fn) => { fn(); return 0; });
+  let attempts = 0, alerts = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (url.startsWith("https://ntfy.example/")) {
+      alerts++;
+      assert.match(options.body, /weekly review dispatch/);
+      return { ok: true, status: 200 };
+    }
+    attempts++;
+    return { ok: false, status: 500 };
+  });
+  await assert.rejects(worker.scheduled(
+    { scheduledTime: Date.parse("2026-12-12T02:00:00Z") },
+    { ...env, WEEKLY_WORKFLOW: "weekly-review.yml", WEEKLY_TIME: "02:00" },
+  ), /Weekly GitHub dispatch failed/);
+  assert.equal(attempts, 3);
+  assert.equal(alerts, 1);
+});

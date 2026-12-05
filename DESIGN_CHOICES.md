@@ -854,3 +854,14 @@ or provider calls. This verifies normal transfer wiring, not a guaranteed live
 recovery from every GitHub outage. Uploads, inference and PR publication retain
 their existing failure handling; no blanket rerun can duplicate model spending
 or PR creation.
+
+## 2026-12-05 — Cloudflare weekly-review route
+
+The existing Worker now optionally dispatches WEEKLY_WORKFLOW at WEEKLY_TIME
+on Saturdays in its configured timezone. Unlike daily dispatch, it sends no
+email-mode input and does not check daily delivery state. Existing retry limits
+apply; exhausted weekly dispatch attempts an Ntfy alert and fails visibly.
+Offline tests cover GMT/BST, ignored Sundays, request shape and exhausted retry
+alerting. No provider, model or notification service was contacted. Live Worker
+code/settings deployment and retiring the native GitHub schedule remain pending
+owner dashboard setup. The weekly route does not add a completion watchdog.

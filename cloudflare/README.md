@@ -171,3 +171,10 @@ References: [Cloudflare scheduling](https://developers.cloudflare.com/workers/ru
 [GitHub repository contents](https://docs.github.com/en/rest/repos/contents),
 [GitHub token permissions](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
 and [Ntfy publishing](https://docs.ntfy.sh/publish/).
+
+## Saturday Copilot review
+
+The same Worker can now trigger `weekly-review.yml` at 02:00 London on Saturdays.
+Follow [the full dashboard setup guide](WEEKLY_REVIEW_SETUP.md), including code
+deployment, the new `WEEKLY_WORKFLOW`/`WEEKLY_TIME` Text variables, the separate
+Saturday cron, and retiring GitHub's native weekly schedule after handover.
