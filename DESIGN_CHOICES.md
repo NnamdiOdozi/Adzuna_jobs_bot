@@ -896,3 +896,17 @@ email occurred in those tests. Regression tests cover oversize failure and the
 distinction between archive completeness and shortened historical reading. The
 real archive replay includes every weekday and all 319 summaries. The already
 created PR #7 remains an older limited review; it was not rerun or merged.
+
+## 2026-12-07 — Dispatch rejected by a locally changed API version
+
+Cloudflare logs show the correct weekday cron fired at 06:30, but GitHub returned
+HTTP 400. Local uncommitted Worker edits had changed X-GitHub-Api-Version from
+2026-03-10 to 2028-03-10. A public unauthenticated repository GET reproduced 400
+for 2028 and 200 for 2026; /zen accepts both and is not a useful version test.
+The local header is restored and the request-shape test now checks the pinned
+version. Another local retry-delay validation edit is preserved unchanged.
+Owner subsequently confirmed correcting the deployed header to the 2026 version.
+No workflow dispatch was performed by the agent; live recovery still needs verification. Recovery/history
+reads use the same header, so the bad version can affect those requests too.
+The supported header was already correct in committed main: this is not a new
+GitHub cron defect. The copied deployment and next run need verification.

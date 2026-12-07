@@ -44,6 +44,7 @@ test("timer dispatches exactly at London's allowed time", async (t) => {
   assert.equal(url, "https://api.github.com/repos/example/jobs/actions/workflows/daily-jobs.yml/dispatches");
   assert.equal(request.method, "POST");
   assert.equal(request.headers.Authorization, "Bearer synthetic-token");
+  assert.equal(request.headers["X-GitHub-Api-Version"], "2026-03-10");
   assert.deepEqual(JSON.parse(request.body), { ref: "main", inputs: { mode: "send" } });
 });
 
