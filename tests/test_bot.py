@@ -4,15 +4,19 @@ import io
 import json
 import os
 import re
+import tomllib
 import unittest
+import zipfile
 from contextlib import redirect_stdout
 from datetime import datetime
 from pathlib import Path
+from smtplib import SMTPAuthenticationError
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 from jobs_bot.__main__ import _run, _select
+from jobs_bot.delivery_history import recover
 from jobs_bot.shortlist import job_keys, select_jobs
 
 
@@ -428,6 +432,113 @@ class BotTests(unittest.TestCase):
         deliver.assert_not_called()
         self.assertEqual(self.history.read_text(), original)
         self.assertIn("reason=already_sent", "\n".join(logs.output))
+        report = json.loads((self.report / "report.json").read_text())
+        self.assertEqual(report["state"], "skipped_already_sent")
+        self.assertIn(
+            "Email already sent today", (self.report / "summary.md").read_text()
+        )
+
+    def test_actions_receipt_tracks_acceptance_and_uncertain_submission(self):
+        """Record acceptance separately without claiming an unknown send passed."""
+        self.credentials["GITHUB_ACTIONS"] = "true"
+        with patch("jobs_bot.__main__.write_receipt") as receipt:
+            self._invoke([_job()], send=True)
+        self.assertEqual(
+            [c.kwargs["status"] for c in receipt.call_args_list],
+            ["not_submitted", "submission_unknown", "accepted"],
+        )
+        self.delivery.write_text("[]")
+        with patch("jobs_bot.__main__.write_receipt") as receipt:
+            with self.assertRaises(TimeoutError):
+                self._invoke([_job("new")], send=True, failure=TimeoutError())
+        self.assertEqual(
+            [c.kwargs["status"] for c in receipt.call_args_list],
+            ["not_submitted", "submission_unknown"],
+        )
+
+    def test_receipt_recovers_lost_remote_history_and_prevents_resend(self):
+        """An accepted receipt must stop a second email after a failed state push."""
+        receipt_dir = self.delivery.parent / "receipt"
+        self.config.write_text(
+            self.config.read_text().replace(
+                '"artifacts/delivery-receipt"', json.dumps(str(receipt_dir))
+            )
+        )
+        self.credentials.update(
+            GITHUB_ACTIONS="true", GITHUB_RUN_ID="1", GITHUB_SHA="a" * 40
+        )
+        self._invoke([_job()], send=True)
+        receipt = (receipt_dir / "receipt.json").read_bytes()
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("receipt.json", receipt)
+        # A new checkout still has the old state because the first push failed.
+        self.delivery.write_text("[]")
+        self.history.write_text("[]")
+        run = {
+            "id": 1,
+            "head_sha": "a" * 40,
+            "head_branch": "main",
+            "head_repository": {"full_name": "owner/repo"},
+            "event": "workflow_dispatch",
+            "status": "completed",
+            "created_at": "2026-10-26T07:32:00Z",
+        }
+        config = tomllib.loads(self.config.read_text())
+        artifact = {"id": 3, "name": "delivery-receipt", "expired": False}
+        with (
+            patch(
+                "jobs_bot.delivery_history._json",
+                side_effect=[{"workflow_runs": [run]}, {"artifacts": [artifact]}],
+            ),
+            patch(
+                "jobs_bot.delivery_history._download", return_value=buffer.getvalue()
+            ),
+        ):
+            self.assertEqual(
+                recover(config, "2026-10-26", "owner/repo", "main", "2", "synthetic"), 1
+            )
+        fetch, deliver, output = self._invoke([_job("new")], send=True)
+        fetch.assert_not_called()
+        deliver.assert_not_called()
+        self.assertIn("Email already sent today", output)
+        self.assertEqual(json.loads(self.delivery.read_text()), ["2026-10-26"])
+        self.assertTrue(job_keys(_job()) <= set(json.loads(self.history.read_text())))
+
+    def test_preview_and_sender_only_test_leave_non_delivery_receipts(self):
+        """Non-delivery modes cannot masquerade as unknown normal submissions."""
+        self.credentials["GITHUB_ACTIONS"] = "true"
+        for mode in ("preview", "test"):
+            with (
+                self.subTest(mode=mode),
+                patch("jobs_bot.__main__.write_receipt") as receipt,
+            ):
+                self._invoke([_job()], test_send=mode == "test")
+            self.assertEqual(
+                [c.kwargs["status"] for c in receipt.call_args_list], ["not_submitted"]
+            )
+
+    def test_gmail_authentication_rejection_is_prominent_and_not_submitted(self):
+        """Explain a revoked password without exposing Google's private response."""
+        self.credentials["GITHUB_ACTIONS"] = "true"
+        with patch("jobs_bot.__main__.write_receipt") as receipt:
+            with self.assertLogs(level="ERROR") as logs:
+                with self.assertRaises(SMTPAuthenticationError):
+                    self._invoke(
+                        [_job()],
+                        send=True,
+                        failure=SMTPAuthenticationError(535, b"private response"),
+                    )
+        self.assertEqual(
+            [c.kwargs["status"] for c in receipt.call_args_list],
+            ["not_submitted", "submission_unknown", "not_submitted"],
+        )
+        self.assertIn("authenticating->rejected", " ".join(logs.output))
+        self.assertEqual(
+            json.loads((self.report / "report.json").read_text())["state"],
+            "authentication_rejected",
+        )
+        self.assertNotIn("private response", " ".join(logs.output))
 
     def test_preview_after_send_still_searches(self):
         """Inspect new jobs without sending or changing the day's record."""

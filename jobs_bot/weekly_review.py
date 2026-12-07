@@ -121,26 +121,6 @@ def collect(root, today):
             elif hashlib.sha256(path.read_bytes()).hexdigest() != expected:
                 errors.append(f"manifest fingerprint mismatch: {name}")
         report_dir = folder / "job-run-report"
-        for name in REPORT_FILES:
-            path = report_dir / name
-            if not path.is_file():
-                errors.append(f"job-run-report/{name} missing")
-            elif f"job-run-report/{name}" not in fingerprints:
-                errors.append(f"job-run-report/{name} not fingerprinted")
-        candidates = sorted((folder / "job-candidates").glob("*.json"))
-        receipts = sorted((folder / "job-ranking-receipts").glob("*.json"))
-        if not candidates:
-            errors.append("candidate snapshots missing")
-        if not receipts:
-            errors.append("ranking receipts missing")
-        for path in candidates + receipts:
-            name = path.relative_to(folder).as_posix()
-            if name not in fingerprints:
-                errors.append(f"{name} not fingerprinted")
-            try:
-                _read_json(path)
-            except (OSError, ValueError) as error:
-                errors.append(f"invalid {name}: {error}")
         report = None
         if (report_dir / "report.json").is_file():
             try:
@@ -150,6 +130,35 @@ def collect(root, today):
             except (OSError, ValueError) as error:
                 errors.append(f"invalid report.json: {error}")
                 report = None
+        intentional_skip = (report or {}).get("state") in {
+            "skipped_already_sent",
+            "skipped_non_send_day",
+        }
+        required_files = (
+            name
+            for name in REPORT_FILES
+            if not (intentional_skip and name == "email.txt")
+        )
+        for name in required_files:
+            path = report_dir / name
+            if not path.is_file():
+                errors.append(f"job-run-report/{name} missing")
+            elif f"job-run-report/{name}" not in fingerprints:
+                errors.append(f"job-run-report/{name} not fingerprinted")
+        candidates = sorted((folder / "job-candidates").glob("*.json"))
+        receipts = sorted((folder / "job-ranking-receipts").glob("*.json"))
+        if not candidates and not intentional_skip:
+            errors.append("candidate snapshots missing")
+        if not receipts and not intentional_skip:
+            errors.append("ranking receipts missing")
+        for path in candidates + receipts:
+            name = path.relative_to(folder).as_posix()
+            if name not in fingerprints:
+                errors.append(f"{name} not fingerprinted")
+            try:
+                _read_json(path)
+            except (OSError, ValueError) as error:
+                errors.append(f"invalid {name}: {error}")
         for name, count in (
             ("candidates.json", "fetched"),
             ("assessments.json", "assessed"),
@@ -196,6 +205,15 @@ def collect(root, today):
                 "errors": errors,
             }
         )
+    for runs in days.values():
+        if runs and all(
+            (run.get("report") or {}).get("state")
+            in {"skipped_already_sent", "skipped_non_send_day"}
+            for run in runs
+        ):
+            runs[0]["errors"].append(
+                "Only skipped attempts saved; original bulletin evidence unavailable"
+            )
     return {
         "monday": str(start),
         "friday": str(start + timedelta(days=4)),

@@ -19,6 +19,11 @@ from zoneinfo import ZoneInfo
 
 from jobs_bot.snapshots import create_snapshot, load_snapshot
 
+_SKIP_MESSAGES = {
+    "already_sent": "Email already sent today — no new email",
+    "non_send_day": "Today is not a configured email day — no new email",
+}
+
 
 def _text(value):
     text = html.escape(str(value)).replace("\n", " ").replace("\r", " ")
@@ -67,6 +72,16 @@ def _assessments(records, indices):
 
 
 def _markdown(report, candidates, assessments, shortlist):
+    if report.get("skip_reason") in _SKIP_MESSAGES:
+        return (
+            "# Daily job bulletin\n\n"
+            f"## {_SKIP_MESSAGES[report['skip_reason']]}\n\n"
+            f"Date: {_text(report['date'])} · Mode: {_text(report['mode'])}\n"
+            f"Run: {_text(report['run_id'])} · Code: {_text(report['commit'])}\n\n"
+            "**Intentional skip, not a failed search or a truncated bulletin.**\n\n"
+            "No job search, model requests or email submission were performed. "
+            "Delivery history was not changed.\n"
+        )
     by_id = {str(row["id"]): row for row in assessments}
     positions = {job["fetched_index"]: job["email_index"] for job in shortlist}
     states = {
@@ -75,6 +90,7 @@ def _markdown(report, candidates, assessments, shortlist):
         "accepted": "Gmail accepted the message; history completion not recorded",
         "accepted_history_saved": "Gmail accepted the message; delivery history saved",
         "submission_failed_or_unknown": "Submission failed or acceptance is unknown",
+        "authentication_rejected": "Gmail login rejected; no email submitted",
         "failed": "Run failed before a complete email report was recorded",
         "no_new_report": "No new email report; the run may have stopped at a guard",
     }
@@ -187,11 +203,15 @@ def record_run(jobs, selected, config, records, *, date, mode, state, message=No
     if not settings.get("enabled", False):
         return False
     try:
-        candidates = _candidates(jobs, config)
+        skip_reason = state.removeprefix("skipped_")
+        skipped = skip_reason in _SKIP_MESSAGES
+        candidates = [] if skipped else _candidates(jobs, config)
         indices = {}
         for job in candidates:
             indices.setdefault(str(job["id"]), job["fetched_index"])
-        clean_selected = create_snapshot(selected, "combined", config, ())["jobs"]
+        clean_selected = (
+            [] if skipped else create_snapshot(selected, "combined", config, ())["jobs"]
+        )
         shortlist = [
             {**job, "email_index": i, "fetched_index": indices.get(str(job["id"]))}
             for i, job in enumerate(clean_selected, 1)
@@ -201,6 +221,7 @@ def record_run(jobs, selected, config, records, *, date, mode, state, message=No
             "date": date,
             "mode": mode,
             "state": state,
+            "skip_reason": skip_reason if skipped else None,
             "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
             "commit": os.environ.get("GITHUB_SHA", "local"),
             "method": config["ranking"]["method"],
@@ -246,6 +267,26 @@ def record_run(jobs, selected, config, records, *, date, mode, state, message=No
     except Exception as error:
         logging.warning("event=run_report state=failed type=%s", type(error).__name__)
         return False
+
+
+def save_skipped(config, reason, date):
+    """Record a daily guard's exact outcome before the coordinator returns.
+
+    The coordinator calls this before credentials, provider calls or email. The
+    saved reason gives the later Actions summary a definite outcome; the notice
+    also makes the intentional skip visible in the run's annotations.
+    """
+    if reason not in _SKIP_MESSAGES:
+        raise ValueError("Unknown skipped-send reason")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::notice title=Email intentionally skipped::{_SKIP_MESSAGES[reason]}")
+        output = os.environ.get("GITHUB_OUTPUT")
+        if output:
+            with Path(output).open("a", encoding="utf-8") as stream:
+                stream.write("skipped_send=true\n")
+    return record_run(
+        [], [], config, [], date=date, mode="send", state=f"skipped_{reason}"
+    )
 
 
 def main():

@@ -910,3 +910,55 @@ No workflow dispatch was performed by the agent; live recovery still needs verif
 reads use the same header, so the bad version can affect those requests too.
 The supported header was already correct in committed main: this is not a new
 GitHub cron defect. The copied deployment and next run need verification.
+
+## 2026-12-07 — Delivery reporting, receipt recovery and role exclusions
+
+The owner approved prominent intentional-skip reporting, the weekly report-data
+code-gate correction, history persistence recovery and exclusion of recruitment/
+primarily-sales roles. Explicit skip reports now precede guard returns and produce
+Actions notices; intentional skips do not require nonexistent advert artifacts.
+The code gate permits narrowly named weekly context JSON and boundedly waits for
+pending checks, but never authorizes failed/untested code. Immediate GitHub-job
+Ntfy failure alerts complement the existing Cloudflare watchdog.
+
+A dedicated delivery_history module owns local accepted-state writes, receipt
+recovery and bounded state-only Git publication. It remains cohesive at around
+400 lines: all operations establish or preserve the same delivery decision; it
+contains no search, ranking, rendering or SMTP implementation. The command
+coordinator stays responsible for ordering and delegates persistence. This is an
+architectural review of the size signal, not a reason to split it mechanically.
+
+The before/after-SMTP receipt distinguishes unknown submission, accepted bulletin
+and accepted provider-failure notice. Acceptance is recorded independently before
+state publication. Recovery uses trusted same-day Actions evidence and fails
+closed on uncertainty unless the owner explicitly overrides it. State publication
+retries/rebases data-only changes; application-code changes abort instead of
+bypassing verification. A complete mocked flow restores lost remote state from an
+accepted receipt and proves the next send guard prevents another SMTP call. This
+cannot eliminate a crash between Gmail acceptance and durable receipt upload or
+guarantee inbox delivery. Those gaps are explicit in docs/DELIVERY_RELIABILITY.md.
+
+The new shared occupation gate runs before every ranker, including active Jev.
+It excludes exact recruitment/executive-search titles without banning investment
+research, portfolio selection, sales ledger work or finance jobs advertised by
+agencies. Jev's active policy rejects predominantly sales/cold-calling duties.
+No paid Jev evaluation has been run; static policy tests do not prove semantic
+judgment accuracy. Accepted owner lessons were updated for weekly review memory.
+
+Validation uses offline mocks and saved inputs only. SMTP authentication rejection
+has a safe, prominent message; neither Google responses nor passwords are logged.
+The agent has not tested live credentials, sent a notification/email, called a paid
+provider/model, changed repository protections or redeployed Cloudflare. Publishing
+and GitHub CI will be checked separately; first live receipt recovery remains to
+be observed. The independent “Worker never ran” alarm is still deferred.
+
+Independent review additionally caught preview/test missing-receipt ambiguity and
+same-run retry ID reuse. Preview/test runs now leave explicit normal-non-submission
+evidence. Missing receipts can be cleared only when GitHub shows the search step
+never executed. Same-run daily retries block with fresh-dispatch instructions;
+this avoids rereading no receipt under a reused ID or artifact-name collisions.
+The final offline suite passed 268/268 tests before publication, including
+saved-acceptance recovery, uncertain SMTP, auth rejection, gate waits, role
+boundaries and skipped-attempt evidence. Coverage remains above its unchanged
+85% threshold. First live receipt transfer/recovery and notification delivery
+are still unverified; GitHub's normal CI is checked after the push.

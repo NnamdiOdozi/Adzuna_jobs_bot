@@ -1,8 +1,9 @@
-"""Apply exact salary limits before the daily coordinator chooses a ranker.
+"""Apply exact occupation-title and salary limits before choosing a ranker.
 
 The coordinator passes fetched records and search settings to ``screen_jobs``.
 It returns the retained original records, so rules, Jev and Qwen share the same
-salary cap. Raw snapshots are saved before this step. Unknown pay information
+occupation exclusions and salary cap. Raw snapshots are saved before this step.
+Unknown pay information
 remains eligible; model suitability must not depend on invented annual salaries.
 """
 
@@ -10,9 +11,31 @@ import logging
 import math
 import re
 
+from jobs_bot.shortlist import _matching_terms
+
 
 def screen_jobs(jobs, settings, provider):
-    """Exclude known annual GBP pay above the configured upper limit."""
+    """Exclude exact unwanted occupations and above-cap annual GBP pay.
+
+    The occupation list is separate from rules-only seniority heuristics, so
+    Jev receives the agreed exclusions without losing junior credit collection.
+    Employer names and description keywords never trigger this exact title gate.
+    """
+    terms = settings.get("exclude_role_title_keywords", [])
+    if terms:
+        retained = []
+        for job in jobs:
+            matches = _matching_terms(job.get("title", ""), terms)
+            if matches:
+                logging.info(
+                    "event=role_screen state=fetched->excluded reason=role_title "
+                    "job_id=%s term=%r",
+                    job.get("id", "unknown"),
+                    matches[0],
+                )
+            else:
+                retained.append(job)
+        jobs = retained
     limit = settings.get("max_salary_gbp")
     if limit is None:
         return jobs

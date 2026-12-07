@@ -8,7 +8,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from jobs_bot.verified_code import main, verify
+from jobs_bot.verified_code import CodeCheckBlocked, main, verify
 
 SHA = "a" * 40
 
@@ -90,6 +90,68 @@ class VerifiedCodeTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(RuntimeError):
                 self.invoke(changed=path + "\0")
 
+    def test_weekly_context_receipts_are_data_but_arbitrary_json_is_not(self):
+        """Report-only publication must not prevent the next daily email."""
+        self.invoke(
+            changed="reports/weekly/2026-11-30.md\0reports/weekly/2026-11-30.context.json\0"
+        )
+        for path in (
+            "reports/weekly/config.json",
+            "reports/weekly/2026-11-30.py",
+            "reports/weekly/nested/2026-11-30.context.json",
+            "reports/weekly/2026-11-30.context.json.py",
+        ):
+            with self.subTest(path=path), self.assertRaises(RuntimeError):
+                self.invoke(changed=path + "\0")
+
+    def test_pending_checks_can_finish_within_the_wait_budget(self):
+        """A short queue delay need not cancel the morning delivery."""
+        pending = {"conclusion": None, "id": 123}
+        passed = {"conclusion": "success", "head_sha": SHA, "id": 123}
+        responses = [
+            io.BytesIO(json.dumps({"workflow_runs": [r]}).encode())
+            for r in (pending, passed)
+        ]
+        with (
+            patch("jobs_bot.verified_code.urlopen", side_effect=responses) as request,
+            patch("jobs_bot.verified_code.time.monotonic", side_effect=[0, 0, 5]),
+            patch("jobs_bot.verified_code.time.sleep") as sleep,
+            patch(
+                "jobs_bot.verified_code.subprocess.run",
+                side_effect=[
+                    Namespace(returncode=0),
+                    Namespace(returncode=0, stdout=""),
+                ],
+            ),
+            redirect_stdout(io.StringIO()),
+        ):
+            verify(
+                "owner/repo",
+                "code-checks.yml",
+                "main",
+                "synthetic",
+                15,
+                wait_seconds=30,
+                poll_seconds=5,
+            )
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(5)
+
+    def test_pending_budget_and_failed_checks_are_distinguished(self):
+        """Timeout and failed tests have actionable, fixed diagnostic reasons."""
+        for run, expected in (
+            ({"conclusion": None}, "checks_pending_timeout"),
+            ({"conclusion": "failure"}, "checks_failed"),
+        ):
+            response = io.BytesIO(json.dumps({"workflow_runs": [run]}).encode())
+            with (
+                patch("jobs_bot.verified_code.urlopen", return_value=response),
+                self.subTest(expected=expected),
+                self.assertRaises(CodeCheckBlocked) as failure,
+            ):
+                verify("owner/repo", "code-checks.yml", "main", "synthetic", 15)
+            self.assertEqual(failure.exception.reason, expected)
+
     def test_code_difference_and_git_errors_block(self):
         """Reject changed code, unrelated tested commits and git failures."""
         for statuses in ((1, 0), (128, 0), (0, 1), (0, 128)):
@@ -117,7 +179,11 @@ class VerifiedCodeTests(unittest.TestCase):
             "15",
         ]
         credentials = {"GITHUB_REPOSITORY": "owner/repo", "GITHUB_TOKEN": "synthetic"}
-        for error in (None, RuntimeError("synthetic-private-error")):
+        for error in (
+            None,
+            RuntimeError("synthetic-private-error"),
+            CodeCheckBlocked("checks_failed", "Fix or revert the failing code change."),
+        ):
             output = io.StringIO()
             with (
                 patch("sys.argv", argv),
@@ -127,6 +193,11 @@ class VerifiedCodeTests(unittest.TestCase):
             ):
                 self.assertEqual(main(), 1 if error else 0)
             self.assertNotIn("synthetic-private-error", output.getvalue())
+            if error:
+                self.assertIn("::error::", output.getvalue())
+            if isinstance(error, CodeCheckBlocked):
+                self.assertIn("reason=checks_failed", output.getvalue())
+                self.assertIn("Fix or revert", output.getvalue())
 
     def test_workflows_keep_both_suites_and_gate_delivery(self):
         """Keep the agreed automatic triggers and test commands in version control."""

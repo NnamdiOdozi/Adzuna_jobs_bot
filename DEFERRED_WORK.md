@@ -1,5 +1,10 @@
 # Open work
 
+- 2026-12-07 — Source: delivery reliability review. The 07:00 watchdog shares
+  the Cloudflare Worker and configuration with the trigger. If no invocation
+  runs, it cannot alert. Consider an independent expected-completion monitor;
+  no extra service or notification test is authorized by this review.
+
 - 2026-11-30 — Source: live seven-vacancy Jev comparison. Work-rights prompt
   changes withheld after a plausible Accounts Payable role dropped. Recipient
   has no British passport or permanent UK work rights; current permission,
@@ -18,7 +23,7 @@
   A separate Jev salary question now checks pay in descriptions; live replay of
   41 jobs excluded the up-to-£65k role. See `reports/2026-11-23_jev_salary_trial.md`.
   Extracted salary figures and provenance are now in shortlisted JSON and the
-  shared email builder. Open: assess reposts/finance-sales preferences and how
+  shared email builder. Open: assess reposts and how
   to handle unknown pay (18 of the latest 20 selections). Direct webpage fetching was
   tested and withdrawn; Exa text retrieval now enriches the daily selection.
   Findings and limitations are recorded in `docs/WEB_ENRICHMENT.md`.

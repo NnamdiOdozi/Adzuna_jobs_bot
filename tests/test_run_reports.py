@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from jobs_bot.run_reports import main, record_run
+from jobs_bot.run_reports import main, record_run, save_skipped
 from jobs_bot.snapshots import create_snapshot, save_snapshot
 
 
@@ -183,6 +183,42 @@ class RunReportTests(unittest.TestCase):
                 summary = (self.directory / "summary.md").read_text()
                 self.assertIn(wording, summary)
                 self.assertIn("not proof of inbox delivery", summary)
+
+    def test_already_sent_is_prominent_and_does_not_process_candidates(self):
+        """A normal duplicate-send guard must be understandable on the run page."""
+        with (
+            patch("jobs_bot.run_reports._candidates") as candidates,
+            patch("jobs_bot.run_reports.create_snapshot") as snapshot,
+            patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}),
+            patch("builtins.print") as notice,
+        ):
+            self.assertTrue(save_skipped(self.config, "already_sent", "2026-12-07"))
+        candidates.assert_not_called()
+        snapshot.assert_not_called()
+        self.assertIn("already sent today", notice.call_args.args[0])
+        self.assertIn("::notice", notice.call_args.args[0])
+        report = self._read("report")
+        self.assertEqual(report["state"], "skipped_already_sent")
+        self.assertEqual(report["skip_reason"], "already_sent")
+        self.assertEqual(
+            (report["fetched"], report["selected"], report["model_calls"]), (0, 0, 0)
+        )
+        summary = (self.directory / "summary.md").read_text()
+        self.assertIn("## Email already sent today — no new email", summary)
+        self.assertIn("No job search, model requests or email submission", summary)
+        self.assertNotIn("may have stopped", summary)
+        self.assertNotIn("## Selected jobs", summary)
+        self.assertFalse((self.directory / "email.txt").exists())
+
+    def test_non_send_day_and_unknown_skip_reason(self):
+        """Distinguish intentional weekday controls from duplicate delivery."""
+        self.assertTrue(save_skipped(self.config, "non_send_day", "2026-12-06"))
+        self.assertEqual(self._read("report")["state"], "skipped_non_send_day")
+        self.assertIn(
+            "not a configured email day", (self.directory / "summary.md").read_text()
+        )
+        with self.assertRaisesRegex(ValueError, "Unknown skipped-send reason"):
+            save_skipped(self.config, "arbitrary", "2026-12-06")
 
     def test_missing_or_disabled_report_configuration_has_no_side_effect(self):
         """Older configuration must not trigger candidate processing or writes."""

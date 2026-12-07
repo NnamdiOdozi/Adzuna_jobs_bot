@@ -23,6 +23,21 @@ timeout_seconds = 30
 title_keywords = ["finance", "financial", "accountant", "accounting", "accounts", "investment", "treasury", "audit", "auditor", "credit", "risk", "banking", "payroll", "bookkeeper", "bookkeeping", "actuarial"]
 # Whole words/phrases, ignoring case and punctuation. Exclusions win over preferences.
 exclude_title_keywords = ["recruiter", "recruitment consultant", "senior", "sr", "manager", "director", "head of", "vice president", "vp", "chief", "principal", "lead", "controller"]
+# Exact unwanted occupations, applied before every ranker, including Jev.
+# Do not use generic search/selection/sales: research and sales-ledger work can fit.
+exclude_role_title_keywords = [
+  "recruiter", "recruitment consultant", "recruitment coordinator",
+  "recruitment resourcer", "recruitment researcher", "recruitment assistant",
+  "recruitment associate", "recruitment specialist", "recruitment advisor",
+  "recruitment adviser", "recruitment analyst", "recruitment executive",
+  "recruitment officer", "recruitment administrator",
+  "executive search consultant", "executive search researcher",
+  "executive search associate", "executive search analyst",
+  "headhunter", "head hunter", "headhunting", "head hunting",
+  "talent acquisition", "candidate selection", "finance sales", "financial sales",
+  "sales executive", "sales consultant", "sales representative",
+  "sales development representative", "cold calling", "cold caller",
+]
 preferred_title_keywords = ["graduate", "junior", "trainee", "entry level", "assistant"]
 deprioritise_title_keywords = ["associate"]
 
@@ -136,3 +151,18 @@ retry_delays_seconds = [1, 2]
 enabled = true
 max_pages = 80
 timeout_seconds = 30
+
+[code_checks]
+request_timeout_seconds = 15
+wait_seconds = 120
+poll_seconds = 10
+
+[delivery_recovery]
+receipt_directory = "artifacts/delivery-receipt"
+artifact_name = "delivery-receipt"
+workflow = "daily-jobs.yml"
+max_runs = 20
+timeout_seconds = 15
+max_archive_bytes = 100000
+max_receipt_bytes = 50000
+push_retry_delays_seconds = [2, 5]

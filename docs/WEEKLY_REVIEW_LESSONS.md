@@ -1,6 +1,6 @@
 # Accepted lessons for weekly job reviews
 
-Updated 2026-11-30. This is the owner's compact record of agreed decisions.
+Updated 2026-12-07. This is the owner's compact record of agreed decisions.
 Earlier weekly reports contain proposals, not automatically accepted rules.
 The weekly reviewer may suggest an amendment in its report, but cannot edit
 this record or silently promote its own recommendations into accepted lessons.
@@ -26,6 +26,16 @@ particular vacancy with one of these titles.
 Sources: owner decisions on graduate programmes/complaints on 2026-11-16,
 languages/training on 2026-11-22, specialist requirements on 2026-11-23;
 [recent policy comparison](../reports/2026-11-30_jev_policy_comparison.md).
+
+## Recruitment and predominantly sales work
+
+Owner decision, 2026-12-07: recruitment, executive search, candidate selection,
+headhunting and talent acquisition occupations are unsuitable. Roles dominated
+by cold-calling, prospecting or selling are an unlikely fit, including finance
+sales and finance-broker sales. Do not exclude genuine finance/accounting work
+merely because a recruiting agency advertises it. Ordinary client contact,
+invoice collection and Sales Ledger Assistant work remain eligible. Generic
+search or selection words are not occupation exclusions.
 
 ## Salary and actual workplace
 

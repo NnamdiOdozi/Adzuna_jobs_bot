@@ -24,16 +24,18 @@ import sys
 import tomllib
 from datetime import date, datetime
 from pathlib import Path
+from smtplib import SMTPAuthenticationError
 from urllib.error import HTTPError
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+from jobs_bot.delivery_history import save_accepted_history, write_receipt
 from jobs_bot.exa_contents import enrich_jobs
 from jobs_bot.jev_ranking import rank_jobs as rank_jev
 from jobs_bot.jsearch import fetch_jsearch
 from jobs_bot.model_ranking import RankingFailure, rank_jobs
 from jobs_bot.qwen_ranking import rank_jobs as rank_qwen
-from jobs_bot.run_reports import record_run
+from jobs_bot.run_reports import record_run, save_skipped
 from jobs_bot.screening import screen_jobs
 from jobs_bot.services import build_message, fetch_jobs, send_message
 from jobs_bot.shortlist import job_keys, select_jobs
@@ -172,6 +174,10 @@ def _run():
         config = tomllib.load(stream)
     local_date = datetime.now(ZoneInfo(config["email"]["timezone"])).date()
     today = local_date.isoformat()
+    # Even preview/test attempts leave explicit evidence that no normal bulletin
+    # was submitted, so they cannot block a later legitimate daily send.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        write_receipt(config, today, (), status="not_submitted")
     weekdays = config["email"]["send_weekdays"]
     if not isinstance(weekdays, list) or any(
         type(day) is not int or day not in range(7) for day in weekdays
@@ -186,6 +192,7 @@ def _run():
             local_date.weekday(),
             config["email"]["timezone"],
         )
+        save_skipped(config, "non_send_day", today)
         return
     force_send = config["email"]["force_send"]
     if not isinstance(force_send, bool):
@@ -206,7 +213,15 @@ def _run():
             today,
             config["email"]["timezone"],
         )
+        save_skipped(config, "already_sent", today)
         return
+
+    def receipt(status, selected=()):
+        # Actions uploads this independent record even when history publication fails.
+        # Local runs and sender-only tests do not participate in remote recovery.
+        if args.send and os.environ.get("GITHUB_ACTIONS") == "true":
+            write_receipt(config, today, selected, status=status)
+
     if args.send and force_send:
         logging.warning("event=email state=limited->override date=%s", today)
     search = config["search"]
@@ -361,8 +376,24 @@ def _run():
         if search_error is not None:
             raise RuntimeError("JSearch API failed; preview only") from None
         return
+    receipt("submission_unknown")
     try:
         send_message(message, config["email"], password)
+    except SMTPAuthenticationError:
+        # Authentication rejection happens before submission; retrying after
+        # replacing a revoked app password cannot duplicate an accepted message.
+        receipt("not_submitted")
+        report("authentication_rejected")
+        logging.error(
+            "event=gmail state=authenticating->rejected reason=app_password_or_account"
+        )
+        print(
+            "::error::Gmail rejected authentication. Check the GMAIL_SENDER account "
+            "and replace its revoked/invalid GMAIL_APP_PASSWORD repository secret. "
+            "Changing the Google Account password revokes app passwords. "
+            "No email was submitted."
+        )
+        raise
     except Exception:
         report("submission_failed_or_unknown")
         raise
@@ -374,22 +405,17 @@ def _run():
             raise RuntimeError("JSearch API failed; test notice accepted") from None
         return
     if search_error is not None:
+        receipt("failure_notice_accepted")
         # A failure notice is not a successful bulletin and must allow recovery.
         logging.warning("event=delivery state=unchanged reason=search_failure_notice")
         raise RuntimeError("JSearch API failed; failure notice accepted") from None
-    # Save the accepted send first, even if saving the vacancy keys later fails.
-    delivery_path.parent.mkdir(parents=True, exist_ok=True)
-    pending_path = delivery_path.with_suffix(".tmp")
-    pending_path.write_text(
-        json.dumps(sorted(set(sent_dates) | {today}), indent=2) + "\n"
-    )
-    pending_path.replace(delivery_path)
+    receipt("accepted", selected)
+    save_accepted_history(config, today, selected)
     logging.info("event=delivery state=unsent->saved date=%s", today)
-    for job in selected:
-        seen.update(job_keys(job))
-    history_path.parent.mkdir(parents=True, exist_ok=True)
-    history_path.write_text(json.dumps(sorted(seen), indent=2) + "\n")
-    logging.info("event=history state=loaded->saved keys=%d", len(seen))
+    logging.info(
+        "event=history state=loaded->saved keys=%d",
+        len(seen | {key for job in selected for key in job_keys(job)}),
+    )
     report("accepted_history_saved")
 
 

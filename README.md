@@ -14,6 +14,11 @@ acknowledgements are checked before publication. See the
 [weekly review guide](docs/RUN_TRAIL.md#weekly-quality-review) for limits,
 manual runs and the record of accepted decisions.
 
+Intentional skips and failures have explicit run-page explanations. Independent
+acceptance receipts support recovery when an email was accepted but its history
+push failed. See [delivery controls and credential recovery](docs/DELIVERY_RELIABILITY.md)
+for the limits, Ntfy alerts and Gmail app-password replacement steps.
+
 JSearch is currently selected, with Adzuna fallback disabled. Its eight-page
 search is followed by Jev ranking. A £50,000 cap excludes known annual GBP salary
 figures above that amount, including estimates; missing pay or unknown units

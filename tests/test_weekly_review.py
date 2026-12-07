@@ -157,6 +157,54 @@ class WeeklyReviewTests(unittest.TestCase):
             result["days"]["2026-11-23"][0]["errors"],
         )
 
+    @patch("jobs_bot.weekly_review._source_policies")
+    def test_intentional_skip_does_not_require_adverts_or_prepared_email(
+        self, policies
+    ):
+        """Distinguish a legitimate skipped attempt from a missing bulletin."""
+        policies.return_value = {
+            "config.toml": "[candidate]\nprofile='example'",
+            "prompts/jev_suitability.json": "{}",
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            run = root / "archive/2026-11-23_08-30-00_GMT"
+            (run / "job-run-report").mkdir(parents=True)
+            files = {
+                "job-run-report/report.json": json.dumps(
+                    {
+                        "state": "skipped_already_sent",
+                        "fetched": 0,
+                        "assessed": 0,
+                        "selected": 0,
+                    }
+                ),
+                "job-run-report/candidates.json": "[]",
+                "job-run-report/assessments.json": "[]",
+                "job-run-report/shortlist.json": "[]",
+            }
+            for name, value in files.items():
+                (run / name).write_text(value)
+            (run / "manifest.json").write_text(
+                json.dumps(
+                    {
+                        "workflow": ".github/workflows/daily-jobs.yml",
+                        "source_local_time": "2026-11-23T08:30:00+00:00",
+                        "source_commit": "a" * 40,
+                        "sha256": {
+                            name: hashlib.sha256(value.encode()).hexdigest()
+                            for name, value in files.items()
+                        },
+                    }
+                )
+            )
+            result = collect(root, date(2026, 11, 28))
+        errors = result["days"]["2026-11-23"][0]["errors"]
+        self.assertEqual(
+            errors,
+            ["Only skipped attempts saved; original bulletin evidence unavailable"],
+        )
+
 
 def _diff(path, extra=""):
     return (
