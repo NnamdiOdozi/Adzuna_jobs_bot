@@ -120,3 +120,10 @@ sending and `python -m jobs_bot.delivery_history --persist` afterwards. The Acti
 wrapper supplies DEFAULT_BRANCH and GitHub's built-in repository/run identifiers
 and token. They require no new installed packages. Normal local `python -m
 jobs_bot` does not query Actions receipts; it uses local history as before.
+
+JSearch now permits five retries after the initial request (six attempts maximum),
+with two-minute waits. Only transient failures retry; authentication/other permanent
+errors still fail immediately. The workflow limit is 35 minutes to accommodate
+up to 16 minutes of JSearch timeouts/waits, then ranking and recovery overhead.
+Cloudflare dispatch and Git-history publication have separate retry settings.
+Recruiting work is excluded; internal HR/finance work is not a blanket exclusion.

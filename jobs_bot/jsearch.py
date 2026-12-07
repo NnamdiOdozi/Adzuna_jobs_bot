@@ -63,9 +63,9 @@ def fetch_jsearch(config, key):
     if (
         not isinstance(delays, list)
         or any(type(delay) is not int or delay < 60 for delay in delays)
-        or len(delays) > 2
+        or len(delays) > 5
     ):
-        raise ValueError("JSearch allows at most two retry delays, each >=60 seconds")
+        raise ValueError("JSearch allows at most five retry delays, each >=60 seconds")
     for attempt in range(len(delays) + 1):
         logging.info(
             "event=jsearch_request state=ready->requested attempt=%d pages=%d",

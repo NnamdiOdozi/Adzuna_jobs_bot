@@ -24,6 +24,10 @@ class RolePreferenceTests(unittest.TestCase):
         """Exact role phrases apply before rules or a model gets the candidates."""
         titles = [
             "Finance Recruitment Consultant",
+            "Recruitment Operations Assistant",
+            "Graduate Recruiting Associate",
+            "Staffing Consultant",
+            "HR Candidate Sourcing Researcher",
             "Graduate Recruitment Assistant",
             "Graduate Executive-Search Consultant",
             "Financial Headhunter",
@@ -41,6 +45,8 @@ class RolePreferenceTests(unittest.TestCase):
     def test_generic_search_selection_and_sales_ledger_are_retained(self):
         """Research, portfolio selection and agency-advertised accounts work survive."""
         jobs = [
+            {"id": "hr_finance", "title": "HR Finance Assistant"},
+            {"id": "hr_accounts", "title": "Human Resources Accounts Assistant"},
             {"id": "research", "title": "Graduate Investment Research Analyst"},
             {"id": "selection", "title": "Junior Portfolio Selection Analyst"},
             {"id": "ledger", "title": "Sales Ledger Assistant"},

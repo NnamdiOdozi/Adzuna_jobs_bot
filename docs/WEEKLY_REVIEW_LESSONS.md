@@ -29,8 +29,10 @@ languages/training on 2026-11-22, specialist requirements on 2026-11-23;
 
 ## Recruitment and predominantly sales work
 
-Owner decision, 2026-12-07: recruitment, executive search, candidate selection,
-headhunting and talent acquisition occupations are unsuitable. Roles dominated
+Owner decision, 2026-12-07: recruiting positions, including recruitment/recruiting,
+candidate sourcing, executive search, candidate selection,
+headhunting and talent acquisition occupations are unsuitable. Internal HR/finance
+work is not excluded merely because it sits in HR. Roles dominated
 by cold-calling, prospecting or selling are an unlikely fit, including finance
 sales and finance-broker sales. Do not exclude genuine finance/accounting work
 merely because a recruiting agency advertises it. Ordinary client contact,

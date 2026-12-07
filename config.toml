@@ -26,6 +26,7 @@ exclude_title_keywords = ["recruiter", "recruitment consultant", "senior", "sr",
 # Exact unwanted occupations, applied before every ranker, including Jev.
 # Do not use generic search/selection/sales: research and sales-ledger work can fit.
 exclude_role_title_keywords = [
+  "recruitment", "recruiting", "staffing consultant",
   "recruiter", "recruitment consultant", "recruitment coordinator",
   "recruitment resourcer", "recruitment researcher", "recruitment assistant",
   "recruitment associate", "recruitment specialist", "recruitment advisor",
@@ -34,7 +35,7 @@ exclude_role_title_keywords = [
   "executive search consultant", "executive search researcher",
   "executive search associate", "executive search analyst",
   "headhunter", "head hunter", "headhunting", "head hunting",
-  "talent acquisition", "candidate selection", "finance sales", "financial sales",
+  "talent acquisition", "candidate sourcing", "candidate selection", "finance sales", "financial sales",
   "sales executive", "sales consultant", "sales representative",
   "sales development representative", "cold calling", "cold caller",
 ]
@@ -50,9 +51,9 @@ num_pages = 8
 date_posted = "week"
 # Kilometres: includes a broad catchment around London, not county boundaries.
 radius = 50
-# One initial attempt plus two retries, two minutes apart.
+# One initial attempt plus at most five retries, two minutes apart.
 timeout_seconds = 60
-retry_delays_seconds = [120, 120]
+retry_delays_seconds = [120, 120, 120, 120, 120]
 
 [email]
 # Gmail app-password label: Adzuna_jobs_bot (informational only).

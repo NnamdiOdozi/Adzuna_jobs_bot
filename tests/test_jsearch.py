@@ -125,6 +125,19 @@ class JSearchTests(unittest.TestCase):
         self.assertEqual(opener.return_value.open.call_count, 3)
         self.assertEqual([c.args[0] for c in sleep.call_args_list], [120, 120])
 
+    def test_five_retries_stop_after_six_attempts(self):
+        """Bound a prolonged outage without real requests or waiting."""
+        self.config["retry_delays_seconds"] = [120] * 5
+        with (
+            patch("jobs_bot.jsearch.build_opener") as opener,
+            patch("jobs_bot.jsearch.time.sleep") as sleep,
+        ):
+            opener.return_value.open.side_effect = TimeoutError()
+            with self.assertRaises(TimeoutError):
+                fetch_jsearch(self.config, "synthetic")
+        self.assertEqual(opener.return_value.open.call_count, 6)
+        self.assertEqual(sleep.call_count, 5)
+
     def test_authentication_failure_does_not_retry(self):
         """Avoid repeating requests which need credential or subscription changes."""
         self.config["retry_delays_seconds"] = [120, 120]
