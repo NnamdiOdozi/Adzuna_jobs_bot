@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "mode": "send",
+  "state": "no_new_report",
+  "run_id": "47781008464",
+  "commit": "92a88fed6f07f3b3f5a42011e9c8739f11ed9094",
+  "method": "jev",
+  "provider": "See candidate records",
+  "model": "None / unavailable",
+  "model_calls": 0,
+  "fetched": 0,
+  "assessed": 0,
+  "selected": 0,
+  "subject": null,
+  "ranking_records": []
+}

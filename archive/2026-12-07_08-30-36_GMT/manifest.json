@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "repository": "NnamdiOdozi/Adzuna_jobs_bot",
+  "source_run_id": "47781008464",
+  "source_commit": "92a88fed6f07f3b3f5a42011e9c8739f11ed9094",
+  "workflow": ".github/workflows/daily-jobs.yml",
+  "branch": "main",
+  "conclusion": "success",
+  "run_attempt": 1,
+  "artifacts": [
+    {
+      "name": "job-run-report",
+      "id": 16041449523
+    }
+  ],
+  "sha256": {
+    "job-run-report/assessments.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "job-run-report/candidates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "job-run-report/report.json": "9538dfda41aeae2395496b0acdb32ccb6aef6030cb8562d062da283ab6ccae72",
+    "job-run-report/shortlist.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "job-run-report/summary.md": "2381d5f7188a3377cd3eda134ba74228194ff376c8150139ae2c35592685fa16"
+  },
+  "source_created_at": "2026-12-07T08:30:36Z",
+  "source_local_time": "2026-12-07T08:30:36+00:00",
+  "archive_timezone": "Europe/London"
+}
