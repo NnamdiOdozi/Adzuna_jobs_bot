@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "repository": "NnamdiOdozi/Adzuna_jobs_bot",
+  "source_run_id": "48244296551",
+  "source_commit": "cfc4066b5417283c29e15a11459ac5778fa77718",
+  "workflow": ".github/workflows/daily-jobs.yml",
+  "branch": "main",
+  "conclusion": "success",
+  "run_attempt": 1,
+  "artifacts": [
+    {
+      "name": "job-candidates",
+      "id": 16256233079
+    },
+    {
+      "name": "job-ranking-receipts",
+      "id": 16254928855
+    },
+    {
+      "name": "job-run-report",
+      "id": 16254674717
+    }
+  ],
+  "sha256": {
+    "job-candidates/cb56f880c9fb43c88ad3aeffbbfb362e.json": "cd0e6f1b97af040d3da63ae4b631b5f949c4089fbffd0e7a921b3cff055b966e",
+    "job-ranking-receipts/ranking-6fc3c57e24984e529b440fe5ff39f926.json": "e2c8690c167b4214f7bd2a46ee25971c99da37d889765cc51e953b02ce3407a1",
+    "job-run-report/assessments.json": "d6f1f4edd88d2b8a4efefa1063ec108a888ff2c06530706f408c6a950d540b1b",
+    "job-run-report/candidates.json": "b1e6a20586d681809187cad08656c6104b177a1782e76f53e4fe0d1e7bd2d5da",
+    "job-run-report/email.txt": "50955f5c41678500c44dc06415a0867546997c0f01e96a00b1f4e8eb60133c9a",
+    "job-run-report/report.json": "245ce93c351ebb5d32a8105a4c1a0c8c2d566d41b5af4c823001c0e014a730d6",
+    "job-run-report/shortlist.json": "8cc2a91ea06b073c3e10f05c6ae1ed55122e62b75ed370b2df38008d83738bec",
+    "job-run-report/summary.md": "996367d9ffb59a1eafe2a1a18c9097ce878eb599f89ab1ddf81f2ba088d0fbf4"
+  },
+  "source_created_at": "2026-12-09T06:30:37Z",
+  "source_local_time": "2026-12-09T06:30:37+00:00",
+  "archive_timezone": "Europe/London"
+}
