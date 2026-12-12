@@ -10,7 +10,7 @@ max_protected_cases = 12
 max_case_summary_chars = 300
 max_digest_entry_chars = 700
 max_full_adverts = 50
-max_retrieved_chars = 250000
+max_retrieved_chars = 320000
 max_advert_chars = 12000
 
 [review]

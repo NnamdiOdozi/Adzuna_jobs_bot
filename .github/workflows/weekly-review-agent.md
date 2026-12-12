@@ -25,7 +25,7 @@ safe-outputs:
   noop:
     report-as-issue: false
 timeout-minutes: 12
-max-turns: 24
+max-turns: 60
 engine:
   id: copilot
   harness:
@@ -134,10 +134,19 @@ Do not bulk-read inventory.json, archives, historical reports or descriptions.
 
 The review has two tiers. Every advert line marked LIGHT needs a light verdict
 from its summary and extracts. Every advert in the Deep investigation list must
-be read in full. Retrieve several at once, for example
-`python -m jobs_bot.weekly_context_read C001 C017 C042 --directory artifacts/weekly`,
-using C references (or P references for protected examples). Lines marked
+be read in full. First run
+`python -m jobs_bot.weekly_context_read --deep --directory artifacts/weekly`
+once. It writes every deep advert, with each run's title exclusions and salary
+cap, to `artifacts/weekly/deep_adverts.md`; read that file in sections. For
+any other advert, pass several references in one call, for example
+`python -m jobs_bot.weekly_context_read C001 C017 --directory artifacts/weekly`
+(P references for protected examples). Lines marked
 "same advert as" share their representative's verdict; do not judge them again.
+
+Turns are limited, so work in this order and save as you go: write all light
+verdicts to verdicts.json first, then add deep verdicts after each section of
+deep_adverts.md, then write review.md. Do not use Git history; the rules each
+run used are in deep_adverts.md and inventory.json.
 
 Write `artifacts/weekly/verdicts.json` as one JSON object keyed by each LIGHT or
 DEEP reference: `{"C013": {"tier": "light", "verdict": "supported",

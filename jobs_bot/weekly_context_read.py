@@ -9,6 +9,7 @@ These limits constrain this reader, not Copilot's other repository tools.
 import argparse
 import fcntl
 import json
+import tomllib
 from pathlib import Path
 
 
@@ -87,16 +88,81 @@ def read_case(root, directory, reference):
         return result
 
 
-def main():
-    """Print vacancies selected by bundle references, such as C001 C017.
+def _screening_settings(directory, run_directories):
+    """Return each run's title exclusions and salary cap from the inventory.
 
-    Several references per call let the deep tier fit Copilot's turn limit;
-    each one is still charged to the same budget as a separate read.
+    The deep file carries these so Copilot can judge a decision by the rules
+    in force that day without digging through Git history or inventory.json.
+    """
+    inventory = json.loads((directory / "inventory.json").read_text())
+    runs = {
+        run["directory"]: run
+        for day in inventory["days"].values()
+        for run in day
+        if run["directory"] in run_directories
+    }
+    settings = {}
+    for name, run in sorted(runs.items()):
+        text = (run.get("source_policies") or {}).get("config.toml") or ""
+        search = tomllib.loads(text).get("search", {}) if text else {}
+        settings[name] = {
+            key: search.get(key)
+            for key in ("exclude_role_title_keywords", "max_salary_gbp")
+        }
+    return settings
+
+
+def write_deep(root, directory, output):
+    """Write every deep-tier advert, with that day's screening rules, to one file.
+
+    Each advert is charged to the same budget as a single read. Returns the
+    number written and the references refused because the budget ran out.
+    """
+    index = json.loads((directory / "context_index.json").read_text())
+    deep = index["investigation"]
+    results = [read_case(root, directory, reference) for reference in deep]
+    written = [r for r in results if "description" in r]
+    refused = [r["reference"] for r in results if "description" not in r]
+    runs = {r["source_policy_reference"] for r in written}
+    lines = ["# Deep-tier adverts", "", "## Screening rules by run", ""]
+    for name, rules in _screening_settings(directory, runs).items():
+        lines.append(f"- {name}: {json.dumps(rules, ensure_ascii=False)}")
+    for result in written:
+        case = index["cases"][result["reference"]]
+        decision = case.get("suitability") or case.get("not_assessed_because")
+        lines += [
+            "",
+            f"## {result['reference']} ({deep[result['reference']]}): "
+            f"{result['title']}",
+            f"Run: {result['source_policy_reference']} | "
+            f"{'selected' if case.get('selected') else 'nonselected'} | "
+            f"decision: {decision} | truncated: {result['truncated']}",
+            "",
+            result["description"],
+        ]
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(written), refused
+
+
+def main():
+    """Print adverts by reference (C001 C017), or write all deep adverts (--deep).
+
+    Several references per call, or --deep for the whole deep tier, keep the
+    review within Copilot's turn limit; each advert is still charged to the
+    same budget as a separate read.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("references", nargs="+")
+    parser.add_argument("references", nargs="*")
+    parser.add_argument("--deep", action="store_true")
     parser.add_argument("--directory", type=Path, default=Path("artifacts/weekly"))
     args = parser.parse_args()
+    if args.deep:
+        output = args.directory / "deep_adverts.md"
+        count, refused = write_deep(Path.cwd(), args.directory, output)
+        print(json.dumps({"written": count, "path": str(output), "refused": refused}))
+        return
+    if not args.references:
+        parser.error("give C references or --deep")
     for reference in args.references:
         result = read_case(Path.cwd(), args.directory, reference)
         print(json.dumps(result, ensure_ascii=False))

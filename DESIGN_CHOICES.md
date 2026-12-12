@@ -1050,3 +1050,17 @@ partial review publish with its missing references listed. A complete count
 proves each listing received a judgement, not that each judgement is right.
 `weekly_context.py` is now 434 lines; selection lives in `weekly_sample.py` so
 the pack builder stays one responsibility (assembling the reading pack).
+
+## 2026-12-12 — Weekly review ran out of turns (run 48962555149)
+
+The first two-tier run stopped at its own `max-turns: 24` setting after 4.3
+minutes: "Maximum LLM invocations exceeded (24 / 24)". About 8 turns went on
+orientation, 5 on reading deep adverts, 4 on re-reading oversized output and 6
+on investigating one advert's historical settings through refused Git commands.
+No verdicts or report were written. Time was not the constraint; turns were.
+Fixes: `max-turns: 60`; `weekly_context_read --deep` writes all deep adverts
+and each run's title exclusions and salary cap to `deep_adverts.md` in one
+call; the prompt orders light verdicts first and saves as it goes. The deep
+tier for 7–11 December needs about 303,000 characters, so the reading limit
+rose from 250,000 to 320,000. "unsupported protocol version" log errors also
+appear in successful runs and are not a cause.

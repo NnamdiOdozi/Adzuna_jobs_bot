@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
-from jobs_bot.weekly_context_read import main, read_case
+from jobs_bot.weekly_context_read import main, read_case, write_deep
 
 
 class WeeklyContextReadTests(unittest.TestCase):
@@ -94,6 +94,39 @@ class WeeklyContextReadTests(unittest.TestCase):
             with patch("jobs_bot.weekly_context_read.Path.cwd", return_value=self.root):
                 main()
         self.assertEqual(shown.call_count, 2)
+
+    def test_deep_file_holds_adverts_and_that_days_screening_rules(self):
+        """One command writes the deep tier with each run's exclusions and cap."""
+        self.index["investigation"] = {"C001": "close_call", "C002": "random_control"}
+        for case in self.index["cases"].values():
+            case["run_directory"] = "day"
+        self.index["settings"]["max_full_adverts"] = 1
+        self.save_index()
+        config = (
+            '[search]\nexclude_role_title_keywords = ["sales"]\n'
+            "max_salary_gbp = 50000\n"
+        )
+        (self.directory / "inventory.json").write_text(
+            json.dumps(
+                {
+                    "days": {
+                        "2026-12-07": [
+                            {
+                                "directory": "day",
+                                "source_policies": {"config.toml": config},
+                            }
+                        ]
+                    }
+                }
+            )
+        )
+        output = self.directory / "deep_adverts.md"
+        count, refused = write_deep(self.root, self.directory, output)
+        text = output.read_text()
+        self.assertEqual((count, refused), (1, ["C002"]))
+        self.assertIn("## C001 (close_call): Graduate", text)
+        self.assertIn('"exclude_role_title_keywords": ["sales"]', text)
+        self.assertIn('"max_salary_gbp": 50000', text)
 
     def test_unknown_missing_and_escaping_evidence_fail(self):
         """Never turn arbitrary tool arguments into filesystem reads."""
