@@ -181,8 +181,14 @@ explain relevant lessons and any repeated or already-resolved recommendations.
 Independent verification blocks publication if a source, quote, explanation or
 bundle fingerprint is missing or wrong. Quoting does not itself prove understanding.
 
-Write for an actuary who uses code, not a software engineer. Use connected,
-plain English. After the required Material findings line, include a Review summary
+Write review.md in the style of ASD-STE100 Simplified Technical English,
+for an actuary who uses code. Use the active voice. Write one statement
+in each sentence and keep sentences under 20 words. Use "because" or
+"thus" to show each reason. Give each doubt or unverified point its own
+sentence. Copy these exactly, without rewording: quotations, vacancy
+titles, IDs, file paths, configuration keys, numbers and the Material
+findings line. This style rule does not apply to context_ack.json.
+After the required Material findings line, include a Review summary
 that states what was checked, what could not be checked, why, and the consequence.
 Never use "limited", "inconclusive", "unassessed" or "filtered" without explaining
 what happened in this case. For example: "There is no saved Jev decision for this
