@@ -61,6 +61,17 @@ class WeeklySampleTests(unittest.TestCase):
         self.assertEqual(list(chosen.values()).count("random_control"), 1)
         self.assertEqual(chosen, choose_deep(cases, list(cases), REVIEW, "2026-12-07"))
 
+    def test_unassessed_missing_text_fills_spare_incomplete_places(self):
+        """A listing with no Jev margin and no Exa text is not skipped."""
+        cases = {
+            "C001": _case("A", margin=0.4, exa_status="none_saved"),
+            "C002": _case("B", exa_status="unavailable"),
+            "C003": _case("C", margin=0.1, exa_status="enriched"),
+        }
+        review = {**REVIEW, "deep_sample_size": 1, "deep_title_rule_removals": 0}
+        chosen = choose_deep(cases, list(cases), review, "2026-12-07")
+        self.assertEqual(chosen, {"C002": "incomplete_evidence"})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,7 +9,8 @@ facts (Exa text status, unassessed reasons) that the report states as given.
 
 The deep sample targets where the daily bot was most likely to err:
 - ``title_rule``: removed by an excluded title word, which may be too broad;
-- ``incomplete_evidence``: no Exa text (``exa_status`` missing/unavailable);
+- ``incomplete_evidence``: no Exa text (``exa_status`` missing/unavailable),
+  Jev-assessed first, then unassessed listings for any spare places;
 - ``salary_close_call``: Jev's salary decision had a small probability margin;
 - ``random_control``: a reproducible random draw, because Jev can be confidently
   wrong and close calls alone would never reveal that;
@@ -110,9 +111,11 @@ def choose_deep(cases, representatives, review, seed):
     )
     add(
         "incomplete_evidence",
+        # Jev decisions made on partial text come first (closest calls first);
+        # unassessed listings without full text fill any places left over.
         [
             r
-            for r in by_margin("margin")
+            for r in by_margin("margin") + sorted(representatives)
             if cases[r].get("exa_status") in (None, "unavailable")
         ],
         review["deep_incomplete_evidence"],

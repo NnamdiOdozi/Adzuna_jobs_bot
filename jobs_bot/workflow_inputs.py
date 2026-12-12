@@ -51,6 +51,37 @@ def settings(config):
     return values
 
 
+def daily_settings(config):
+    """Return the daily workflow's step outputs from config.toml.
+
+    Deliberately reads only [archive], [ranking].receipt_directory, [report],
+    [code_checks] and [delivery_recovery], so broken experiment or agent
+    settings cannot block the email. Output names, values and order match
+    the inline script this replaced in daily-jobs.yml.
+    """
+    archive, report = config["archive"], config["report"]
+    values = {
+        "directory": str(archive["directory"]),
+        "artifact_name": str(archive["artifact_name"]),
+        "retention_days": str(archive["retention_days"]),
+        "ranking_directory": config["ranking"]["receipt_directory"],
+        "report_directory": report["directory"],
+        "report_artifact_name": report["artifact_name"],
+        "report_enabled": str(report["enabled"]).lower(),
+    }
+    for name, value in config["code_checks"].items():
+        if type(value) is not int or value <= 0:
+            raise ValueError("Invalid code-check timing")
+        values[f"checks_{name}"] = str(value)
+    for name in ("receipt_directory", "artifact_name"):
+        values[f"receipt_{name}"] = config["delivery_recovery"][name]
+    for value in values.values():
+        # A newline would let a setting inject an extra GitHub step output.
+        if not isinstance(value, str) or re.search(r"[\r\n]", value):
+            raise ValueError("Invalid daily workflow setting")
+    return values
+
+
 def main():
     """Print a snapshot path or write settings to GitHub's step-output file."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -58,14 +89,15 @@ def main():
     choose = commands.add_parser("choose")
     choose.add_argument("--directory", required=True)
     choose.add_argument("--filename", default="")
-    output = commands.add_parser("settings")
-    output.add_argument("--config", default="config.toml")
+    for name in ("settings", "daily-settings"):
+        commands.add_parser(name).add_argument("--config", default="config.toml")
     args = parser.parse_args()
     if args.command == "choose":
         print(choose_snapshot(args.directory, args.filename))
     else:
+        reader = daily_settings if args.command == "daily-settings" else settings
         with Path(args.config).open("rb") as stream:
-            values = settings(tomllib.load(stream))
+            values = reader(tomllib.load(stream))
         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
             for name, value in values.items():
                 print(f"{name}={value}", file=stream)

@@ -33,38 +33,7 @@ jobs:
       - name: Read archive settings
         id: archive
         continue-on-error: true
-        run: |
-          python - <<'PY'
-          import os, tomllib
-          from pathlib import Path
-          settings = tomllib.loads(Path('config.toml').read_text())
-          config = settings['archive']
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
-              for name in ('directory', 'artifact_name', 'retention_days'):
-                  value = str(config[name])
-                  if '\n' in value or '\r' in value:
-                      raise ValueError('Invalid archive setting')
-                  print(f'{name}={value}', file=stream)
-              ranking_directory = settings['ranking']['receipt_directory']
-              if '\n' in ranking_directory or '\r' in ranking_directory:
-                  raise ValueError('Invalid ranking receipt directory')
-              print(f'ranking_directory={ranking_directory}', file=stream)
-              for name in ('directory', 'artifact_name'):
-                  value = settings['report'][name]
-                  if not isinstance(value, str) or '\n' in value or '\r' in value:
-                      raise ValueError('Invalid report setting')
-                  print(f'report_{name}={value}', file=stream)
-              print(f"report_enabled={str(settings['report']['enabled']).lower()}", file=stream)
-              for name, value in settings['code_checks'].items():
-                  if type(value) is not int or value <= 0:
-                      raise ValueError('Invalid code-check timing')
-                  print(f'checks_{name}={value}', file=stream)
-              for name in ('receipt_directory', 'artifact_name'):
-                  value = settings['delivery_recovery'][name]
-                  if not isinstance(value, str) or '\n' in value or '\r' in value:
-                      raise ValueError('Invalid receipt setting')
-                  print(f'receipt_{name}={value}', file=stream)
-          PY
+        run: python -m jobs_bot.workflow_inputs daily-settings
       - name: Require passing tests for the checked-out code
         env:
           GITHUB_TOKEN: ${{ github.token }}

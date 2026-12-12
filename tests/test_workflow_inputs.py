@@ -4,13 +4,14 @@ import copy
 import io
 import json
 import tempfile
+import tomllib
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 from jobs_bot.snapshots import create_snapshot
-from jobs_bot.workflow_inputs import choose_snapshot, main, settings
+from jobs_bot.workflow_inputs import choose_snapshot, daily_settings, main, settings
 
 
 def _config():
@@ -44,6 +45,19 @@ class WorkflowInputTests(unittest.TestCase):
         path = self.root / filename
         path.write_text(json.dumps(snapshot), encoding="utf-8")
         return path
+
+    def test_daily_settings_ignore_broken_experiment_configuration(self):
+        """Experiment or agent mistakes must not block the daily email."""
+        config = tomllib.loads(Path("config.toml").read_text())
+        expected = daily_settings(config)
+        for section in ("experiment", "agentic", "qwen"):
+            config.pop(section, None)
+        config["ranking"]["base_url"] = "http://wrong.example"
+        self.assertEqual(daily_settings(config), expected)
+        self.assertEqual(expected["report_enabled"], "true")
+        config["code_checks"]["wait_seconds"] = 0
+        with self.assertRaises(ValueError):
+            daily_settings(config)
 
     def test_explicit_filename_and_latest_capture(self):
         """Select by captured time rather than filename or file write order."""

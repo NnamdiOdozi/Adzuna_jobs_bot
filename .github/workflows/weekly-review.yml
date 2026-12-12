@@ -117,6 +117,7 @@ jobs:
           name: weekly-review-draft
           path: artifacts/weekly
       - name: Save report automatically or propose changes for approval
+        id: save
         env:
           GH_TOKEN: ${{ github.token }}
           MONDAY: ${{ needs.inventory.outputs.monday }}
@@ -127,6 +128,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           paths="$(python -m jobs_bot.weekly_review --check-outcome artifacts/weekly/review.md artifacts/weekly/proposal.patch)"
+          echo "proposal=$([ -n "$paths" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
           if [ -n "$paths" ]; then
             branch="weekly-review-${MONDAY}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
             git switch -c "$branch"
@@ -152,6 +154,29 @@ jobs:
             git push origin "HEAD:refs/heads/${DEFAULT_BRANCH}"
             echo "Saved reports/weekly/${MONDAY}.md directly; no approval required."
           fi
+
+      # The report is already saved here, so a failed notification only warns.
+      - name: Notify that the weekly review finished
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          MONDAY: ${{ needs.inventory.outputs.monday }}
+          PROPOSAL: ${{ steps.save.outputs.proposal }}
+          REPORT_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/reports/weekly/${{ needs.inventory.outputs.monday }}.md
+          PULLS_URL: ${{ github.server_url }}/${{ github.repository }}/pulls
+        run: |
+          if [ "$PROPOSAL" = yes ]; then
+            body="Week of ${MONDAY}: a proposed change awaits your approval. ${PULLS_URL}"
+          else
+            body="Week of ${MONDAY}: report saved. ${REPORT_URL}"
+          fi
+          case "$NTFY_URL" in https://*) ;; *) echo "::warning::NTFY_URL missing or not HTTPS; no notification sent."; exit 0 ;; esac
+          [ -n "$NTFY_TOPIC" ] || { echo "::warning::NTFY_TOPIC missing; no notification sent."; exit 0; }
+          curl --fail --silent --show-error --max-time 10 --retry 2 \
+            -H "Title: Adzuna jobs bot: weekly review finished" \
+            -H "Tags: white_check_mark" \
+            -d "$body" "${NTFY_URL%/}/${NTFY_TOPIC}" \
+            || echo "::warning::Ntfy notification failed; the report is saved."
 
   notify-failure:
     needs: [inventory, review, verify, publish]

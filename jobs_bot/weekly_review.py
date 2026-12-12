@@ -31,12 +31,10 @@ REPORT_FILES = (
 ALLOWED_PATCH_PATHS = (
     re.compile(r"config\.toml"),
     re.compile(r"prompts/[A-Za-z0-9_.-]+\.(?:json|md)"),
-    re.compile(
-        r"jobs_bot/(?!weekly_(?:review|context|context_read|context_check|advert_fetch)\.py)[A-Za-z0-9_]+\.py"
-    ),
-    re.compile(
-        r"tests/test_(?!weekly_(?:review|context|context_read|context_check|advert_fetch)\.py)[A-Za-z0-9_]+\.py"
-    ),
+    # The reviewer may never edit any weekly-review module or its tests, so it
+    # cannot change how its own sample, checks or report header are produced.
+    re.compile(r"jobs_bot/(?!weekly_)[A-Za-z0-9_]+\.py"),
+    re.compile(r"tests/test_(?!weekly_)[A-Za-z0-9_]+\.py"),
 )
 MAX_PATCH_BYTES = 60_000
 MAX_PATCH_FILES = 12

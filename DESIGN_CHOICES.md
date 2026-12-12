@@ -1064,3 +1064,22 @@ call; the prompt orders light verdicts first and saves as it goes. The deep
 tier for 7–11 December needs about 303,000 characters, so the reading limit
 rose from 250,000 to 320,000. "unsupported protocol version" log errors also
 appear in successful runs and are not a cause.
+
+## 2026-12-12 — Verbosity review outcomes
+
+- Daily settings: the 29-line inline script in `daily-jobs.yml` became
+  `workflow_inputs daily-settings`. It reads only the sections the daily run
+  needs, so experiment or agent settings cannot block the email. Before the
+  switch, both versions wrote identical outputs from the real `config.toml`.
+- Deep sample: unassessed listings without Exa text now fill spare
+  "incomplete evidence" places (Jev-assessed ones still come first).
+- Copilot's patch limits now exclude every `weekly_*` module and test. The
+  old list missed `weekly_sample.py` and `weekly_report.py`, so a proposal
+  could have changed how its own sample and report header are produced.
+- Copilot instructions were rewritten once (331 to 275 lines) without dropping
+  a requirement; the "Context coverage" section is replaced by Python's header.
+- Shared configuration checks were measured and rejected: 34 of 185 checks are
+  simple one-value rules (about 18%); a shared table would save roughly 15–20
+  lines net. The rest validate data shapes or multi-value rules.
+- Successful weekly reviews now send an Ntfy message with the report link (or
+  the pull-request list when a change is proposed). A failed send only warns.
