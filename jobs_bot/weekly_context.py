@@ -5,6 +5,8 @@ The pack includes current requirements, owner-approved lessons, protected exampl
 and compact weekly decisions. Full adverts remain in the archive, referenced by
 an index for ``weekly_context_read`` to retrieve only when a finding needs them.
 The word limit controls this pack, not the model's entire conversation or tokens.
+Each distinct advert is marked LIGHT (verdict from summary and extracts) or DEEP
+(read in full); ``weekly_sample`` chooses the deep sample.
 """
 
 import hashlib
@@ -12,6 +14,8 @@ import json
 import re
 import tomllib
 from pathlib import Path
+
+from jobs_bot.weekly_sample import choose_deep, extracts, group, margin
 
 _BUDGETS = (
     "max_initial_words",
@@ -25,6 +29,13 @@ _BUDGETS = (
     "max_retrieved_chars",
     "max_advert_chars",
     "min_quote_chars",
+)
+_SAMPLE_COUNTS = (
+    "deep_sample_size",
+    "deep_title_rule_removals",
+    "deep_incomplete_evidence",
+    "deep_salary_close_calls",
+    "deep_random_controls",
 )
 _POLICIES = ("prompts/jev_suitability.json", "prompts/jev_salary.json")
 
@@ -63,11 +74,18 @@ def load_settings(root, config_path="config.weekly-review.toml"):
         **data["context"],
         **data["sources"],
         "web": data.get("web", {"enabled": False}),
+        "review": data["review"],
     }
     for name in _BUDGETS:
         value = settings.get(name)
         if type(value) is not int or value <= 0:
             raise ValueError(f"{name} must be a positive integer")
+    review = settings["review"]
+    for name in _SAMPLE_COUNTS + ("extract_window_chars", "max_extracts"):
+        if type(review.get(name)) is not int or review[name] < 0:
+            raise ValueError(f"review.{name} must be a non-negative integer")
+    if not isinstance(review.get("extract_keywords"), list):
+        raise ValueError("review.extract_keywords must be a list of words")
     for name in ("lessons", "cases", "reviews_directory"):
         _path(root, settings[name])
     return settings
@@ -100,7 +118,7 @@ def _skip_reason(exclusions, identity):
     return f"{row.get('reason', 'unknown')}{term}"
 
 
-def _weekly_cases(root, inventory, missing):
+def _weekly_cases(root, inventory, missing, review):
     # Latest saved attempt supplies the description and decision for a repeated ID.
     # Nonselection alone is not evidence of rejection or failed Gmail delivery.
     cases, duplicate_count = {}, 0
@@ -144,6 +162,7 @@ def _weekly_cases(root, inventory, missing):
                     continue
                 duplicate_count += identity in cases
                 decision = assessments.get(identity, {})
+                place = row.get("location") or {}
                 cases[identity] = {
                     "id": identity,
                     "title": row.get("title", "Untitled"),
@@ -154,6 +173,19 @@ def _weekly_cases(root, inventory, missing):
                     "selected": identity in selected,
                     "suitability": decision.get("suitability"),
                     "salary_category": decision.get("salary_category"),
+                    "employer": (row.get("company") or {}).get("display_name", ""),
+                    "location": place.get("display_name", ""),
+                    "margin": margin(decision.get("probabilities")),
+                    "salary_margin": margin(decision.get("salary_probabilities")),
+                    "exa_status": row.get("exa_status"),
+                    # Provider text first: Exa page text can include site
+                    # navigation such as search filters mentioning "years".
+                    "extracts": extracts(
+                        row.get("original_description") or row.get("description") or "",
+                        review["extract_keywords"],
+                        review["extract_window_chars"],
+                        review["max_extracts"],
+                    ),
                     "not_assessed_because": None
                     if decision
                     else _skip_reason(exclusions, identity),
@@ -288,7 +320,9 @@ def prepare_context(root, inventory, output):
         sections.append(f"### {policy}\n" + _path(root, policy).read_text("utf-8"))
     sections.append("## Owner-approved lessons\n" + lessons)
     missing = [] if inventory["complete"] else ["Inventory reports incomplete evidence"]
-    cases, duplicates = _weekly_cases(root, inventory, missing)
+    cases, duplicates = _weekly_cases(root, inventory, missing, settings["review"])
+    groups = group(cases)
+    deep = choose_deep(cases, list(groups), settings["review"], inventory["monday"])
     protected, summaries = _protected(root, settings, missing)
     sections.append("## Protected examples\n" + "\n".join(summaries))
     history, old_omitted, shortened = _history(root, settings, inventory["monday"])
@@ -307,6 +341,12 @@ def prepare_context(root, inventory, output):
         "question, the weekly_advert_fetch command can retrieve current text via "
         "Exa within the separate web budget shown in context_manifest.json."
     )
+    sections.append(
+        "## Deep investigation list\n"
+        "Read each of these in full and give a deep verdict. Every other advert "
+        "line marked LIGHT needs a light verdict from its summary and extracts.\n"
+        + "\n".join(f"{reference} {reason}" for reference, reason in deep.items())
+    )
     text = "\n\n".join(sections) + "\n"
     # Reserve the exact maximum footer so counts never make a full pack overflow.
     total, included = len(cases), 0
@@ -317,16 +357,26 @@ def prepare_context(root, inventory, output):
     if len(text.split()) > settings["max_initial_words"]:
         raise ValueError("Mandatory review context exceeds max_initial_words")
     entries = []
+    owner = {ref: rep for rep, refs in groups.items() for ref in refs}
     for reference, row in cases.items():
+        if owner[reference] != reference:
+            # Repeats share their representative's verdict; keep the line short.
+            entries.append(
+                f"{reference} {row['date']} | same advert as {owner[reference]}\n"
+            )
+            continue
         suitability = (
             row["suitability"] or f"not assessed: {row.get('not_assessed_because')}"
         )
+        tier = f"DEEP:{deep[reference]}" if reference in deep else "LIGHT"
         entry = (
             _short(
-                f"{reference} {row['date']} {row['title']} | "
+                f"{reference} {tier} {row['date']} {row['title']} | "
+                f"{row['employer']} | {row['location']} | "
                 f"{'selected' if row['selected'] else 'nonselected'} | "
-                f"suitability={suitability} | "
-                f"pay={row['salary_category'] or 'unassessed'}",
+                f"suitability={suitability} margin={row['margin']} | "
+                f"pay={row['salary_category'] or 'unassessed'} | "
+                f"repeats={len(groups[reference])} | extracts: {row['extracts']}",
                 settings["max_digest_entry_chars"],
             )
             + "\n"
@@ -352,6 +402,9 @@ def prepare_context(root, inventory, output):
         "candidate_included": included,
         "candidate_omitted": total - included,
         "duplicates_collapsed": duplicates,
+        "distinct_adverts": len(groups),
+        "deep_total": len(deep),
+        "light_total": len(groups) - len(deep),
         "prior_review_paths": list(history),
         "prior_reviews_included": len(history),
         "prior_reviews_omitted": old_omitted,
@@ -372,6 +425,8 @@ def prepare_context(root, inventory, output):
             {
                 "schema_version": 1,
                 "cases": {**cases, **protected},
+                "groups": groups,
+                "investigation": deep,
                 "settings": settings,
                 "required_reading": {settings["lessons"]: lessons, **history},
             },

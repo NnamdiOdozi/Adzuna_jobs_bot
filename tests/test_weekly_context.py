@@ -54,6 +54,12 @@ class WeeklyContextTests(unittest.TestCase):
             f"{key} = {value}" for key, value in self.settings.items()
         )
         text += (
+            "\n[review]\ndeep_sample_size = 2\ndeep_title_rule_removals = 1\n"
+            "deep_incomplete_evidence = 0\ndeep_salary_close_calls = 0\n"
+            'deep_random_controls = 0\nextract_keywords = ["experience"]\n'
+            "extract_window_chars = 20\nmax_extracts = 2\n"
+        )
+        text += (
             '\n[sources]\nlessons="docs/lessons.md"\n'
             'cases="docs/cases.json"\nreviews_directory="reports/weekly"\n'
         )
@@ -130,6 +136,29 @@ class WeeklyContextTests(unittest.TestCase):
         self.assertIn("not assessed: reason not recorded", text)
         self.assertIn('not assessed: role_title "sales"', text)
         self.assertIn("not assessed: unexplained", text)
+
+    def test_two_tiers_group_repeats_and_mark_deep_and_light(self):
+        """Repeats share one verdict; the deep list and LIGHT lines cover the rest."""
+        jobs = [
+            self.job("one", "Analyst"),
+            self.job("two", "Analyst"),
+            self.job("three", "Clerk"),
+        ]
+        jobs[2]["original_description"] = "Needs 2 years experience in audit."
+        self.add_run("06-30-00", jobs)
+        manifest = prepare_context(self.root, self.inventory, self.output)
+        index = json.loads((self.output / "context_index.json").read_text())
+        text = (self.output / "bundle.md").read_text()
+        by_title = {row["title"]: ref for ref, row in index["cases"].items()}
+        self.assertEqual(manifest["distinct_adverts"], 2)
+        self.assertEqual(
+            sorted(index["groups"].values(), key=len)[-1], ["C001", "C003"]
+        )
+        self.assertIn("C001 2026-11-23 | same advert as C003", text)
+        self.assertIn(by_title["Clerk"], index["groups"])
+        self.assertEqual(len(index["investigation"]), 2)
+        self.assertIn("## Deep investigation list", text)
+        self.assertIn("years experience", text)
 
     def test_latest_attempt_replaces_same_id(self):
         """A repeated advert is counted once and retains the latest evidence."""

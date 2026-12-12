@@ -1028,3 +1028,25 @@ Records are written by the deciding code, not reconstructed later, so they
 describe the real decision. Runs before this change say "reason not recorded";
 a new run's unassessed vacancy with no record says "unexplained", keeping any
 remaining gap visible. Selection itself is unchanged.
+
+## 2026-12-12 — Two-tier weekly review: light verdict for all, 50 read in full
+
+Copilot previously read about 4 full adverts and summary lines for the rest,
+which could not support a conclusion about the whole week. Reading all 340
+full descriptions (about 1.4 million characters) would not fit one agent run,
+and a second model was rejected as extra complexity. Identical listings with
+the same daily decision now share one verdict (340 vacancies became 243 in
+the 7–11 December archive). Every group gets a light verdict from a summary
+line that adds employer, location, Jev's margin and short extracts around
+requirement words; extracts prefer the provider's text because 5 of 340 Exa
+pages put site search filters ("Experience Level (years)") next to keywords.
+`weekly_sample.choose_deep` picks 50 for full reading: title-rule removals,
+missing Exa text, salary close calls, 10 random controls seeded by the review
+Monday, then Jev's smallest suitability margins. Choosing by uncertainty alone
+would never surface Jev's confident mistakes, hence the controls; ten clean
+controls still leave a wide error bound (rule of three: about 30%).
+`weekly_context_check.check_verdicts` rejects malformed verdicts but lets a
+partial review publish with its missing references listed. A complete count
+proves each listing received a judgement, not that each judgement is right.
+`weekly_context.py` is now 434 lines; selection lives in `weekly_sample.py` so
+the pack builder stays one responsibility (assembling the reading pack).

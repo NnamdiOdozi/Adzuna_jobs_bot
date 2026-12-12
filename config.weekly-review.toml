@@ -2,21 +2,30 @@
 # Initial context is limited in words; advert retrieval uses character limits.
 [context]
 min_quote_chars = 40
-max_initial_words = 40000
+max_initial_words = 80000
 max_lessons_chars = 6000
 max_history_reviews = 6
 max_history_chars = 6000
 max_protected_cases = 12
 max_case_summary_chars = 300
-max_digest_entry_chars = 300
-max_full_adverts = 12
-max_retrieved_chars = 80000
+max_digest_entry_chars = 700
+max_full_adverts = 50
+max_retrieved_chars = 250000
 max_advert_chars = 12000
 
 [review]
-# Minimum full-description sample for each weekly review, read by Copilot.
-min_selected_sample = 3
-min_nonselected_sample = 3
+# Two tiers: every distinct advert gets a light verdict from its summary line;
+# deep_sample_size adverts are read in full. Places not taken by the groups
+# below go to Jev's closest suitability calls (see jobs_bot/weekly_sample.py).
+deep_sample_size = 50
+deep_title_rule_removals = 5
+deep_incomplete_evidence = 5
+deep_salary_close_calls = 5
+deep_random_controls = 10
+# Light-tier extracts: short passages around these words in each description.
+extract_keywords = ["experience", "years", "degree", "qualified", "language", "fluent", "salary", "commission", "based in", "visa"]
+extract_window_chars = 90
+max_extracts = 4
 
 [sources]
 lessons = "docs/WEEKLY_REVIEW_LESSONS.md"

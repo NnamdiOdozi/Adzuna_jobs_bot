@@ -146,9 +146,15 @@ limits. Changes to lessons need a separate owner-approved edit, so an agent's
 recommendation cannot become policy just through repetition.
 
 [config.weekly-review.toml](../config.weekly-review.toml) caps the initial bundle
-at 40,000 words and further advert reading at 80,000 characters across at
-most 12 distinct adverts. These are explicit word/character counts, not model
-tokens. The initial digest must contain every vacancy summary; exceeding the word
+at 80,000 words and further advert reading at 250,000 characters across at
+most 50 distinct adverts. These are explicit word/character counts, not model
+tokens. The review has two tiers. Identical listings with the same daily
+decision are grouped; each group gets a light verdict from an expanded summary
+line with requirement extracts, and 50 chosen by `jobs_bot/weekly_sample.py`
+(Jev's close calls, title-rule removals, missing Exa text, salary close calls
+and 10 seeded random controls) are read in full. Copilot writes one verdict
+per group to `verdicts.json`; the published report states deep and light
+coverage and lists any missing references. The initial digest must contain every vacancy summary; exceeding the word
 cap fails visibly with the required size, rather than dropping later weekdays.
 The digest includes
 both selected and nonselected jobs. To investigate a concern the reviewer asks

@@ -88,16 +88,18 @@ def read_case(root, directory, reference):
 
 
 def main():
-    """Print one vacancy selected by its bundle reference, such as C001."""
+    """Print vacancies selected by bundle references, such as C001 C017.
+
+    Several references per call let the deep tier fit Copilot's turn limit;
+    each one is still charged to the same budget as a separate read.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("reference")
+    parser.add_argument("references", nargs="+")
     parser.add_argument("--directory", type=Path, default=Path("artifacts/weekly"))
     args = parser.parse_args()
-    print(
-        json.dumps(
-            read_case(Path.cwd(), args.directory, args.reference), ensure_ascii=False
-        )
-    )
+    for reference in args.references:
+        result = read_case(Path.cwd(), args.directory, reference)
+        print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

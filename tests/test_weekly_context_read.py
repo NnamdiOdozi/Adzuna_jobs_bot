@@ -1,13 +1,14 @@
 """Check bounded retrieval against saved adverts without APIs or credentials."""
 
 import json
+import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
-from jobs_bot.weekly_context_read import read_case
+from jobs_bot.weekly_context_read import main, read_case
 
 
 class WeeklyContextReadTests(unittest.TestCase):
@@ -85,6 +86,14 @@ class WeeklyContextReadTests(unittest.TestCase):
             usage["characters"],
             sum(len(json.dumps(r, ensure_ascii=False)) for r in results),
         )
+
+    def test_command_reads_several_references_in_one_call(self):
+        """One call returns each advert so the deep tier fits the turn limit."""
+        argv = ["read", "C001", "C001", "--directory", str(self.directory)]
+        with patch.object(sys, "argv", argv), patch("builtins.print") as shown:
+            with patch("jobs_bot.weekly_context_read.Path.cwd", return_value=self.root):
+                main()
+        self.assertEqual(shown.call_count, 2)
 
     def test_unknown_missing_and_escaping_evidence_fail(self):
         """Never turn arbitrary tool arguments into filesystem reads."""
