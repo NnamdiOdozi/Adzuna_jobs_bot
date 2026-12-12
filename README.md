@@ -56,7 +56,7 @@ flowchart TB
     F --> G[After send: save history]
     G --> H[On GitHub: commit history and archive evidence]
   end
-  D --> E
+  first --> second
   H -. Saved candidates: replay without a new search .-> E
 ```
 
@@ -88,7 +88,7 @@ flowchart TB
     F --> G[Save the report to reports/weekly]
     F -. If a fix is proposed .-> H[Pull request waits for your approval]
   end
-  D --> E
+  prepare --> review
 ```
 
 Each Saturday, Copilot checks the past week's emails for mistakes the daily bot
