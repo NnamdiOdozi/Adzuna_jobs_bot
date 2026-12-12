@@ -2,15 +2,15 @@
   "context": {
     "settings": {
       "min_quote_chars": 40,
-      "max_initial_words": 40000,
+      "max_initial_words": 80000,
       "max_lessons_chars": 6000,
       "max_history_reviews": 6,
       "max_history_chars": 6000,
       "max_protected_cases": 12,
       "max_case_summary_chars": 300,
-      "max_digest_entry_chars": 300,
-      "max_full_adverts": 12,
-      "max_retrieved_chars": 80000,
+      "max_digest_entry_chars": 700,
+      "max_full_adverts": 50,
+      "max_retrieved_chars": 320000,
       "max_advert_chars": 12000,
       "lessons": "docs/WEEKLY_REVIEW_LESSONS.md",
       "cases": "docs/weekly_review_cases.json",
@@ -21,16 +21,40 @@
         "max_advert_chars": 12000,
         "max_total_chars": 80000,
         "timeout_seconds": 30
+      },
+      "review": {
+        "deep_sample_size": 50,
+        "deep_title_rule_removals": 5,
+        "deep_incomplete_evidence": 5,
+        "deep_salary_close_calls": 5,
+        "deep_random_controls": 10,
+        "extract_keywords": [
+          "experience",
+          "years",
+          "degree",
+          "qualified",
+          "language",
+          "fluent",
+          "salary",
+          "commission",
+          "based in",
+          "visa"
+        ],
+        "extract_window_chars": 90,
+        "max_extracts": 4
       }
     },
     "monday": "2026-12-07",
     "friday": "2026-12-11",
-    "initial_characters": 59870,
-    "initial_words": 7214,
+    "initial_characters": 138751,
+    "initial_words": 19660,
     "candidate_total": 340,
     "candidate_included": 340,
     "candidate_omitted": 0,
     "duplicates_collapsed": 0,
+    "distinct_adverts": 243,
+    "deep_total": 50,
+    "light_total": 193,
     "prior_review_paths": [
       "reports/weekly/2026-12-07.md",
       "reports/weekly/2026-11-23.md"
@@ -38,44 +62,1370 @@
     "prior_reviews_included": 2,
     "prior_reviews_omitted": 0,
     "missing_evidence": [],
-    "shortened_sections": [
-      "reports/weekly/2026-12-07.md"
-    ],
+    "shortened_sections": [],
     "archive_complete": true,
     "digest_complete": true,
-    "reading_limited": true,
-    "coverage": "limited",
-    "sha256": "5e0768915320a781a4947c2d2f318392dad6777851f8d16e535ece68dcfafb8b"
+    "reading_limited": false,
+    "coverage": "complete",
+    "sha256": "4a5a4a842dd77f24b2f6d6b541f27f445cda594267e3223b96455b6d9791cc35"
   },
   "retrieval": {
-    "characters": 18785,
+    "characters": 318175,
     "adverts": [
-      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:X3paZW10MGhIb2xYcnRBM0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa3RtTVd0WFptOUZja3hVU3pWWldETm9lVkJZUVdoSVdFUmFTMlJwV0VkV05rMU5WVGh6YkRoNFFXb3lhbFZGVlZOTlVFRkdORVEzWlVOSk1GTTNZbTF6WlhwT01FbGhObTlCWldOUWNuTmZTMUUwU3pVeVJtNXZOV1phTVhCUVpWVlphMmQwY1dwZmJVUkJOWFIxY0hSNVFrRnJMVWg0VmsxdVNrcHlRbEZvWkdGVVFYWVNGM1J0WTFkaE5UTkRRelJ4Y1hkaWExQjNkbWsxT0VFd0dpSkJTRTR3UlRkSWJrWldTVlZaTlV4WVdrdDNTRTQ0Y1dOUmFtdzNTVlZtVEdGbjo3MDE5MzBjMA",
+      "archive/2026-12-08_06-30-36_GMT/job-run-report/candidates.json#jsearch:ZTRoMHphRnNBTmozcTdxeUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbWQ2TWtGdlluZEJUbTQzYUVjelNUazBORWhsZUZkSVUwNUVia1ozVDE4eE16VkRTbXR4VERBMFMzaGxSWE00ZFRoWVIyZERjREZIUmxVME1qUmthVlkwVGtkSWVHTlhXSE5qUlVGQ1FUUXpjalZwZFhWd1RITnFabTAwTjFoSlQyWjVaMlI2ZDBKcVlrRTFkVjl0YzBVd09EaGlVRnBmTUhNeFpVTjJWVnBhVlVKTU1rZ1NGMGR4VVZoaE9WTlBUWFZ5TXpWT2IxQXRaVmRJTUVGUkdpSkJTRTR3UlRkR09XOVFjMVJaVWkxblkybDRTSEZ3ZW5WMVJsUnJZbVZGU214Qjo4YWVlYjMwOA",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:YWw0andNeUswd0JwSUN3a0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbk5HUkRkNFdVUkxRMFJyZUhJNWFuaHlTRTFSWVhWUFlVOHdSVmh6ZFZCUlluRnpjWGxoTkZwaExUZDVXRUpGVjNVeWRFRlJhM2RUT0RWNlpFaERSRTlrTW5CbFdYQnljbDlFZG1nMk1WQjVaRWxFV0VaWVJIQnVTbGR5WVVKTVZHdEVhVmhYWDFBNVgwZGpOMWxDY0RkcGJEUmtkM0E1YVhoMlprSkdUWGhSUlZnd1FYSVNGM05hWjJKaE5WUmhRVGt5WlRWT2IxQnZPWEZsYjFGM0dpSkJTRTR3UlRkSFZuWTJObGRzZWsxeGNrUlFlRmxpV0ZwUVpERklWV2RRYzBOUjpjN2RhYzdjOA",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:Z3lUVmd6cEZDd09ZUE16N0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa05SY1doMFdWRmpSa2hEVkhsamFXVXdhME5RVEVnd1FrZHFRazh4ZWxkYWJXUlNRVTU0TUhsaFNrbElTVk01TW5ocGNreHJZVXhpVjJOWmRFeGlhRTlQWDJWelFWTnVTVlI1VlZSMk5rUmFWVkZ4VFdOVmJGSllTRUpSUzBSTFdXaEdXbVZJY0hSWGNXaFRiekZUVDFocWRWTk1WblpuVDIwd1lreEhNSHBqV1RseFZta1NGM1J0WTFkaE5UTkRRelJ4Y1hkaWExQjNkbWsxT0VFd0dpSkJTRTR3UlRkR09IWlhXbkJxVURCTWVHc3dRamswUW1KRVNuaHlRbTl5YWt4Ujo3NDNlMjM2NA",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:UXhEeFc5VW80YUI3aVdBV0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZWEJJYmtwTWFWVmhNVlkzVWw5UlF6UmFTbGRrUjJ0SlozcElSRzVmY1ZobGJGcDVVVnBoZWxGMmRFOVBkM2hQZDJoWmNITmZPR1E0WHpjMk9VOTBka1J3TTFGdFMzRXhNWGt5ZDNGMVJEUTRaMjE1VDJoUmREVkRjVm94YW5ka05qWmpVbWxEVm5adlJEWmZkblJoTm5KYVJWRlpObk5wYmxKQ1JFa3hTSEpmTVRKeFZtOFNGMUJyWTJGaFgyazVUMkYxY3pCUVJWQnJUbVYyZVVGekdpSkJTRTR3UlRkSFMyVklZVEZrU2s1VWR6bDVYekZEVURCVVkzZEJOM0pMYzBWMzplNDY1ZjMyMA",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:T2hGT09pV0VxMFFjaGIybUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV2xEWXpWck4wMTFNVXB5WHpKMVVqZ3hkRXBtVXpWVFpHUnBXSFUxZGxsaFRUWm9UMkYxWW1WcVdqUXRNbUY2UVZoblZsaHRNa3hhYVZKSmVuTmZaMWszY1hKaU1taFpYMjQ1Ymxaa2NUQXdVa05XVkRJNWVGaHRjbTFYVmpCcFZXOVFaREpzVW05alR6TTFiSEpmYnpka09IRjJTMmxsZW1WbGIyWmxjVzEzTkVwWGQyOFNGM1JYWTFkaE9YVnZTRWxtVXpWT2IxQmZjRjlTTUVGckdpSkJTRTR3UlRkRlRHbHJYelZsVEVaSlZrVk9hR1JmZHkwME4yVk9kMnB6VUMxQjplODc2NTFiOA",
+      "archive/2026-12-08_06-30-36_GMT/job-run-report/candidates.json#jsearch:TThNaFVpOERNLXhuelBaTEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV0ZLYkhWdE1sOUNTblpTY1ZSdlUxTk9hR2cwYWpoblRGaEhVR0o2VXkwM1VuRXhiR05JWmpsYWMycEVXamMyVVVKclduaHNZa0UyVms1ek1XMUpXSEYzYzB0bk5VOXJPWHA2TTNsVkxWQm1iRTFJV2tSRVkyVlBZbGhrTm5waGFGSXlTVkpxTUZWeE16UmhUWEZzVEdSbFgwTkROMkZDZUdsb1QwRm9hVzVvTUVFeFJWZ1NGMGMyVVZoaExYVkNTVzlxVnpWT2IxQjBjM1ZDZVZGWkdpSkJTRTR3UlRkR2RtOXJjSEZGYkZSVVFUbHhXVTlVWVU1SFowdHlkRXg0TW1sMzpmYjBlY2E3NA",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:M0pUYjF6OEdyRmpCSWlxNUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVTVXUVRsTlNVUnVZbXRGVWxGalExZHFWa0pWTm5vMGFXZDZOVFpZVjJOTk5FVlpkemN3ZG5OdlpuTTFVazl0V2xwaFdVZHBNRWRSTjJnMFpFa3lOMXBIWkVOU1RVVlFRMlpTU0dSeU5FRm1ja1oxWDJ0NVdtazVlamRDUldRMWFVNXJMVXBLZFVaNE1sOUNhVFIyVUY5RVNqbDFOM2xDTWtReGNFSm1MWHBwTjB4MlFWVVNGM1V5WTFkaE9WZE5Semt5VEhkaWExQjNZek5YTmtGTkdpSkJTRTR3UlRkSFZWaHZPSEJhUmtOS1ZUWlNOMmxWZUZod2FIZExkM0F3UWpWMzplNDY1ZjMyMA",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:Q3pJUDBzZVljNkJWZjE3dUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVkl3ZVVkQlNXSmpZazh4YkZob2VrMDJibVp5TTBwR1ozVnhSbVJETmxaMk0yUlVOMk5mU0hWSWJrSlpOSFZSVTI5WlZXZFJjbWxTTmw5YU0xSmpOazE2UW5kU09HTXdaazl1TVdablZXbFJWbWxmVEdaaVoyZFdOMlk1Ym5RMVZUWTNZWE5YWVhCaWFYRXRNbVpmUlVGbFpXUjZiRTUyWW14UE9VbDJYMnR1Y1ZWUU4zZ1NGekExWjJKaE9FdERUMlJtVlRWT2IxQTROREpTTWtGWkdpSkJTRTR3UlRkRmJVdGlMVGRHWkZFd2VqaHVVV0pSVEZscWFrUmpMV0poVG5OQjpiNWQ2ZTNkMQ",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:ME9SUzdiOGcyNDQwQ3hPZEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVk5tYVdKbWNFeFdhakJPY21SR01HRnVhM290Y1c5UFIxSlBPVlpMTFc1WFZXeHpaemRNY0cxVWFVUklaRXRRTmpsbllXNVlYMjFRUXpJek9HUk5lbnB0Wkd0TldqSkJPVXR1VTFkbFgxWndiRlJITlVKUUxUUklVR2RvU3poQ2FXUnRZMVozT0ZSZldrMUZkVVIwUlVoTWIzUjVOMnBCUm1JdGJIaHVYMUpRUzNsS05rb1NGekExWjJKaE5ISkRSMkUyZGpWT2IxQnNaV1pHTmxFd0dpSkJTRTR3UlRkSGIzVnVjR2gxZVZwMVluZEtjMnhyYkY5d1VVbHBTR3hwV0ZGQjo5NDYzMjQ3Mg",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:ZUV3anFaOGRzY2VkRFFqTEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbVZJZDBSV1JGRnpZVFJoTlVKeU5FSmZhMU00VGtkUmN6UTNiMm81V0dGd1ZreFBOMnhNU0hKRlUwdHVjSGc0VEVFek5FMDBWaTFJV1hVM05tSlRMV0l4ZWxwRE9GRmtkMU5LYkZJelJqVklTelpPVVRKdGFXcExRVXhEZUdKSlUxVkJWMDFWYTBsSWNWRnZXSFpEYTJvMGJtOU1YMVl4VDJGeFpVazJRbmN0U1RoVUxWRVNGMjEyVlZsaFgycHJTR0ZQTW0xTVVWQjFTWHBKYVZGSkdpSkJTRTR3UlRkSVNubFRlRVpZV214RmIwdERkM2s1YjNGV1NuWXlSakJVUmxwUjowZmYxMzQwZg",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:OXNOcFI3Vk5EWnZ0ekVpbkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbXQ0ZGpkQ1RWOW5UbXhDT0V0ZlVEZzJVazFXUmpSMFZURlJiMmxHY2poMVREUk1VRzVsWkhGSU1FNTFSbkpmUm5VNFpWZG1hbDkzYW5wQk1uWnViUzFSZVhKdFVURkNlRTFsTUZZMmNGUjJUMUp4ZW1GVWFVWkNOR3RxV0c5blRGWTVVRlJhVmpWQ1dFcFBTRVF3YkdobWJ6QjNUMEZzWHkxamRYZHdjV3MwYkVOZlYzWVNGekJ3WjJKaE9YRlFUalZFVmpWT2IxQTFUa3d6YlVGM0dpSkJTRTR3UlRkSWEzVlRVazlTU2pBMGQxRnFVRTl6ZVcxUU5UZFBha2xQZDJoQjo3MDE5MzBjMA",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:S3YxNldpM1lkOEpFTElyX0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV1pYYldoaWMyVjRlVlJzUVRsTGNEVTRUMlU1VkZWWlYwWlNNVWhPUm5STFRtSnpRMG93VG1WM1RVMUJjekZ4ZFZWTVNrOVRkV2gyV0RnM05HZ3RRWFZLWDAxQlpIQkdaRzQwUlVoc2MycG1UV1JvUVhBdGFHVkZNRzVzU1ZwSlMyRmZSRFZwZFdKSFMxQkljVWRvVUUxT1VWSjJYMnN4WmtSamJFSnpRa2QwTUcxNmJURVNGMjVtVlZsaE9XRm1RMlJoWTNkaWExQm9aR1pKZDBGTkdpSkJTRTR3UlRkSFgwMTFkVGxaVmpnM2VUTnVRbGx5VEhsRGIzWnRORmw2TTNkMzo3NjE2YWQxNA",
       "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:QmFYU1lXWUFtY2FTWUNJRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa1YwWmtOVmEwZENjeloyYXpadlZFOWlZakJFUVRobE1rNU1VSGQxUVVoUlNsRnRUR0ZMVUZGTllrbG1aa3BMTTFFME1FWlJhbmRaTTBSUU9IRXlVV1ZwWTJ0cFdGa3pTMWRYZVdWV1VXMTBSRXh3U21wc1prSnpVV2x0Ylc5clUxaGxSMlkwWkc1V1JVbzRWMjl1YUU4eFZYZFVjMVpvYTJOeE9FVkJTMlJOUlhGd1Iwc1NGekJ3WjJKaE9GTjJSMkp0YVRWT2IxQm9UMGczTkVGekdpSkJTRTR3UlRkSWJFSklWblZRT0VSeGFXbFllbmROUm5CRmEyeFNYemhwY0hWQjo1YjA3YjMzMg",
-      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:YUplcFlmWEdDOFlORWh6Z0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbkp0VldkVk5HVnRZVmRwUjJkM2VUTjZORlp0TjBzeFJGOUlTMnd5V2pST1p6UlZVRmxOWlVGR1YwdFRWR3hCVDFKM1pWY3RXRWRyVDB4U1h6TjZSVWRsVTJoRmJVSk9UM3BJY1UxTlEyY3haV0ZHVXkxM1RrSkthRUZaV21sV05XRnBZVFZDVmw5NVFqSkZjVEJrTjNvNGRuVmpaVVp5U1VwUlFVTnJjMHhmVVcxTlQzZ1NGMDFGWTJGaE5qZHRTRTFoYURWT2IxQnVjVWMzTmtGdkdpSkJTRTR3UlRkR2FrVXhkalpKVTE5WE5FWktOa05DU0RaRVJpMU9WMnB3TVY5UjplOTBjNWZhMQ",
-      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:X2gzYUg1blB4OUtsQS1FVUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa2x1YzBnM2NYUjZVelZHTXpWSVdGQkhaR2RPWDAxMVZHZERia3hZYldzdFRrcFpSbVJqY3pWVVpscE9abnBuVmtkUmNqbHlNalpNT0VWWFFVdHdOVWxEVW5SblVqTm1hbEJaUWtGR1pVRlVXak5aUjA1cWFXNUpObkUwVG10amIzQkNNR2N4WmxSM1JHZFVlVXd0YVU0eFlXcFFORzltU0VaWVRXTk5Wa0ZTTlZreVQyOFNGekExWjJKaE9FdERUMlJtVlRWT2IxQTROREpTTWtGWkdpSkJTRTR3UlRkSFVHWTRlVUpuVVRWeVNHVTFORTlwYjNScFkwWllPSEZKUjB4MzpmZDhkNjY3Ng"
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:Z29GOVFzVlVYSV9ZNUNaeUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbUpoU214bWJqQkNhV3RaZFRCMFowMWtUVUo2V0dsNFQyVXpaR2RZUlRWd1ExTmxUa0psVkZOYWRVTmtXREJJZEZGaVNGVlBObEpvZW5VMFEwWjRVbGwyU1ZkTGMySTRUbk5KTkY5RlpYQkdSVnBCWXpsamVHVnJiRlY0Wlc5WlMxcDRjbmt3TkhabUxUSmhlRE5rUTFjMmVEZGlTME51TVdGa2VFNXNlWGhoTVd0dlVFMFNGM1pLWjJKaE9FdElTQzFNUzJ0UVNWQXlOWEV3Y1ZGVkdpSkJTRTR3UlRkSVowUlFNMFphTjA1WE9HODFjMmRDWlZjM1Z6UlVMWGMxU1haMzpmZTAxYzk4Ng",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:MEdCRVUzRWhXMkU0aGVRSUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVGhYWWpBM1V6ZEpSMDFUWWtOYUxYWnVPVnBDTkMxVGJFdFZkM1JCUWtaTFZXa3lSVlJKY0VWd1pYSXliMlUyTTJOMk5IQXhkRWMxUlhOck0wRXpkSEJhZWxaUmVVTnlNbkUyZEcxTmNEbHRiM1V5VnpWWFFqVlpVams1YzBOVkxWaDZhSGhPVDA5VFpGTTBYMVZ1YkRRMGQwdGhiME0zZDNsaWFGcERXbmczTWtJemJYZ1NGM0JLWjJKaFgzcHpTM1F5YkRWT2IxQXRTalpTYlVGekdpSkJTRTR3UlRkR1RUSmtXV2hVTlRaTlRqUnRhbTVGY2xWU01ITnFXRE01UWpGbjpmZTAxYzk4Ng",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:VHQwWGNHZEdRaEdHc05mOEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVWRyTjFCWlpFTTFWemxJV1dKRGMxazBWblkwVFVoNlUwRm9XVlZpVnpnemRFZFBOMTlpU2xjek5Ga3hTWFJyVmxoSUxYcFZZbEY1U1RWclptazRPRnBIWVhNMGRrVXlhVkJMYlRKWlJsZDBWekpXVWxoYWVWZEhVR1ZhU0Uxc1pFMDVRVmQyUlRKRWJWYzVhVkJvZUhCeVNEUlNaMDQxTXpKVFkyNHdNMEZuZEZSTFUwc1NGM05hWjJKaE5WUmhRVGt5WlRWT2IxQnZPWEZsYjFGM0dpSkJTRTR3UlRkRmRURnBaMEZvWkhRMFQwcFdjelZGYUZSdFVqRTBPVVoyZUZkMzoyOWQ5ZjQwMQ",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:a1RDSE1mN0lCSG55MHRZQ0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa2QzZG5kMmJWbzBSVlpLYVRsa2VqbGFjMWd3VjJ4Q1pIZG5VblV5ZVRCNlNFWkhSWGhxZFc5WFpVdGtlQzB4VDFkWU4xRlhkbE5tYm1KUlVqZ3RlSEpoVjE5V1F6aHdlVkJHYzFSc1dWbHhXSHBOVFZwTGJraGpiVGswVkhKck5uaFVaRlZGVGpkSlR5MUhkbVZ2ZERocE1XdGFjV2RGVEZkTE9HaDRTMDlCUjFSRU0wSVNGM1JYWTFkaE9YVnZTRWxtVXpWT2IxQmZjRjlTTUVGckdpSkJTRTR3UlRkSWVTMXJlSG80YkhJNU5GSkJXbXB3Vld4SFVsTTRUazVNWkZoMzo5NmI4YjA5Ng",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:QnJuS0xLVkNqaVBpeTFrb0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVm8xTmpGWE9YcElNemxqYmtWYVkwVm9kWFp6UWxWTFVWSXdha3MxY21sQ1NHRmthbG96WkhKS09GQnBkRTlaU0hWaFNra3dVV1JhZDNWWGVsOXZjek5hWDNSc01UbEhUV3BTY1U5WVNrOVNTbkJhYWxGVlIyeFlNR2xLY1Y5TGExUlNWR2hXVUU5SVluQnROVzlMZFZFM1NYQkNhR1k1Y0ZGdmNrTkpiUzFHVGxBek9Vd1NGekExWjJKaE9FdERUMlJtVlRWT2IxQTROREpTTWtGWkdpSkJTRTR3UlRkR1gyTlhibFZxUnpaM2FtOUVOM0ozZUMxT2JFVTFSVlZOU0haUjplNDY1ZjMyMA",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:cmtZOWkzOHJiYlU1UnU3WkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa0ZVZDA5WlFtY3lSbDg0Wm5ab2MzSXlTVzFKTjNFMVUyMDVabEZ1V1dkM1lYbFhaVlZDYTFoamFFOUNWSFJCYkdnMlpEbDNlRmxwTFZndFRFaHpOWGxsT0RkVmRta3hRMnhRVFZaMVRHVjJUblJYTVZKVmJ6TkhRVGhVU1dwWFYwZGxiRzAyWjBGcGNteDZhVEIzZWxnMWRIUnNTVEJoVDAxS1dGWkhOVTUxUms1WlZHMFNGM1Z0WTFkaE9VczJTMGw1VlhkaWExQnlaaTFSYlVGekdpSkJTRTR3UlRkR2NIZFBkRGxPTWtOSE9WcDRhRU5YYUhCaWNtZDRia04xZG5KbjowNzlhMWE5MA",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:YUxfZm1IQnFfMWJZb0lCSUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbEo0U0RocU1rNW1Wak0wTUZkR2JVcE9kamRFUXpORlRrNUZRV2hpT1ZCTlp5MVBaWE53TVc1UGRuTnBibWRsZEdWQ01XNDBTaTB5VEMwelNVZzRWalpuYlRsYVVtZ3hlbEpQUXpscVVuaHdablZIYm1SMkxVczRhWGwzTTJoTWVFcHRSM3BOUzFSSFQzZFpjWFZMVTFWaWRHWTRTREZNYlY4MFJYWjZjbGxqYzJKcWQwc1NGM0JLWjJKaFgzcHpTM1F5YkRWT2IxQXRTalpTYlVGekdpSkJTRTR3UlRkRlpHMW9XVEJQYW1kS1REVndXbkJ6VVV0NlJERm5PVFpVTW1KQjo0MTYxYmVmMw",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:dWJSYWZEaTZnU3dWdVcxYkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXUzFMZFdwbGJVVjJjV00yTlY4eExXZGFWbVIwYzJ4cWFWWlhXVWhOTUZOME1UZ3RZblJxV1ZoNVdXODNTVXhRVG1OSllYQmlhekV5V1ZwbmExVkNUSFU0U1MxNFZVMUVPRlJPWVdRd00zbEpjVkk0UTFOeWQwSlpPVWcyUlhkWGEzTjBhMW8yYzNveVdYSkdMVGxOZGpkdVkyOTVhemhhYVhoalNYVkdkR2QwZEdsNWNUSVNGM1ZIWTFkaE4wZFZUalZYVjNkaWExQTNkRE5LYjFGbkdpSkJTRTR3UlRkSWJsZzFaMHhxWlRKVlFWOUNXWGRDYVVSeVdVTktia3RNY1Vabjo3YzU5MGRmNA",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:Qk5HZ1JHdmpKMjVWQVhqeUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVE42V0V4SVltSTFaM2M0VlhsUGQzbDNSRU5LT0ZNeU1qRlJkMlZ3UWkwNE0zbEJUWGxDVkhSZlpYaGZiVWRQYUZjMU1UUnJjSEZzY2tneFRWWlVNRlV0Y1hoVlFUY3hXbW8wUjFBM1JVcDJjV3RETW5ndFNHcHlhakJEUWtKQlEwc3lRbTVxZGpsVVYxRjNkR2RxTkhONVpHRkdiMU5SWWpkTWRrVldWSHBTU1RoWWJESVNGekJ3WjJKaE9YRlFUalZFVmpWT2IxQTFUa3d6YlVGM0dpSkJTRTR3UlRkSU4xZE5NVk5JVmpOdllUWlNZVFYwWjIxSU5WRlFiM0ZMY2t0Ujo5ZWIxZTdmMw",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:VWNGeGM2XzdreUNtaWhBWUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVmMxV20xRFpXeDVNRVpqUkdkWlJtVnpiRmxsUVRGMFdWWndibHBNUms5MGMyRmFSRUpyY1RsZldVZDJaRkZyVjJkbFl6ZE1iR2RmZEVSdmIwd3RWa0V5WkZRemNqVXlURU52VW1Ka1JuUmlXRlJPTW1wZk5FVnlRaTFYUzA5QlNISnlTMGxmUmtoSFNrZFhlV2N6UWpaQ1JWWm5ZblJPZERSNWJGTkJZazF5VGpkUFYwY1NGMjUyVlZsaE4xUkpUbUZFZEd0MlVWQnhjVk10TmxGSkdpSkJTRTR3UlRkRllrMUJRbVpOV2xwR01sY3dlRVpzT0RFMmVrVlNaa2cwWW5KUjo0NThlODFmMg",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:TklDVFpVVTE5Y1JQOFNvQUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXakEzV0daaFdHZzBTR1EwWWpOeVoyTjBWWGRXUTFZelkyWm5aRkYxWVU4NWRVdHlhbU5yU1hod1IwZHhUbXc1VFY5QldHSTJjRmt3YlhCTmNITnFRV1JTU0RoNk9UbEhSMXBwVUZrMGEyTnhRM2xZWTNGSFNVOUhjMmwyVEVGQlN6aHhWamhMYlRGdmRUUmlTVWRyZDFCR1RrOUtjRXhoVWpWWWMwbFFXRGhwWWs5c2IxZ1NGMjEyVlZsaFgycHJTR0ZQTW0xTVVWQjFTWHBKYVZGSkdpSkJTRTR3UlRkSVIyczJkV1V5U0hKT1RFRlZhbFJ4YWtSR2FtYzJTRFJwYzNaMzo3MzAwMzc4Yg",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:OG1PUGVzWkJ3SmZtWVNoNkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV3RFTVRkUVozcEhWbnB6TFRaTU5HVklOM2cwVW10c2RtOWpNRUZwZUZCV01ERlNabFl5Y0ZSMWNIbHdaMlpYVVVONE5sQk9aWFp2VGxwU2RXUk9NWEpFVUZNdFF6RlpXVFpKVUZaU0xYZFpZemQ1VUVRemNXZEdUMUpRVlZJMUxWQnVOR1kwVVZwdGIxbFZiUzB3TXpKTlNXeFdUSEJ5VmpSbE1HWXRNMVZwY0ZsaVJHNFNGMDFGWTJGaE5qZHRTRTFoYURWT2IxQnVjVWMzTmtGdkdpSkJTRTR3UlRkSGVUVlJiVjh5VkdsdFgyOVJWRlZUT1dvM1ZtbElPVlIxU0RWbjo1YTM5ZTI3Mg",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:Mk5iZEtCaVNGLVVubDBZZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVlUyT1ZoU1FqUjBZakJXWTNOTlZqSjNRVVIwTFV0VFQybHdlVEZJU0hkRWJqTXRZM2c0YkVwWllsVktlRXRwUW1WcmIxTkpibHBoZGxGQ2JFTnNha1pKT1hoVGFrc3pUM1prTmtOUE1WSlZaek5aU0haMVdtTkxjVGhDYmxOMlJWY3hSVUpIVDJ4RVVtNXBObXBHTjNSRGJuVjZWM1J6VUdKTGJ6aHFWREozVjBGTldEWVNGMUZWWTJGaE5rOWtRbDlMWXpCUVJWQnZjbUpxTkZGbkdpSkJTRTR3UlRkR1pURkJWbEpEWWpVd1prUmFhWFV5VDJOSGRGOVFOR3RMUzFKQjplMzY2ODA1ZA",
+      "archive/2026-12-08_06-30-36_GMT/job-run-report/candidates.json#jsearch:MU1sSmtfdW9UVnNnVG9Oc0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVVo0TkU0MFRYQjJjVkJOV1RabFpVbGtiMnhYYVdFeWN6bHFWRlJQVkRCUWVERjZORGRJYW1GWmRqaFNaMmRDZWpWTWJWRk1kbXQ2VDNsMVJ6RmljVTVCTlV4ZlgyRlVkR1Z6TTB4eExWaEJVM2xyU1VWWWJFRkZlbmhCVDI0d1lrSmpVREJOYXpKSVVFZGlhbVJ0WVVSbE9IcEZkMWRMVUdwZlNFMWtRVGh4ZG1WeU5WQVNGMGhMVVZoaFgwdGpRWE5JWWpWT2IxQm5TV1V3TmtFd0dpSkJTRTR3UlRkR2MyRmxPR290VG5nelFUWTFVMUZpY0dsaGVHNXJWakV5WW5kMzplOGJmNDViOA",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:Z3doZ3FEVE5ONi1EQ0VNWkFBQUFBQT09OkVzc0JDb3dCUVVSRVlsZGxXazgyUkU1SFUyWnZiWGRzTTJsT2JTMHdjelV3V1dGVVlVSjFlSE14VGpsSGFrUlpNVGRPYVdsdGNGSXRRMXBtV1VSWVNTMXphRGxPVWpCQlNVOTVjMVkwV1VNeldHRklNek5rZDBkNmNYQlBPRGx3TkVOM1dETnNkME4wYmxwNFVHRnRSRTlrYkZGM1FYZDJiVFZaUlhWdFRWaFpiM1pUVkVKQk5raDBaRnB3UXpZd2NuQVNGbTVRVlZsaFgxOWhRemQyTTNkaWExQndTbmw1UzFFYUlrRklUakJGTjBkSE5rSndNbEJoTFdKMWNtcFhXbTloU2xCblFuUnVRbnBPUzBFOjFmYjQ5ZTA0",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:c0Y5MkJQRkREcFZURDdWbkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZWEJvYkVwdlZXOVpkVGx6YnpoWlNuWmllRloyZEhJMmNqTXljRVZMY0RWTk0wOXZURkZOWTNkSE9FdFFSazAwYUV0eE9TMWlMVUZ2Y1V0NGNWSTFWQzFPZFhObWIyUmZjRnB5YTNnMmJtczVPRjlJYlVFMGVtcEtlVWQ2T1UwdFgydDJibWhGWVV3d1kzRmhTRUZMVXpKUFlsSldaWGw0WjB4SFlrOUlhME4wY2tKd1QwTVNGekExWjJKaE5ISkRSMkUyZGpWT2IxQnNaV1pHTmxFd0dpSkJTRTR3UlRkSWFsaExWblYyYWxsUGRqWjZla2hHVVhCWlVXbGhZbmgyYm1kMzoxMzhmMDQwMw",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:ZUpFeUN1WXZjb3FtNzNkRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVlJSWld4amNWSjRXRzFDTFUxNFNWTTRWVzlaTlROM05tRjFlRTlMWm5OT2MwbFdhMnd5YzA1bmJHbDBja2Q1Y0VoVWVFVlJOblpGVEdScFVXUlVhRTB0TUd0cmJ6ZzNXRzk2WDNreFdIRnZkSGhEYUhseE1FOXhhbTF5VDFZNU5UbENhRWRhUTB4bGVYbHBjSE5NY1RCeU1pMXBTMjFsVlhGb2EzTjFiMmM1VG5GWmJYRVNGM1V5WTFkaE9WZE5Semt5VEhkaWExQjNZek5YTmtGTkdpSkJTRTR3UlRkRmR6UmxkMlY2U1VSclJHYzBORVpEYVROdGRGQTFXV0ZoYkhSbjpkZjFjZDY4Ng",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:MHpKRGRNSTE1WXlwdWlCLUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZakppWWxGTFZFSmlUbk16UnpaSFRqaG5TVkpGVEdSUk56bGZOVmxNTFdGYU0xOVNVek54VEVKQlZuSlhVRXR4TW5kNWIzazRSRVJ5ZWs0MlppMURNVVF5Y1ZOck5IRkhhbloxVlRKM1pUTnhiR2hzZWxwT1RpMTZSazQwTTE5ek9XaFdjbXhuYWkwelFYWlpNWGs0ZEdSVGF6aFRWamhRVnpablIzYzRiVmhRVkROS01HVVNGMjEyVlZsaFgycHJTR0ZQTW0xTVVWQjFTWHBKYVZGSkdpSkJTRTR3UlRkSFVFMVVhRXByVldSb1JWZFNRMUpsTkhRNExXeExkSEpJWVdKQjpkY2FjNTI2Zg",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:Z2QyRzBibDFVRjdoU2p4NkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZazFXUWpWTlpGZEtSalUzWWt4U1h6UlRRell4Y2tsQlZtZDNaazUyZW5aSU1qaE9OWEJLYkhFMlVERTBZM2t6VkhZMloyNUNNM0IzYTJWVWJHVkdaMEkwT0RCdlRXMU9hMjltZFVjMlkxZERZMFJrYjJOSlNWWkZSVkJyYzBGNE9UUlZVR3cxU20xd2VDMTFTblpHZFZWbVkxWnhlWFZETVVkaGFsQkNReTE2Y1dJMlkwY1NGM0JLWjJKaFgzcHpTM1F5YkRWT2IxQXRTalpTYlVGekdpSkJTRTR3UlRkRlRGWkhOelI0ZVdacmRVbG9kRkJ2VFdSUGJFVkJNbFpHVkZabjoxMDk0NGE4ZQ",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:RHFWQVN0cEM1MTlnbWFqVUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVzA1WHpsS1RtaFdVMWt0VGtkRVpsWk5TbXM1U1VGamVFbExZMkpmVWtOaFUzUkNWV2QyZGxwdllVNXFja290ZWxwMVpWcDVPWHBhVURsVGVIYzJkWEZuTlVKTk9GQkhTRXh4VDJNdGRVVk9VV0pwT1V0U1lUbE9hM1ZSTFhwRmMwdFlPRFp1WVZWRlpUUTJaR2xJYVZsUk9XbDNjVWRsVEUxNlJsRllNM05yYjI1c2RWVVNGMjFmVlZsaE9WTmhTRGRsUlhkaWExQXhjMmxDYVZFNEdpSkJTRTR3UlRkSWQzSktUVGxaYTFCdFpVZFlVelpvVlVOQ2NtSnlYMEV4YnpKMzphYmJiYWEzZg",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:QTZCWUg2RjMtRHlXRmlENUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFJoUkVKVldFWXlTRmRmYlVaSVZqUkllQzFqY1hWa01ucEllRlJJTW1JNVJHcHRUVk4xZVZoMlpFdDBUMGhUZWtKRGEzQm9aM1JHWm5Wdk9XbHlaMDlNZURWV2N6TllkMHg0ZEdkbWNWUXdRMHB3TWxKclMzTnBUbEoyVUVsU04ydFhUMnBKYjE5TE9HcEpjRGd6T0ZkTE1HeDNiR3htWWxGYU56Y3lVVEpEVG5sU1kwVVNGMjUyVlZsaFgyVTNSbGt0VUhkaWExQjRTek55Y1VGSkdpSkJTRTR3UlRkSWFVWnZPRXRuYTFCQldVcHlRblowWmtodGREWnpPV1pQZW1OQjo0MDAyMjVlMQ",
+      "archive/2026-12-08_06-30-36_GMT/job-run-report/candidates.json#jsearch:SFhRUmFZMWhIQnpQSjVoRkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbHBpVGs1bE1WUjNibkU1YVRNM1RuaG1hbk5pZGxjNFpXVmhibkJqVFhwMlZIbFFkRVJ2WjBNNFpXazJSVEJ6U1RFdFMwZDNTV3RzU1ZKUFpXRkVWbnBWVUZjd1pXeGZaamhXUVc1UFMwTnlPR2t0TTFBNFNtOVdkbWN6Tm5oaGVFVnJObU5CYW0xVVpXMXJlSEJxYmpkVWVsWk1kbGhsTUZaYVlXSlJXazk1ZGw5S1Z6Z1NGMGRMVVZoaFgybDJRamx1V0RWT2IxQm9aV3B5TFVGVkdpSkJTRTR3UlRkSWVqbHZWMVoyU2pCWldVeE5TemhzUkc1b1NUUkZjVFYzYTBoUjoyYzZhNmJhZA",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:d0gydXc5cklLeVRDY0thYkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVk5sT0VaQlVUY3RPR2N6V25aeVMyZDBaa2h5VWtKSVozcGhOblV3ZWxneGEwVnhTRkZZTVhGa2RGQTNaRTFhZEROM2VIVk1SMXBtWTBZNGNHOVpaMU0wTUdGS2JrOXNTMlZtTW1RMk9GaGZRell0WkU4NFFqVTVhamREYVVkUFNGSTVhelJFV25GdWR6UmlPVTA0ZWpSd01DMWxVMUpwYW1GQ1VFUkVhbFZVZFZkVGRVMFNGMUZWWTJGaE5rOWtRbDlMWXpCUVJWQnZjbUpxTkZGbkdpSkJTRTR3UlRkSU4wOXFiVWxmYUdoa1ZFTllSbDl6WWprd1lqVnJURUZaVGtOMzo0NzBhOTM3YQ",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:X2gzYUg1blB4OUtsQS1FVUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa2x1YzBnM2NYUjZVelZHTXpWSVdGQkhaR2RPWDAxMVZHZERia3hZYldzdFRrcFpSbVJqY3pWVVpscE9abnBuVmtkUmNqbHlNalpNT0VWWFFVdHdOVWxEVW5SblVqTm1hbEJaUWtGR1pVRlVXak5aUjA1cWFXNUpObkUwVG10amIzQkNNR2N4WmxSM1JHZFVlVXd0YVU0eFlXcFFORzltU0VaWVRXTk5Wa0ZTTlZreVQyOFNGekExWjJKaE9FdERUMlJtVlRWT2IxQTROREpTTWtGWkdpSkJTRTR3UlRkSFVHWTRlVUpuVVRWeVNHVTFORTlwYjNScFkwWllPSEZKUjB4MzpmZDhkNjY3Ng",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:M2pBT2FmV3VoN1hFNUJ6bkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVVYwVW1wMGRGa3lSV1V0WlhCdVlYcFBkVzFhWjBoUlNuTk5NVE5UVG1NNVMxaEZSamhMUTJwak5VWk5NVVYzWlVNNFNGUk1VbFUyVVhGbWJ5MDRha1J2Y2xSeE0zZ3dUbEpLYUVaTE4wbGtXSFo0VGw4emVUaGhjRUV5WWtWYWRVazBjMDVyU2tWWFJqTkxlR1pETlU1VVFtSkRZMlZsT0hGRmIxWlFNSGR1TWtSVllrWVNGMjUyVlZsaE4xUkpUbUZFZEd0MlVWQnhjVk10TmxGSkdpSkJTRTR3UlRkRlRFZHlTR1pIWm5OcVQwWXRkSFpQVmtwbFJEbFNhRVUzU0doUjo2ODA1ZTQ5Yg",
+      "archive/2026-12-08_06-30-36_GMT/job-run-report/candidates.json#jsearch:RkNKaWtGaWo3MHpERTM0cEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVmh0TVhkc1VUaHNOR1pMWkV4MlNWWkhaMGh2Yms1RlR6bE5XazlTTUY4MFdrRkNWa0UwTlZGbmFGOVpkMTg0UjNwTk1WOU5abmhwWkhscVFrVXpXRlJoZEY5VmMwUnhYMUprTURnNFZFRlhUbEZSTTI1Q1NWaHlTaTFDVURGcFVFeHJNM2c1WkVKQmJISkRka3BxZDJSSWVIZERlRzFQUXpKQk0wazBjMEZ6UzJGSk9HRVNGMGMyVVZoaExYVkNTVzlxVnpWT2IxQjBjM1ZDZVZGWkdpSkJTRTR3UlRkSU9EbG5SRE5OTlRFNFdFdDFVakZVY25jNWEycFdRM2RDVGtGUjphZDk1NDdhOA",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:bHFfWHQwREVMdHk4dlpkNUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVFJ6UTJWcU9WcHBRaTFxUW5aR1dGZFJVak5rYkVWbWJsUjJhMkUxVmxkaWFGOURjV1IxT0dKa01IZFFZUzEyY0cxdlVqbENYM2RaVjE5bFJIVXhiVEl4VVZCdU4zVXdYMGxTUmxSTWRXaFBXSE5uZEZsaWNVRkJURzEzY2xSUmFtbGxXRVZaWm5GRGJtUjJaVmg1VTBzemIySjNiV3R1Um14S2VYTmtjRWxuWWpsS1ZUZ1NGMjFmVlZsaE9WTmhTRGRsUlhkaWExQXhjMmxDYVZFNEdpSkJTRTR3UlRkR2RreFpkR1I0V21GV1MwVmxSbXRRTlZNelp6ZFVRblp5UWxkQjoyNDk4YzIyOA",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:aGU0YS0tdmdWR3ExaFpyb0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVlZGU2t0c1lYRXdOSE54WlhNemExVnFOakpuVGs1clNXTnBabkI1WVUwd2NURlFPVlptWVZkRVgzTlliVVZzU1hWb1RGaEtkVlZDV25aQ01IZGxMVmg2T1ZObWVIUnRaM0ozYmtSaVVISldOR0owYUZkcVdrOVJXRVpoUnpSc01rRklYelJzWnkxbVFubFBURzVZYm5acWNuSm1MV2MwY2pGVFUydFhUMkpoYkRGT1RHa1NGMjEyVlZsaFgycHJTR0ZQTW0xTVVWQjFTWHBKYVZGSkdpSkJTRTR3UlRkSE1saHhVRk55WVhObGRreGZOalZKZUVKQlVHMUdOSEpuWVRkbjowOGIxNjY4Yg",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:elI5ckREdlRWZHltT1BLSkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVk5aV0dGMk9URTBURFl3VERGcmQyTmhOV1ZxY1VWaU5FWlphMXBvUlZwbFptbEJObWhuTFVobU1YVkVVR3d6WWpKeWJtRnZXR3hEWldsME5sbFdZM1p5U1RoS1VuSXdTVk5xVTJ0TGFUSnRORGRQYmtoUE4wTnNNMDlpVTJwSE1uUXhORkp5VEcxWE5XNTZVRzFOY2padU4yOVZjekJqVlZsdU4zVnBkbk5rV0Y5cmVqTVNGM1JYWTFkaE9YVnZTRWxtVXpWT2IxQmZjRjlTTUVGckdpSkJTRTR3UlRkR1IzZHJYMGszWDJWTlpscFhMV1ZwZGtzMlVWTkdVbGx3VFhCbjoyNGNmMDk1OA",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:SWp3d1JlR2NaZzRZVUR0bkFBQUFBQT09OkVzc0JDb3dCUVVSRVlsZGxXakp5Y2pSVVZraHpYMXBKYkhkRVQzVlVUVkZFWmpGaFEycEJja1J5TTNaQmRqWXRjbTlLYUcxWkxXbDFMV052VTB4NFJVUkdVV3BMUW5BNUxYVTVjekpsWDNOcmJrbE5VR0U0YjE4eFoxRnVRV1U0TjFSalNtUnFSVlZqUjFsdVUxaFdhWEJqTW1WQ1RreDJiRGQzT0hOVVMwYzFiRGcyYWxwT01IZDRlVmhrVDNFeGVrb1NGbTVRVlZsaFgxOWhRemQyTTNkaWExQndTbmw1UzFFYUlrRklUakJGTjBWaGRXTnpiMDA1ZWw5WVYwNUlTVk5WUlVKcFNWcGthbE5sWkZFOmQ0ZDRhMmJi",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:b0lNbS0wNDVrLTdiYmRBYkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVVo2VEcweU5uQXhUamxDUW1KSldIbEZaRFE0TkZGR09VUjBNVlZ4Y1ZOSGNFVTFWemQxYzJkblNsWjZaWEo0U1hWbE4wdEpjazlWZURKVVRqazBjREl5ZVZkcFgyZDFhbWhOVVRZNGNrMTVjVzVKTjBjM1prdHpSSFJNT0ZoRFdpMXdWM0ExVVhReFpXcENOa0pzTlVkcll6QmhjMDU1TkZGYVNGUXphVE5NZGtGQlYwZ1NGMUJGWTJGaE56SmlTamwxY2pCUVJWQm9aRXRFTmtGSkdpSkJTRTR3UlRkSGNVRnhVbWw1ZUZoc1pFWjJSazFOYTJkUU4xRnVSRmg1ZGxCbjplZGJiYzIxNg",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:Q1FlazMwTWpfOXF2NzBSVkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFZEWVhremNUUm5aakZCTTBOc1MxWk9lWGg2V0hOa2NTMDNkSFJSVkRsbk1HTmZVMjlVYjJ0VlYxZ3hORjlDY25WRmRXRTNZM2x0YldGaVIyTnZWMWszTUd0elQwVTNSMlJWVnkxNFRVcDZOMkZzUjFwMkxWVTFUSEJ6WXkxS01XZFlTVkJTWmtWek5uWTNibE5WVXpka1h6QlhkMFU1U1VaSGNXZG9WeTFPWVdST05XSVNGMUZWWTJGaE5rOWtRbDlMWXpCUVJWQnZjbUpxTkZGbkdpSkJTRTR3UlRkR1FYTldRVkIxVGtwM1N6Snlaa3RSVUd4clNrbENaMVJSU1VsMzpjZTZjNjY3OQ",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:V0FiQjNkekd6YURzeVRqckFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVkZFZDBwVk9UVTBSMkZXU0ZsVGVWaFJNRUkyTm5SamFtMVpSV1JtYVZNdFIzSndZbkZtTjJKUWVGQnRNM2xvZFdkTmNrSjBTVVZ5WVVWbVNtSTFiSFp1UlVSbGNFUTFlRWhFWXpKaGQwNURaSGRVUldweVUwWnhTRFJYYjNKMlZuSnRTbTlyVmtSb2RuUXpjMjFJYVdSWWVXTmZWMVEwT1VWMmRGSm1XV1l3WlVsalJrb1NGM1JYWTFkaE9YVnZTRWxtVXpWT2IxQmZjRjlTTUVGckdpSkJTRTR3UlRkSVJtNVNUa3R2WVZOV2NYSlZSRUpvT1RKellXNXlXR3h3T1V4bjozODNhZGZlZg",
+      "archive/2026-12-09_06-30-37_GMT/job-run-report/candidates.json#jsearch:TUE5YzV3TjdkMTJadE03ZUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXblp1U0dWbGNuWmhUbGhqYlVkbVYxOHhSRk5MV21oSGQxSmhTMFl4TVZkTllYWlhNV1JIYldSdU0yRkVTbWt5YTBoTVozRlJkRjkyWTE5WU1VOTJkV2gyVnpSR1pWVlJlVkpJTkd4aVUybFVPR3hFY0dkT1pHeEdWMlJoVVU1VlJtNHlXVlZ5YVZJemREQkNabFZKUWtwcU9YVjJWSE5TU1c1TFdpMTZiMk14VUMxRFVEVVNGMjEyVlZsaFgycHJTR0ZQTW0xTVVWQjFTWHBKYVZGSkdpSkJTRTR3UlRkSWFGRjFhbUZJV1dFNVoxbDViRXR0ZG5kUU1IaGxlWGhTYVc1Mzo4NjFkOGFhZQ",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:UzZsYTctSjFHdDhvYTJwaEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWx2ZEhFMGVVWlBhamg1TnpSc2JtRnhheTFwTTNwdFUxZG9Za1F6WVV0M05USlNObmxEUTNSMWQyOU5lWGc1Y2sxUlJubHBYMlV0TkRBellVSXlVVVY1YzJSWVMxOTVkVXB6Y1d4a2QzTllSVFJVU0ZoaVdWUnVjbVEwUjNwS1UzSndVbWhmWW1GTFNYbHpYMEpEYWpSU05HVXdUblI2V2xWU2RuQnlaekZ6Y2xkM2NXNFNGMUZWWTJGaE5rOWtRbDlMWXpCUVJWQnZjbUpxTkZGbkdpSkJTRTR3UlRkR1VYaEZUMHhVVlhKS1NUQk9TazlTYjBvMFl6YzFTRVZOWkd4bjo0OTg1ZjBhNA",
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:UnpRdnY5QWZ5Q25DVUZYakFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbkp4ZW1oNlluaGtZVzVtU0VjNE0zUm9ORlJOT0dsbmNXVTRkRmhuUXpnNGJVMXNObWs1U0hkNWNXMTZNbmhPTTNWRWFVOVFkakZYUzNCUVdUSkpjbVpJZHpBNFprTnViWHBzWWpWV2QyUlFWRkZuVW0xamFWWlRPVzh0TW1wc0xVcHlTSFp1VVhONVZHOUtWek5zYUY5Rk5VWkNkRmhvWlRneVZEbElVVkpLVjFsMGFrZ1NGM1J0WTFkaE5UTkRRelJ4Y1hkaWExQjNkbWsxT0VFd0dpSkJTRTR3UlRkRlRXRk5VR3hxZGxGV2IybzJNVmhFWTBwQ2VraG5Va3RmTkc1QjoyNGNmMDk1OA"
     ],
-    "calls": 4,
-    "denied": 0
+    "calls": 49,
+    "denied": 6
   },
   "web_retrieval": {
     "attempts": [],
     "characters": 0
   },
+  "verdict_coverage": {
+    "deep_done": 50,
+    "deep_total": 50,
+    "light_done": 193,
+    "light_total": 193,
+    "missing": [],
+    "ignored_non_representative": [],
+    "possible_mistakes": [
+      "C032",
+      "C063",
+      "C097",
+      "C145",
+      "C149",
+      "C265"
+    ]
+  },
+  "verdicts": {
+    "C001": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Needs quantitative degree, Python/R and derivatives model validation; graduate scheme. Reason for no decision not recorded.",
+      "question": "Does this unassessed Swiss Re graduate role fit the candidate?"
+    },
+    "C003": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"Experience in cleaning of large datasets and data collection is required\"; econometric modelling expected.",
+      "question": "Does this nonselected EBRD internship need experience the candidate lacks?"
+    },
+    "C005": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "Reader refused C005 (budget). Digest: possible_fit, within_cap, \"A completed MSc degree in ... Finance\"; sibling C078 selected.",
+      "question": "Is this nonselected Hartree graduate role eligible?"
+    },
+    "C006": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Corporate Banking Graduate Role - Crown Dependencies; suitability unlikely_fit margin=0.74. ummary Job Description Corporate Banking Graduate Role, Crown Dependencies Duration: 2 years Salary: \u00a345,000 + fantastic benefits Where You\u2019ll Be: This programme is based in either \u2026 rk permits/sponsorships. Eligibility:"
+    },
+    "C010": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"A degree or equivalent qualification, or demonstrable potential\"; graduate.",
+      "question": "Is this selected Octavius role eligible?"
+    },
+    "C011": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Controller; suitability unlikely_fit margin=1.0. st-in-class finance function. With ambitious growth plans, they are looking to appoint an experienced Finance Controller to lead the UK finance team and act as a key business partner to seni \u2026 ping and mentoring the fina"
+    },
+    "C012": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"early-career candidate\"; expense approvals, reconciliations, VAT support.",
+      "question": "Is this selected Finance Coordinator placement junior?"
+    },
+    "C013": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Investment Compliance Graduate; suitability strong_fit margin=0.72. ing is for the Investment Compliance Graduate | 12-Month Program role at Janus Henderson, based in Greater London, England, United Kingdom. The advertised compensation is 30.000 - 38.000."
+    },
+    "C015": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Trainee \u2014 Finance & Customer Service Training; suitability strong_fit margin=0.17. seeking an entry-level candidate for a permanent role in financial services. No relevant experience required; you will be trained in Customer Services, Administration and legislation. The"
+    },
+    "C020": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: International Accounts Assistant; suitability strong_fit margin=0.28. ooking for your next step in finance and want a role where you can continue building your experience, we\u2019d love to hear from you. \ud83d\udc49 For further information and/or to apply please send your"
+    },
+    "C021": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Hybrid Graduate Finance Assistant: AP/AR, Central London; suitability not assessed:. "
+    },
+    "C022": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Manager - Capital and Reporting (Band 7); suitability unlikely_fit margin=1.0. , Hybrid Working Available Contract: Permanent An exciting opportunity has arisen for an experienced and motivated Finance Manager - Capital and Reporting to join a high-performing Financia \u2026 ecification To be successful"
+    },
+    "C023": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Graduate; payment reconciliations and reports; Slough; \"click apply for full job details\".",
+      "question": "Is this selected Dealer Finance Operations Graduate junior?"
+    },
+    "C027": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.95. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C029": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Mortgage Advisor Knight Frank Finance - New Homes; suitability unlikely_fit margin=0.62. ith care and precision. By combining unrivalled market insight with decades of collective experience, the team is able to provide clear, strategic guidance across Prime Central London, the H \u2026 meets relevant regulatory a"
+    },
+    "C030": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Commercial Finance Analyst, Full Time; suitability unlikely_fit margin=0.52. iver commercial insight and reporting. Provide ad hoc analysis and reporting as required. Degree in Finance, Accounting, Mathematics, Statistics, Data Science, or a related discipline. CIMA qualified or actively studying"
+    },
+    "C031": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Rotational Programme: 2-Year Launch; suitability strong_fit margin=0.51. "
+    },
+    "C032": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "evidence": "\"Train over 36 months in all aspects of executive search consulting\"; \"Find, evaluate and engage with candidates\". Run predates 12-08 title rule; owner lesson excludes executive search.",
+      "question": "Is this selected executive search consultant role a recruiting occupation?"
+    },
+    "C033": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Trustee; suitability unlikely_fit margin=0.54. m of 240 volunteers. At this time, we are particularly seeking a Trustee with skills and experience in finance/accountancy to join the Board. We are keen to recruit someone who can advise t \u2026 ts financial responsibilitie"
+    },
+    "C034": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Venture Finance & Startup Legal Intern \u2014 Hybrid London; suitability unlikely_fit margin=1.0. "
+    },
+    "C037": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Extract says \"experienced Accounts Assistant\" and \"AAT qualified or studying\"; entry level unclear."
+    },
+    "C038": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Assistant; suitability strong_fit margin=0.8. or CIMA after six months, with study support and mentoring to progress toward becoming a qualified Accountant. This in-person role offers exposure to financial reporting, governance, and \u2026 position at Airedale Solutions "
+    },
+    "C042": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Rotational Finance Graduate Programme - Build Impact; suitability strong_fit margin=0.55. as such as financial analysis, planning, reporting, governance and risk, gaining hands-on experience and developing core skills in judgement, engagement and delivery. As part of the program"
+    },
+    "C043": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Sales Ledger and Credit Control Administrator; suitability possible_fit margin=0.38. p of customer accounts? We're working with a growing business that is looking to add an experienced Sales Ledger & Credit Control professional to its finance team. This role offers a broad \u2026 iter across a range of roles "
+    },
+    "C045": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Broker: London \u2013 Onsite, Uncapped Commission; suitability not assessed:. s, learn core finance products and progress through four six-month placements to become a qualified Commercial Finance Broker. You will receive 1-2-1 mentorship, hands-on exposure to live transactions and a clear path to"
+    },
+    "C047": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C048": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Assistant - entry level; suitability possible_fit margin=0.2. looking to start their career in a growing business. Qualifications \u2022 Finance or related degree required. \u2022 Proficiency in Excel and MS Office. Responsibilities \u2022 High volume of invoic"
+    },
+    "C049": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C050": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate; suitability strong_fit margin=0.64. frequent travel to production sites or Solihull) Job Length: 3 Year Graduate Programme Salary: \u00a333,000.00 per annum Attractive compensation package with extensive benefits : \u2022 Month \u2026 e Graduates complete three 12-month "
+    },
+    "C051": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Modelling Analyst; suitability unlikely_fit margin=0.44. d shaping communities, cities, towns and countries. Operis has come a long way in its 35 years and is highly respected within the project finance sector. Our growth means we now have o \u2026 of finance is not required, as Op"
+    },
+    "C053": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Linden Lodge School, London SW19; junior finance assistant duties.",
+      "question": "Is this school Finance Assistant in London and junior?"
+    },
+    "C054": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: SAP S/4HANA Finance consultant; suitability unlikely_fit margin=1.0. ching, and hands-on delivery. Requirements \u2022 Deep SAP Finance Expertise: Proven delivery experience as a Solution Architect or Principal Consultant on S/4HANA transformations, covering S/4H \u2026 2A/MCP patterns, with the ab"
+    },
+    "C055": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Investment Markets Apprentice: Earn a Finance Degree; suitability insufficient_information margin=0.34. e Bank AG\u2019s 2027 Apprenticeship Programme in Fixed Income & Currencies combines practical experience with academic and professional development. Apprentices work across Fixed Income products"
+    },
+    "C056": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Assitant; suitability strong_fit margin=0.43. WE'RE SLEEK. IT'S GOOD TO MEET YOU. Sleek is an Independent Experience Partner. Creating events and experiences for the world's most ambitious brands. We bring \u2026 hat the people who make that happen deserve to work somewh"
+    },
+    "C057": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Reconciliations Analyst - Payments (Hybrid); suitability strong_fit margin=0.13. A study support. You will receive training from two Financial Analysts and gain hands-on experience in a payments business, with hybrid working and regular office days in Central London."
+    },
+    "C058": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\u00a314 - \u00a316.2 per hour Estimated; hourly pay not annualised; Nash Mills, Hertfordshire.",
+      "question": "Is this selected Finance Assistant within the salary cap?"
+    },
+    "C059": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Customer Resolutions Specialist \u2013 Financial Ombudsman Cases; suitability unlikely_fit margin=0.18. "
+    },
+    "C060": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Assistant \u2013 Independent Secondary School \u2013 Bromley, London; suitability possible_fit margin=0.8. mley South East London Start Date: As soon as possible Contract Type: Full-time Permanent Salary: Competitive dependent on experience School Information An independent secondary school in Bromley is looking to recruit a "
+    },
+    "C061": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: London Summer Analyst, Controllers \u2014 Finance & Regulation; suitability insufficient_information margin=0.55. a nine to ten week Summer Analyst Program for students pursuing a bachelor\u2019s or graduate degree. You\u2019ll be fully immersed in day\u2011to\u2011day activities and gain exposure to our Controllers d"
+    },
+    "C062": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Summer Intern: 9 Weeks in Core Accounting & FP&A; suitability insufficient_information margin=0.19. Accounting, Financial Accounting, FP&A, and other accounting functions, gaining hands-on experience from day one. A buddying and mentoring program supports your development throughout the \u2026 should be in penultimate year "
+    },
+    "C063": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "evidence": "\"start a career in legal finance. Ideal for a finance graduate\"; trains in invoices, bank reconciliations, billing. Lesson: do not equate a legal employer with legal practice. Salary \u00a320,000-\u00a324,000.",
+      "question": "Is this legal accounts trainee a legal practice role?"
+    },
+    "C064": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Commercial Finance Manager \u2014 Growth Financing & Client Strategy; suitability unlikely_fit margin=0.67. "
+    },
+    "C067": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Graduate career starter; London hybrid; degree or equivalent.",
+      "question": "Is this selected Octavius role junior and in London?"
+    },
+    "C068": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Accounts / Finance Trainee; suitability possible_fit margin=0.15. "
+    },
+    "C071": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Editorial analyst, quant finance; suitability unlikely_fit margin=0.88. e informed business decisions and create new opportunities. Requirements Essential \u2022 A degree in a quantitative or scientific subject, such as mathematics, statistics, physics or fina"
+    },
+    "C072": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Modelling Analyst (Hybrid); suitability strong_fit margin=0.13. , cash flow analysis, forecasting, and presenting insights to senior stakeholders. A STEM degree and strong Excel skills are desirable as you develop technical and commercial acumen."
+    },
+    "C074": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Regional Finance Manager; suitability unlikely_fit margin=0.98. (Hybrid working - 3 days on site) Contract: Permanent, Full Time (37.5 hours per week) Salary: \u00a345,000 to \u00a350,000 (depending on experience and qualifications) Reporting to: Regional Finance Director About the Role This i"
+    },
+    "C075": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Officer; suitability unlikely_fit margin=0.75. er | \u00a340,000\u2013\u00a343,000 | Independent School | Permanent Ribbons & Reeves are recruiting an experienced Finance Officer to join a highly regarded independent school in Richmond, South West Lon \u2026 efficient running of the sch"
+    },
+    "C078": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Completed MSc in Finance required; Python and Excel; GBP 35,000-50,000; previous internship not required.",
+      "question": "Is this selected Hartree graduate role eligible?"
+    },
+    "C079": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Commercial Finance Advisor - Hybrid Career Path; suitability possible_fit margin=0.21. financial information and exploring practical funding solutions. You will work alongside experienced professionals and support commercial clients, company directors and business owners with"
+    },
+    "C080": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Senior Finance Manager - Ambient; suitability not assessed:. strong, collaborative ways of working to unlock deeper category insights. Who you are \u2022 Qualified accountant (ACA, ACCA, CIMA or equivalent) with proven experience in a fast-paced commercial or trading finance environmen"
+    },
+    "C083": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: School Finance Analyst: Budgets, Audit & Insights; suitability unlikely_fit margin=0.32. mprovements within a collaborative finance team in London. Qualifications \u2022 Demonstrable experience in a finance/business environment. \u2022 Accountancy qualification (ACA, ACCA or CIMA). \u2022 Kno"
+    },
+    "C084": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Senior Business Analyst (Banking); suitability unlikely_fit margin=0.96. st / Project Manager - Finance Change London \u2022 Do you have Finance Change/Transformation experience? \u2022 Can be fully or part-qualified (ACA / ACCA / CIMA) with banking sector (or financial services) experience who has wor"
+    },
+    "C087": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Accounts Assistant - Sales Ledger; suitability possible_fit margin=0.42. allocating customer payments, monitoring manufacturer bonuses, finance pay outs , finance commissions and investigating outstanding balances. The successful candidate will also support gene \u2026 cluding bank reconciliations"
+    },
+    "C088": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Analyst; suitability strong_fit margin=0.55. a leading financial brokerage and technology firm. This entry-level role offers hands-on experience in financial risk, capital and liquidity management, regulatory requirements, stress test \u2026 while gaining an understandi"
+    },
+    "C089": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.93. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C090": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: UK Fund Hiring Entry Level Quant Analysts - Systematic Equity Team; suitability unlikely_fit margin=0.8. the development and optimisation of quantitatively driven strategies and trading. Experience of working with large data sets, or noisy data. A distinguished background in rese \u2026 nd developers. The environment is excellen"
+    },
+    "C092": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Accounts Assistant- Temp; suitability possible_fit margin=0.65. d across accounting systems and files. A successful 'Accounts Assistant' should have: Experience completing accurate accounting administration. Confidence maintaining organised financi"
+    },
+    "C095": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Structured Finance Advisor \u2013 Global Insurance Deals; suitability unlikely_fit margin=0.84. urance firm seeking finance professionals who want to move into insurance and apply their experience in a new commercial setting. You will advise on project finance and securitisation transa \u2026 with lenders\u2019 advisers thro"
+    },
+    "C097": {
+      "tier": "light",
+      "verdict": "possible_mistake",
+      "evidence": "Same mhs homes Finance Graduate advert: C097 unlikely_fit (m=0.17) while C176 and C300 were strong_fit; graduate rotation with no stated experience."
+    },
+    "C098": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Risk & Capital Analyst; suitability not assessed:. a leading financial brokerage and technology firm. This entry-level role offers hands-on experience in financial risk, capital and liquidity management, regulatory requirements, stress test \u2026 while gaining an understandi"
+    },
+    "C099": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Accountant; suitability unlikely_fit margin=0.96. Interim Financial Accountant \u00a370,000 3-6 Months Are you a qualified accountant looking for your next interim assignment? We are looking for an experienced Interim Financial Accountant to join a busy finance team and play"
+    },
+    "C100": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Assistant; suitability strong_fit margin=0.6. or CIMA after six months, with study support and mentoring to progress toward becoming a qualified Accountant. This in-person role offers exposure to financial reporting, governance, and \u2026 position at Airedale Solutions "
+    },
+    "C101": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Business Manager / PMO \u2013 Finance, Controls, Investment Banking; suitability unlikely_fit margin=0.98. nt is an International Investment Banking organisation who are urgently recruiting for an experienced Business Manager / PMO who is a proven problem-solver, with the ability to diagnose brok"
+    },
+    "C108": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Analyst \u2014 ACCA\u200b/CIMA Path & Study; suitability strong_fit margin=0.7. CIMA. You'll be enrolled on ACCA or CIMA after six months, with mentoring and practical experience to progress toward qualifying as an Accountant. Permanent role with standard hours. For \u2026 y Support position at Airedale "
+    },
+    "C109": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Controller (General Ledger); suitability unlikely_fit margin=1.0. Are you a Qualified Accounting professional, we are seeking a high-calibre Financial Controller to lead its b \u2026 ghts and driving standardisation across all operating segments. Candidate Requirements & Experience \u2022 Qualif"
+    },
+    "C110": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Accounts Junior ACA (Graduate Scheme) - Kent - January 2027 - Maidstone; suitability not assessed:. ly be reviewed once the deadline has passed) Entry requirements: Achieved a 2:1 degree or above and at least 112 UCAS points from your top three subjects (or equivalent) \u2026 tiative, creativity, and curiosity to the table."
+    },
+    "C113": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Fintech Account Manager: Own Startup Finance Partnerships; suitability unlikely_fit margin=0.79. "
+    },
+    "C114": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Assistant; suitability possible_fit margin=0.69. counts Payable. Job Title: Accounts Assistant Job Type: Temporary Location: Guildford Salary: \u00a314 - \u00a318 per hour Reference no: 16225 Accounts Assistant \u2013 About The Role Processing \u2026 finance team with ad-hoc duties. The s"
+    },
+    "C115": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Recruitment Associate: Fast-Track Tech & Finance Career; suitability not assessed:. n London is hiring ambitious, driven people to join our recruitment teams. No recruitment experience needed\u2014the focus is on attitude, work ethic and the desire to succeed. We recruit across"
+    },
+    "C116": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Career Start: A-Level Maths (Temp to Perm); suitability possible_fit margin=0.27. er in corporate finance in London. This exceptional temporary opportunity offers hands-on experience alongside top academic minds in a fast-paced environment and a clear path to permanency f"
+    },
+    "C118": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"Essential: No prior experience necessary \u2013 training will be provided\"; \u00a330,000 pa pro rata.",
+      "question": "Does this selected intern programme need prior experience?"
+    },
+    "C123": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Dealer Finance Operations Graduate; suitability not assessed:. "
+    },
+    "C124": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"AAT Qualified/ Part Qualified... 2+ Relevant years' experience in finance roles\"; Harlow.",
+      "question": "Does this nonselected analyst role require 2+ years?"
+    },
+    "C125": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Graduate Complaints Investigator; FCA/DISP learned through training.",
+      "question": "Does this selected complaints role need prior experience?"
+    },
+    "C126": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Extract says role is UK based but first three months of programme (Sept-Dec 2027) are described separately; workplace unresolved."
+    },
+    "C127": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Associate at United Media; suitability unlikely_fit margin=0.33. esses. Furthermore, we expect that you: \u2022 Have acquired a finance bachelor's or master's degree with outstanding results (finance exams are a plus) \u2022 2+ years experience in finance \u2022 Have a UK work permit \u2022 Have an excep"
+    },
+    "C128": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Qualifications are skills; \"Willingness to learn FCA regulation and DISP rules\" with training.",
+      "question": "Does this selected complaints role need prior experience?"
+    },
+    "C129": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate / Trainee AML & KYC Officer; suitability strong_fit margin=0.26. n**Location:** Central London, United Kingdom **Employment Type:** Full-Time, Permanent **Salary:** \u00a332,000\u2013\u00a336,000 per annum + Performance Bonus **Working Pattern:** Monday\u2013Friday | Hyb \u2026 ustomer (KYC), financial crime "
+    },
+    "C131": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Launchpad: Graduate AML & KYC Analyst (Hybrid); suitability strong_fit margin=0.17. es and support due diligence under supervision. The role offers hybrid working, a 32\u201336k salary, and a structured AML/KYC training program with mentorship and clear progression into mor"
+    },
+    "C137": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate - Finance (m/f/d); suitability strong_fit margin=0.62. ance Graduate, you'll rotate across a broad range of finance activities, gaining valuable experience in accounting operations, financial reporting, governance, business analysis and finance \u2026 g a proactive approach to le"
+    },
+    "C138": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "Client-facing graduate funding adviser, GBP 28,000-36,000; \"support commercial clients\"; no cold-calling wording but duties are vague.",
+      "question": "Is this selected role mainly selling?"
+    },
+    "C139": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Audit Associate - Graduate \u2013 September 2027\u2013 FS (Wealth and Asset Management) - London; suitability not assessed:. "
+    },
+    "C140": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate; suitability not assessed:. ent at its Battersea office in London. The role offers an early-career candidate hands-on experience across the UK Finance team, including expense approvals, payments, month-end processes, b"
+    },
+    "C142": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Senior Banking & Finance Lawyer; suitability unlikely_fit margin=1.0. nsoring Partner and client team on complex financing matters. The ideal candidate has 8+ years PQE, experience in leveraged/real estate/acquisition/infrastructure financing, and strong knowledge of lo"
+    },
+    "C145": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "evidence": "\"This will be located in our Chichester office.\" Rated strong_fit although Chichester is outside London and Home Counties; no sponsorship wording seen.",
+      "question": "Is the Kreston Reeves training in the target area?"
+    },
+    "C146": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Minimum 2:2 degree; ACA study; \"right to work in the UK from your start date\".",
+      "question": "Is this selected forensic accounting graduate role eligible?"
+    },
+    "C147": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance - Shell Graduate Programme 2027; suitability strong_fit margin=0.29. "
+    },
+    "C149": {
+      "tier": "light",
+      "verdict": "possible_mistake",
+      "evidence": "Westminster Commercial Finance graduate advisor rated unlikely_fit while sibling C079/C138 rated possible_fit; no saved wording shows primarily selling."
+    },
+    "C151": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: 2027 Finance Apprentice; suitability insufficient_information margin=0.18. progression to Level 3 Assistant Accountant Apprenticeship Start Date: 6 September 2027 Salary: \u00a324,000 per annum Employee type: Permanent Location: Crawley Working Schedule: Monday \u2026 ion for getting into the detail? We "
+    },
+    "C152": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Global Finance Graduate 2027 \u2014 18 Months, 3 Rotations; suitability not assessed:. e in London, with three rotations across the Finance organisation. You will gain hands-on experience in forecasting, performance tracking, business partnering, and detailed revenue and marke"
+    },
+    "C153": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Graduate Finance Assistant, Redhill, Surrey; junior.",
+      "question": "Is this selected Redhill graduate role in area?"
+    },
+    "C154": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Assistant; suitability strong_fit margin=0.61. or CIMA after six months, with study support and mentoring to progress toward becoming a qualified Accountant. This in-person role offers exposure to financial reporting, governance, and \u2026 position at Airedale Solutions "
+    },
+    "C157": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Rotations: Launch Your Regulated Finance Career; suitability strong_fit margin=0.63. with rotations across financial analysis, planning and governance. You\u2019ll gain practical experience and develop the skills to analyse financial information, communicate insights and support \u2026 ey, opportunities to network"
+    },
+    "C158": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Corporate Finance Valuation Analyst; suitability strong_fit margin=0.63. nalyst to join its Corporate Finance Valuation team in Maidenhead. You will gain hands-on experience on M&A and valuation projects, working with experienced colleagues and receiving extensiv"
+    },
+    "C159": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "Saved text truncated before \"essential\" requirements; treasury markets role.",
+      "question": "Does the saved text show this Barclays BA4 role entry requirements?"
+    },
+    "C160": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"does not qualify for Skilled Worker Sponsorship and requires full right to work\"; permission unknown, so no conclusion.",
+      "question": "Is this Ocado graduate role blocked by work-permission wording?"
+    },
+    "C161": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate; suitability not assessed:. global commodities trading business. The role offers an opportunity to develop practical experience in financial and commodities markets, working with experienced professionals on daily rep \u2026 ct. Key Accountabilities \u2022 A"
+    },
+    "C163": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance and Governance Project Manager; suitability unlikely_fit margin=1.0. per day \u2022 Start Date: ASAP Gravitas is partnering with a Housing organisation seeking an experienced Finance & Governance Project Manager to oversee and deliver a portfolio of finance and g"
+    },
+    "C165": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Accounts Assistant 2026; suitability possible_fit margin=0.34. kills. \u2022 Good understanding of basic accounting principles and financial processes. \u2022 Experience with accounting software, ideally QuickBooks and proficiency in spreadsheets (Excel prefe \u2026 , finance, administration, or s"
+    },
+    "C166": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Offices listed Barcelona, Dubai, Krakow, Lisbon, Madrid; IT engineering.",
+      "question": "Is this Revolut graduate role in the target area?"
+    },
+    "C167": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C168": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Sales Launchpad: Graduate Client Growth Representative; suitability not assessed:. ance brokerage. The opportunity is aimed at recent graduates or graduates with one to two years of sales experience. Applicants who are excited by finance or enjoy talking to people may find this role a w"
+    },
+    "C169": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Corporate Finance Graduate Analyst; suitability strong_fit margin=0.25. uments, attending client meetings and supporting transaction processes. Applicants need a degree at 2:1 or above and at least 112 UCAS points, or equivalent."
+    },
+    "C170": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Credit underwriting analyst; entry requirements not seen; insufficient_information fits.",
+      "question": "Does this Citi underwriting analyst role need prior experience?"
+    },
+    "C174": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Planning Assistant - experienced or graduate trainee; suitability not assessed:. t, both practically and with professional exams, you will be equipped with the skills and experience required to achieve your full potential, both professionally and financially. The Caree \u2026 rtified and will reach Compet"
+    },
+    "C175": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Business Finance Advisor; suitability insufficient_information margin=0.2. ng financial information and preparing preliminary finance proposals. You will work with experienced professionals and have structured onboarding and development opportunities. The position is full-time with hybrid worki"
+    },
+    "C176": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate; suitability strong_fit margin=0.19. ch Your Finance Career in Social Housing Join our structured graduate programme and gain experience across every area of finance while making a real difference to communities. Youll rotate \u2026 while contributing to effecti"
+    },
+    "C179": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance & Accounting Analyst; suitability possible_fit margin=0.19. holding an Accounting, Finance, Business or a related discipline, or equivalent relevant experience. \u2022 Relevant experience in accounting, finance, audit or financial operations. \u2022 Experienc \u2026 be advantageous. \u2022 Strong Ex"
+    },
+    "C180": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Forward Graduate Programme; suitability strong_fit margin=0.87. "
+    },
+    "C181": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate Programme: Shape Fairer Financial Markets; suitability strong_fit margin=0.52. rvices and support fair, effective markets. Across three rotations, you\u2019ll gain practical experience in financial analysis, planning, reporting, governance, assurance and risk, while learnin"
+    },
+    "C183": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Analyst \u2014 ACCA\u200b/CIMA Path & Study; suitability not assessed:. CIMA. You'll be enrolled on ACCA or CIMA after six months, with mentoring and practical experience to progress toward qualifying as an Accountant. Permanent role with standard hours. For \u2026 y Support position at Airedale "
+    },
+    "C185": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Complaints Investigator \u2013 FinTech; suitability not assessed:. "
+    },
+    "C186": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Assistant (Temporary Bank); suitability possible_fit margin=0.62. ts Payable. Job Title: Accounts Assistant Job Type: Temporary Location: Guildford Salary: \u00a314 - \u00a318 per hour Reference no: 16225 Accounts Assistant - About The Role Process \u2026 inance team with ad-hoc duties. The successfu"
+    },
+    "C187": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Assistant; suitability strong_fit margin=0.69. e business. The company will provide study support, together with mentoring and practical experience, to support progression towards becoming a qualified Accountant. Key Responsibilities \u2022 Support daily finance operation"
+    },
+    "C188": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"Must have the right to work in the UK for the four-year programme; visa sponsorship is not available.\" Current permission unknown.",
+      "question": "Does the right-to-work wording exclude the candidate?"
+    },
+    "C189": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Rotational Finance Graduate Programme - Build Impact; suitability not assessed:. as such as financial analysis, planning, reporting, governance and risk, gaining hands-on experience and developing core skills in judgement, engagement and delivery. As part of the program"
+    },
+    "C190": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance and Purchasing Assistant; suitability possible_fit margin=0.42. h day-to-day operation of both departments. The role would suit candidates with previous experience in finance, accounts administration, purchasing or procurement. Experience in both discip \u2026 areas. Job Title: Finance & "
+    },
+    "C191": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Complaints Specialist (Remote-friendly); suitability not assessed:. "
+    },
+    "C192": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Commercial Finance Advisor - Hybrid Career Path; suitability not assessed:. se financial information and explore practical funding solutions. You will work alongside experienced professionals, supporting commercial clients, company directors and business owners with"
+    },
+    "C194": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"Experience handling complex complaints\" and \"Experience resolving complaints... in a regulated environment\".",
+      "question": "Does this nonselected ombudsman role require complaint experience?"
+    },
+    "C195": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Credit Analyst - Leveraged Finance - AVP - Global Banking Group - \u00a360,000 - \u00a390,000 + Bonus + Benefits - City / London (with hybrid working); suitability unlikely_fit margin=0.98. rand with a solid and highly successful track record of sustained growth over the last 15 years, this global bank continues its growth journey. Due to a member of the team moving into a \u2026 Profile Criteria: \u2022 Min. 18 mont"
+    },
+    "C196": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Experienced Analyst (Asset Backed Finance) 2026; suitability insufficient_information margin=0.16. orking closely with more senior colleagues. Candidates should bring relevant professional experience and a strong foundation in financial analysis and modelling. Key responsibilities \u2026 development materials. Qualificatio"
+    },
+    "C197": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Eagles CBRE Investment Management & Finance Intern programme; suitability not assessed:. clients\u2019 global investments What will you need in order to succeed? Essential: No prior experience necessary \u2013 training will be provided Desirable: A person who has an interest in the use of and investment in buildings G"
+    },
+    "C198": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Analyst; suitability unlikely_fit margin=0.6. Finance Analyst FMCG Manufacturing Location: Northampton Salary: \u00a335,000 to \u00a340,000 Benefits: Up to 10% matched pension and healthcare package Are you an ambitious finance professional looking to broaden your experience "
+    },
+    "C200": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "Estimated \u00a316.6-\u00a319.1 per hour; duties generic; entry requirement not seen in saved text.",
+      "question": "Is this selected Finance Analyst entry level?"
+    },
+    "C201": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Administrator - Milton Keynes; suitability possible_fit margin=0.33. Central Finance Team \u2013 This is an office-based role \u2013 8.30am to 5.00pm, Monday to Friday Salary, negotiable depending on experience We have an initial 6-month fixed term contract available for an experienced finance / ac"
+    },
+    "C203": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Entry: 2:1 and 112 UCAS points; graduate scheme; London. Nonselection likely a cap or repeat.",
+      "question": "Is this nonselected MHA ACA scheme eligible?"
+    },
+    "C204": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate ML Engineer: Finance ML & HPC in London; suitability unlikely_fit margin=0.98. es for training on large data, and profiling architectures to remove bottlenecks. Finance experience is not required for this role. Qualifications \u2022 Graduating in 2027 with a degree in machine learning or related discipl"
+    },
+    "C206": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: The Finance Pathway of Impact - CIPFA Trainee Accountant; suitability strong_fit margin=0.16. "
+    },
+    "C207": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Director grade; base 148,000 USD - 175,500 USD.",
+      "question": "Is this Gartner director role suitable?"
+    },
+    "C210": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Model validation of derivatives; quantitative discipline and Python/R programming; up to three years experience.",
+      "question": "Does this Swiss Re role need quantitative specialist experience?"
+    },
+    "C211": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Modelling & Decision Strategy Consultant; suitability strong_fit margin=0.69. "
+    },
+    "C212": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: 2027 Legal Graduate: Shape the Future of Financial Markets; suitability unlikely_fit margin=1.0. "
+    },
+    "C213": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C215": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Corporate Finance Analyst ACA (Graduate Scheme)- September 2027 Start - London; suitability not assessed:. eviewed once the deadline has passed) Entry requirements: Achieved or predicted 2:1 degree or above and at least 112 UCAS points from your top three subjects (or equivalent) W \u2026 tiative, creativity, and curiosity to the "
+    },
+    "C216": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Advisor; suitability strong_fit margin=0.49. ractice in Marlow, with a clear route from client services administration into becoming a qualified Financial Adviser. Initially, you will support the day-to-day running of the practice, m \u2026 l sponsorship through the Fin"
+    },
+    "C217": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C218": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Rotations: Launch Your Regulated Finance Career; suitability not assessed:. with rotations across financial analysis, planning and governance. You\u2019ll gain practical experience and develop the skills to analyse financial information, communicate insights and support \u2026 ey, opportunities to network"
+    },
+    "C221": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Executive, Financial Reporting; suitability strong_fit margin=0.2. r their ACA (ICAEW) accounting qualification with a target start date of September 2027. Based in Cannon Street, London, you will have exposure to financial reporting for London Plc\u2019s, th \u2026 ifications and requirements \u2022 "
+    },
+    "C222": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Customer Outcomes & Case Investigator; suitability possible_fit margin=0.16. "
+    },
+    "C223": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Senior Finance Manager \u2013 Ambient; suitability unlikely_fit margin=1.0. strong, collaborative ways of working to unlock deeper category insights. Who You Are \u2022 Qualified accountant (ACA, ACCA, CIMA or equivalent) with proven experience in a fast-paced commercial or trading finance environmen"
+    },
+    "C224": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Analyst; suitability not assessed:. a leading financial brokerage and technology firm. This entry-level role offers hands-on experience in financial risk, capital and liquidity management, regulatory requirements, stress test \u2026 while gaining an understandi"
+    },
+    "C227": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance & Accounting Analyst; suitability not assessed:. holding an Accounting, Finance, Business or a related discipline, or equivalent relevant experience. \u2022 Relevant experience in accounting, finance, audit or financial operations. \u2022 Experienc \u2026 be advantageous. \u2022 Strong Ex"
+    },
+    "C229": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Broker \u2014 Rapid Career Growth & Training; suitability not assessed:. rough outbound calls, presenting Portman\u2019s financial solutions consultatively and passing qualified leads to the busy Sales Team. Starting salary ranges from \u00a336,000 to \u00a350,000, depending on academic background and inter"
+    },
+    "C230": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate - Management Reporting (m/f/d); suitability strong_fit margin=0.55. d environment where collaboration and problem-solving are key. You'll ideally have: \u2022 A degree (completed or due to be completed before the programme starts) in Finance, Economics, Acc"
+    },
+    "C232": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Corporate Finance; suitability not assessed:. wed once the deadline has passed) Entry requirements: Achieved or predicted 2:1 degree or above and at least 112 UCAS points from your top three subjects (or equivalent) \u2026 tiative, creativity, and curiosity to the table."
+    },
+    "C233": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Corporate Finance Graduate Analyst; suitability not assessed:. uments, attending client meetings and supporting transaction processes. Applicants need a degree at 2:1 or above and at least 112 UCAS points, or equivalent."
+    },
+    "C236": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: The Finance Pathway of Impact - CIPFA Trainee Accountant; suitability not assessed:. "
+    },
+    "C238": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C239": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: FinTech Customer Operations Graduate \u2013 AI & Financial Support; suitability possible_fit margin=0.6. perations agent to support customers across personal loans, credit cards and car finance. Based in the UK Customer Operations team, you will handle enquiries from first contact to resoluti"
+    },
+    "C240": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C241": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate Programme: Shape Fairer Financial Markets; suitability not assessed:. rvices and support fair, effective markets. Across three rotations, you\u2019ll gain practical experience in financial analysis, planning, reporting, governance, assurance and risk, while learnin"
+    },
+    "C242": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Reconciliations Analyst - Payments (Hybrid); suitability not assessed:. A study support. You will receive training from two Financial Analysts and gain hands-on experience in a payments business, with hybrid working and regular office days in Central London."
+    },
+    "C243": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "Related C296 says \"experienced AP professional\"; entry level unclear.",
+      "question": "Is this selected AP clerk role junior?"
+    },
+    "C244": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance - Shell Graduate Programme 2027; suitability not assessed:. "
+    },
+    "C245": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate; suitability not assessed:. ch Your Finance Career in Social Housing Join our structured graduate programme and gain experience across every area of finance while making a real difference to communities. Youll rotate \u2026 while contributing to effecti"
+    },
+    "C247": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Legal Counsel, Customer Banking & Finance (10 months); suitability unlikely_fit margin=1.0. rcial and user-friendly way The skills you'll need To succeed in this role, you\u2019ll be a qualified solicitor with experience providing legal, regulatory and commercial advice on transactions and projects, either in"
+    },
+    "C248": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Treasury Markets & Liquidity Specialist; suitability unlikely_fit margin=0.54. "
+    },
+    "C249": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Hybrid Finance Associate; suitability possible_fit margin=0.43. between finance and procurement. The role suits someone with at least a year of similar experience who is beginning ACCA or CIMA studies."
+    },
+    "C251": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Bank reconciliation, invoicing duties; \"Part-AAT qualified\" under qualifications; no years required.",
+      "question": "Is this selected Finance Assistant junior and within cap?"
+    },
+    "C252": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Planner; suitability unlikely_fit margin=0.76. ancial advice firm with a strong reputation in the market and a loyal client base. Having experienced consistent growth over the past five years, the business is now looking to appoint an experienced Financial Adviser or"
+    },
+    "C255": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Energy Finance Graduate; suitability strong_fit margin=0.76. , Financial Reporting, Governance and transformation projects. You will develop practical experience in financial processes, controls, systems and stakeholder management while supporting bus"
+    },
+    "C256": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Rotational Programme: 2-Year Launch; suitability not assessed:. "
+    },
+    "C257": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Commercial & Finance Career Starter; suitability not assessed:. Administrator to work from its London office on a hybrid basis. The role offers hands-on experience across finance, commercial management and business administration, supporting major rail,"
+    },
+    "C258": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Commercial & Finance Career Starter; suitability not assessed:. Administrator to work from its London office on a hybrid basis. The role offers hands-on experience in finance, commercial management and business administration, supporting major rail, ene \u2026 fice administration and docu"
+    },
+    "C259": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Sales Ledger and Credit Control Administrator; suitability not assessed:. p of customer accounts? We're working with a growing business that is looking to add an experienced Sales Ledger & Credit Control professional to its finance team. This role offers a broad \u2026 iter across a range of roles "
+    },
+    "C262": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Forward Graduate Programme; suitability not assessed:. "
+    },
+    "C263": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Business Finance & Funding Consultant; suitability not assessed:. financial information and exploring practical funding solutions. You will work alongside experienced professionals and support commercial clients, company directors and business owners with"
+    },
+    "C265": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "evidence": "\"Master's degree in Finance, Accounting\"; \"up to two years of work experience\"; rated insufficient_information though no conflict appears.",
+      "question": "Is this nonselected Danfoss programme clearly eligible?"
+    },
+    "C266": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Assistant; suitability possible_fit margin=0.51. join a busy and supportive Finance & HR team working for a well established manufacturer based in Basingstoke. This is an excellent opportunity for an organised and detail-oriented financ \u2026 e functions. Job Title: Financ"
+    },
+    "C267": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Graduate Complaints Officer; training provided.",
+      "question": "Does this selected complaints role need experience?"
+    },
+    "C268": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Accounts Payable & Payments Specialist, Isleworth; no seniority wording found.",
+      "question": "Is this selected AP role junior?"
+    },
+    "C269": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Credit Control Analyst; suitability strong_fit margin=0.75. ess to insurance training and CII study support. This role suits someone with up to three years' experience in credit control, accounts receivable or insurance operations who wants to build a caree \u2026 municator, comfortab"
+    },
+    "C270": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"entry-level\"; \"Up to two years in investment management or related analytical role\".",
+      "question": "Does \"up to two years\" make this selected Analyst role junior?"
+    },
+    "C272": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate ML Engineer for Quant Finance Platform; suitability unlikely_fit margin=0.98. "
+    },
+    "C273": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Fund Finance Associate: NAV & Subscription Facilities; suitability unlikely_fit margin=1.0. Ashurst Perkins Coie Group is seeking an Associate/Senior Associate with fund finance experience to lead and expand our market\u2011leading team in London. You will manage subscription finan"
+    },
+    "C274": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Fintech Sales Executive \u2013 Outbound Growth & Equity; suitability not assessed:. sell marketing exposure packages. The role suits a recent graduate or candidate with 0\u20132 years of sales experience, strong communication, resilience and commercial curiosity."
+    },
+    "C276": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Graduate role; Harrods funds CIMA qualification; London.",
+      "question": "Does this Harrods graduate role need experience?"
+    },
+    "C277": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Syndicate Finance Associate \u2014 Clear Path to Permanent; suitability possible_fit margin=0.17. Finance Manager and focuses on bookkeeping and cash management for assigned syndicates. Based in the client's London office, this initial six-month contract is expected to start in Febru"
+    },
+    "C278": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Senior Financial Controller (contract); suitability unlikely_fit margin=1.0. isation, efficiency and automation of financial control processes. Candidate profile \u2022 * Qualified accountant, ACA, ACCA, CIMA or equivalent. \u2022 Significant Financial Controller experience within a large bank or other com"
+    },
+    "C279": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Modelling & Decision Strategy Consultant; suitability not assessed:. "
+    },
+    "C280": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.92. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C281": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Part-Time Senior Bookkeeper (London South); suitability unlikely_fit margin=1.0. Senior Bookkeeper (South London) About the role We have an exciting opportunity for an experienced Senior Bookkeeper to join our client on a part-time, self-employed basis. You will take \u2026 ch their full potential. We can"
+    },
+    "C282": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate Programme \u2013 Wealth Management & IMC Route; suitability strong_fit margin=0.46. a further year of rotations to support professional qualification progress and practical experience across Finance. You will work on financial planning & analysis, finance operations, regu"
+    },
+    "C283": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.92. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C284": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Quantitative Finance & Risk Modeling Graduate; suitability unlikely_fit margin=0.16. "
+    },
+    "C285": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Corporate Finance Valuation Analyst; suitability not assessed:. nalyst to join its Corporate Finance Valuation team in Maidenhead. You will gain hands-on experience on M&A and valuation projects, working with experienced colleagues and receiving extensiv"
+    },
+    "C286": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance & Supply Chain Specialist; suitability possible_fit margin=0.72. Our priority is to match the right person to the right role, and we never want salary to be a barrier to applying. Regardless of your current pay, we\u2019ll ask about your salary \u2026 you have questions around salary, please fe"
+    },
+    "C287": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate - Finance (m/f/d); suitability not assessed:. ance Graduate, you'll rotate across a broad range of finance activities, gaining valuable experience in accounting operations, financial reporting, governance, business analysis and finance \u2026 g a proactive approach to le"
+    },
+    "C288": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance & Accounts Associate \u2013 Beauty PR; suitability strong_fit margin=0.66. "
+    },
+    "C289": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: AI Architecture Lead; suitability unlikely_fit margin=1.0. AI & Machine Learning \u2022 Experience deploying and operating machine learning models within enterprise environments. \u2022 Experie"
+    },
+    "C290": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Executive, Financial Reporting; suitability not assessed:. r their ACA (ICAEW) accounting qualification with a target start date of September 2027. Based in Cannon Street, London, you will have exposure to financial reporting for London Plc\u2019s, th \u2026 ifications and requirements \u2022 "
+    },
+    "C291": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Trader, LNG; suitability unlikely_fit margin=1.0. pport pricing for physical spot/term opportunities for new deal capture. Qualifications, Experience, And Educational Requirements \u2022 Background in the Gas/LNG markets with significant experience in global gas and oil deri"
+    },
+    "C292": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.92. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C293": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Financial Controller, \"Salary \u00a354k to 57k\", leading finance function.",
+      "question": "Is this controller role senior and above the cap?"
+    },
+    "C294": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"A degree, strong written communication, investigative ability... are sought.\"",
+      "question": "Does this selected complaints role need prior complaints experience?"
+    },
+    "C295": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Assistant; suitability not assessed:. Kenneth Brian Associates are working with an exciting company based in Redhill, who are looking for a Graduate Accounts Assistant to join their team. This is a"
+    },
+    "C296": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Accounts Payable Clerk, Finance Department; suitability not assessed:. o join their Group Finance team in West London. This is an excellent opportunity for an experienced AP professional to take ownership of their own purchase ledger within a busy Group Finan"
+    },
+    "C297": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance & Accounts Associate \u2013 Beauty PR; suitability not assessed:. "
+    },
+    "C298": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Transformation Manager - Finance, Data, Systems & AI; suitability unlikely_fit margin=1.0. atives for clients in Banking, Insurance and Asset Management. You will work closely with experienced Senior Managers and Directors to design and implement innovative solutions that optimise"
+    },
+    "C299": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C300": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Essential: degree in finance or related; structured rotation; no experience stated.",
+      "question": "Is this selected finance graduate scheme eligible?"
+    },
+    "C301": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Planner - Associate Director; suitability unlikely_fit margin=0.88. day one. You'll work with a diverse client base, develop meaningful connections, and gain experience that extends beyond your local team. Together, we grow, belong and impact. About The Tea \u2026 rsonal tax and financial pla"
+    },
+    "C302": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.91. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C303": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Graduate Programme \u2013 Wealth Management & IMC Route; suitability not assessed:. a further year of rotations to support professional qualification progress and practical experience across Finance. You will work on financial planning & analysis, finance operations, regu"
+    },
+    "C304": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Legal Cashier; suitability unlikely_fit margin=0.98. gal Cashiers and Billers and Financial Operations Database teams. Our UK Finance team is based in Chelmsford and London and have a presence in eight global offices. Key Responsibilities \u2026 firms Elite 3E system, ensuring "
+    },
+    "C305": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate - Finance (m/f/d); suitability not assessed:. ance Graduate, you'll rotate across a broad range of finance activities, gaining valuable experience in accounting operations, financial reporting, governance, business analysis and finance \u2026 g a proactive approach to le"
+    },
+    "C306": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C307": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance Broker; suitability not assessed:. itioning Portman Finance Group\u2019s financial solutions in a consultative manner and passing qualified leads to our busy Sales Team. With an annual starting salary ranging from \u00a336,000 to \u00a350,000 (depending on academic back"
+    },
+    "C308": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate - Management Reporting (m/f/d); suitability strong_fit margin=0.77. ed environment where collaboration and problem-solving are key. You'll ideally have: \u2022 A degree (completed or due to be completed before the programme starts) in Finance, Economics, Acc"
+    },
+    "C309": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Commercial Finance Broker Programme; suitability unlikely_fit margin=0.97. Location: Brentwood, Essex Salary: \u00a360,000 OTE (Year 1) Earning Potential: \u00a3100,000+ OTE by Year 3 Commission: Uncapped \u2026 through uncapped commission. Unlike traditional graduate programmes, you will not spend years rota"
+    },
+    "C310": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Financial Regulation Analyst Programme; suitability strong_fit margin=0.45. Graduate Development Programme, starting with the 2027 intake. Open to graduates from any degree discipline, the programme builds the skills and experience needed for a career in financial regulation and offers exposure "
+    },
+    "C311": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.92. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C312": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.94. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C313": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Audit Junior ACA, Milton Keynes; 2:1 and 112 UCAS points; no experience required; study support.",
+      "question": "Is this selected audit graduate scheme eligible?"
+    },
+    "C314": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Grad Programme: 2 Rotations in London; suitability insufficient_information margin=0.19. join its Finance Graduate Programme. Over two 18\u2011month rotations, you will gain hands\u2011on experience across accounting & reporting, business partnering, FP&A, financial controls, risk manage \u2026 t tax and treasury. You shou"
+    },
+    "C315": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Management Accountant; suitability unlikely_fit margin=0.34. stable career? The company has built a reputation for delivering high-quality customer experiences and continues to develop its operations across multiple sites. In this role, you will"
+    },
+    "C316": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Entry-Level Commercial Finance Adviser / Consultant; suitability not assessed:. 00 per annum + Performance Bonus Location: Central London Job Type: Full-time, Permanent Salary: \u00a337,000 \u2013 \u00a342,000 per annum + Performance Bonus Experience: Graduate / Entry Level The Opportunity We are looking for an am"
+    },
+    "C317": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate - Power Origination (m/f/d); suitability unlikely_fit margin=1.0. ionship building come together to create new business opportunities. You'll gain hands\u2011on experience supporting the evaluation and development of energy transactions, working closely with st \u2026 rtunity to help shape the f"
+    },
+    "C318": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Trainee Accountant (Graduate Finance) Full Time; suitability unlikely_fit margin=0.92. Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career in Accounting & Finance."
+    },
+    "C319": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"Professional qualification (ACA/Solicitors/Equivalent) or 3 years of relevant experience\"; \u00a360,000-\u00a3100,000.",
+      "question": "Does this M&A associate need experience beyond two years?"
+    },
+    "C320": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"Must have unrestricted right to work in the UK; visa sponsorship is unavailable.\" Permission unknown, so insufficient_information fits.",
+      "question": "Does \"unrestricted right to work\" exclude the candidate?"
+    },
+    "C321": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: City Sales Manager, Commercial Finance \u2014 Uncapped Commission; suitability unlikely_fit margin=1.0. growing commercial finance sales team. You will originate, close deals and earn uncapped commissions while mentoring graduates and junior brokers. The role offers a clear fast-track path to leadership, with override comm"
+    },
+    "C322": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"one-off cost of \u00a3999\"; \"this is a training course and fees apply\".",
+      "question": "Is this an applicant-paid training course?"
+    },
+    "C323": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Junior Commercial Management Accountant \u00a338,000-\u00a340,000 judged unlikely_fit; extract shows no experience requirement."
+    },
+    "C324": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Assistant (Temporary Bank); suitability not assessed:. ts Payable. Job Title: Accounts Assistant Job Type: Temporary Location: Guildford Salary: \u00a314 - \u00a318 per hour Reference no: 16225 Accounts Assistant - About The Role Process \u2026 inance team with ad-hoc duties. The successfu"
+    },
+    "C325": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\u00a317.2 - \u00a319.2 per hour Estimated; commercial analyst duties, no entry requirement stated.",
+      "question": "Is pay or entry level resolvable for this analyst role?"
+    },
+    "C326": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Career Start: A-Level Maths (Temp to Perm); suitability not assessed:. er in corporate finance in London. This exceptional temporary opportunity offers hands-on experience alongside top academic minds in a fast-paced environment and a clear path to permanency f"
+    },
+    "C327": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Analyst; suitability not assessed:. manentConsultant name: Luca AllenConsultant phone: +441189337022Hybrid WorkingCompetitive SalaryAbout Our Client An organisation in the FMCG sector based in Hertfrdshire. Job DescriptionPrepare and analyse financial repo"
+    },
+    "C328": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Graduate Finance & Management Reporting \u2014 Energy; suitability not assessed:. "
+    },
+    "C329": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "Saved text shows no qualification section; reason for unlikely_fit not visible.",
+      "question": "Is this Lenovo apprentice role ineligible?"
+    },
+    "C330": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: London FinTech SDR \u2013 Launch Your Career in Financial Markets; suitability unlikely_fit margin=1.0. "
+    },
+    "C331": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Manager - Property; suitability unlikely_fit margin=0.96. off hotel stays with Premier inn and Hub Up to 10% matched pension What you'll need \u2022 A qualified accountant (CIMA, ACCA or ACA). \u2022 Strong financial modelling and advanced Excel skills, \u2026 large and complex data sets and "
+    },
+    "C332": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "FTC 12 months, Basingstoke, \u00a330-35,000; no experience requirement in saved text; no decision recorded and Basingstoke is outside the stated area.",
+      "question": "Is this unassessed temporary Finance Assistant suitable?"
+    },
+    "C333": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "\"A track record in sales or a numerate commercial role\"; \u00a326,000 basic plus 12% commission; \"No cold calling\".",
+      "question": "Is this broker role primarily sales?"
+    },
+    "C334": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "evidence": "Requires 2:1 achieved or predicted and 112 UCAS points; candidate degree class unknown; regulated advice pathway with funded CII study.",
+      "question": "Do the entry requirements make this selected adviser trainee eligible?"
+    },
+    "C335": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Hybrid Financial Consultant \u2014 Growth Path in London; suitability insufficient_information margin=0.16. orecasting, client communication, and funding structures, supported by a competitive base salary and performance bonuses."
+    },
+    "C336": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Intern; suitability unlikely_fit margin=0.83. ncing or strategy; for Business Operations, coding, process and automation \u2022 Competitive salary \u2022 Fully expensed tech to match your needs \u2022 Breakfast and dinner allowance for office-b"
+    },
+    "C337": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Finance Headhunter Trainee \u2013 Asset Management & Hedge Funds; suitability not assessed:. a fast-paced, sales-based role. The position is aimed at recent graduates with commercial experience, as well as fresh graduates who are ready to learn and develop their careers. You will b"
+    },
+    "C338": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: UK Financial Controller, People & Investment Consulting; suitability unlikely_fit margin=1.0. oject and execution of global / regional strategies. What you need to have: \u2022 Bachelor\u2019s degree in finance, accounting, economics or similar discipline required. \u2022 Qualified Accountant preferably ACA; ACCA or ACMA \u2022 Sign"
+    },
+    "C339": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Digest: Financial Transformation Assistant Manager - Financial Services; suitability unlikely_fit margin=0.92. nsformation for clients across Banking, Insurance and Asset Management. Working alongside experienced managers and multidisciplinary colleagues, you'll help design and implement practical, i"
+    },
+    "C340": {
+      "tier": "deep",
+      "verdict": "supported",
+      "evidence": "Graduate title; selected strong_fit; no ineligibility wording found.",
+      "question": "Is this selected Graduate Finance & Accounts Associate eligible?"
+    }
+  },
   "reading": {
-    "bundle_sha256": "5e0768915320a781a4947c2d2f318392dad6777851f8d16e535ece68dcfafb8b",
+    "bundle_sha256": "4a5a4a842dd77f24b2f6d6b541f27f445cda594267e3223b96455b6d9791cc35",
     "sources": {
       "docs/WEEKLY_REVIEW_LESSONS.md": {
         "quote": "Require a concrete vacancy and a material consequence before proposing a change.",
-        "application": "I found no concrete vacancy with a material consequence, so I propose no change and make no edits."
+        "application": "No single vacancy this week shows a demonstrated pipeline error with safe fix, so I propose no change and make no edit."
       },
       "reports/weekly/2026-12-07.md": {
-        "quote": "No material improvements identified from the evidence examined.",
-        "application": "The earlier review reached the same conclusion; I checked fresh adverts and agree, without treating it as proof."
+        "quote": "Thus Copilot does not call them rejected.",
+        "application": "I treat all unassessed vacancies as unexplained by record, not as rejected, and I do not equate nonselection with rejection."
       },
       "reports/weekly/2026-11-23.md": {
-        "quote": "Add this saved vacancy as an offline regression example",
-        "application": "This is an unapproved prior suggestion about the Jersey case; I do not repeat or promote it as a new finding."
+        "quote": "have the ranker resolve actual work location from the substantive advert before trusting provider metadata",
+        "application": "This earlier Jersey proposal is already accepted in lessons, so I do not present it as new; I checked C145 Chichester wording only as a doubt."
       }
     }
   }
