@@ -1,0 +1,63 @@
+{
+  "context": {
+    "settings": {
+      "min_quote_chars": 40,
+      "max_initial_words": 40000,
+      "max_lessons_chars": 6000,
+      "max_history_reviews": 6,
+      "max_history_chars": 6000,
+      "max_protected_cases": 12,
+      "max_case_summary_chars": 300,
+      "max_digest_entry_chars": 300,
+      "max_full_adverts": 12,
+      "max_retrieved_chars": 80000,
+      "max_advert_chars": 12000,
+      "lessons": "docs/WEEKLY_REVIEW_LESSONS.md",
+      "cases": "docs/weekly_review_cases.json",
+      "reviews_directory": "reports/weekly"
+    },
+    "monday": "2026-12-07",
+    "friday": "2026-12-11",
+    "initial_characters": 56611,
+    "initial_words": 6884,
+    "candidate_total": 340,
+    "candidate_included": 340,
+    "candidate_omitted": 0,
+    "duplicates_collapsed": 0,
+    "prior_review_paths": [
+      "reports/weekly/2026-11-23.md"
+    ],
+    "prior_reviews_included": 1,
+    "prior_reviews_omitted": 0,
+    "missing_evidence": [
+      "Inventory reports incomplete evidence"
+    ],
+    "shortened_sections": [],
+    "archive_complete": false,
+    "digest_complete": true,
+    "reading_limited": false,
+    "coverage": "limited",
+    "sha256": "27e31996879d9be49a05bcf97558325f5b5315c11b7c3cd67e8f051f613aea15"
+  },
+  "retrieval": {
+    "characters": 9310,
+    "adverts": [
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:dWJSYWZEaTZnU3dWdVcxYkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXUzFMZFdwbGJVVjJjV00yTlY4eExXZGFWbVIwYzJ4cWFWWlhXVWhOTUZOME1UZ3RZblJxV1ZoNVdXODNTVXhRVG1OSllYQmlhekV5V1ZwbmExVkNUSFU0U1MxNFZVMUVPRlJPWVdRd00zbEpjVkk0UTFOeWQwSlpPVWcyUlhkWGEzTjBhMW8yYzNveVdYSkdMVGxOZGpkdVkyOTVhemhhYVhoalNYVkdkR2QwZEdsNWNUSVNGM1ZIWTFkaE4wZFZUalZYVjNkaWExQTNkRE5LYjFGbkdpSkJTRTR3UlRkSWJsZzFaMHhxWlRKVlFWOUNXWGRDYVVSeVdVTktia3RNY1Vabjo3YzU5MGRmNA"
+    ],
+    "calls": 1,
+    "denied": 0
+  },
+  "reading": {
+    "bundle_sha256": "27e31996879d9be49a05bcf97558325f5b5315c11b7c3cd67e8f051f613aea15",
+    "sources": {
+      "docs/WEEKLY_REVIEW_LESSONS.md": {
+        "quote": "Require a concrete vacancy and a material consequence before proposing a",
+        "application": "C032 is a concrete vacancy, but its selection pre-dates the 2026-12-07 owner recruitment decision and is already in main, so no new change is proposed."
+      },
+      "reports/weekly/2026-11-23.md": {
+        "quote": "explicitly instruct the salary assessment to classify third-party predicted pay as unknown",
+        "application": "This earlier proposal was superseded by the accepted lesson to use predicted salary as an estimate; I do not repeat it, and the Jersey proposal is already resolved in the policies."
+      }
+    }
+  }
+}
