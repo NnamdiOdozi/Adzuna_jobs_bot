@@ -233,8 +233,10 @@ Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdic
   monitoring. Check next week = an advert or pattern to read in full next time,
   including every light `possible_mistake` not read now. Code or policy change =
   only for a demonstrated mistake. Write "No recommendations this week" only if
-  there are none. Compare each with the accepted lessons and protected examples
-  it could affect; one bad week does not justify a blanket rule.
+  there are none. Before proposing any change, read the original adverts of
+  the protected examples it could affect (pass their P references to the
+  reader), compare it with the accepted lessons, and state which examples you
+  read. One bad week does not justify a blanket rule.
 - **Unassessed vacancies:** explain each reason in the Python facts in plain
   words. `role_title` = the title contained the quoted excluded word.
   `above_salary_cap` = comparable annual pay exceeded the cap.
