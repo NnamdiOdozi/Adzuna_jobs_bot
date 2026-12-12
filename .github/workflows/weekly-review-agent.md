@@ -213,11 +213,50 @@ sentence. Copy these exactly, without rewording: quotations, vacancy
 titles, IDs, file paths, configuration keys, numbers and the Material
 findings line. This style rule does not apply to context_ack.json.
 After the required Material findings line, use these sections in this order.
-Start each section with one sentence that says what it covers and what earns
-an entry. Do not repeat that sentence elsewhere.
+The published report already explains its terms, so do not add introductory
+sentences. Where a template is given below, copy it exactly and replace only
+the {placeholders}; keep the labels, bold text and order.
+
+Templates:
+
+```
+## Review summary
+- Checked: {listings} listings ({light} light, {deep} deep).
+- Not checked: {what could not be checked}, because {why}.
+- Main concern: {the most important doubt, or "none"}.
+- Outcome: Material findings {yes|no}, because {reason}.
+
+## Recommendations
+1. **{Decision for you|Watch example to add|Check next week|Code or policy change}:** {C refs} "{title}". {question or proposed action}
+   Evidence: "{exact wording}". If acted on: {what would change}.
+
+## Checks and observations
+Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdicts: {counts}.
+- {C ref} "{title}" ({selection reason}): {verdict}. Question: {question} Evidence: "{exact wording}". {conclusion}
+
+## Protected and watch examples
+- {P ref} ({accepted|watch}): {touched by C refs | not touched this week}. {any effect on a recommendation, or "No effect."}
+
+## Exa lookups
+- Fresh lookups: {n} of {limit}.
+- {C ref}: {question} Result: {what the page showed | unavailable}.
+- None needed, because {reason}.
+```
+
+In Exa lookups, use the per-lookup line for each lookup, or the "None needed"
+line when there were none.
 
 - `## Review summary`: bullet points only. State what was checked, what could
   not be checked, why, and the consequence.
+- `## Recommendations`: always include this section, even with
+  `Material findings: no`. Give at most eight numbered items, most useful
+  first. Start each with one label: **Decision for you** (a question only the
+  owner can answer, such as whether a town is in the target area), **Watch
+  example to add** (a real case worth monitoring), **Check next week** (an
+  advert or pattern to read in full next time) or **Code or policy change**
+  (only with a demonstrated mistake). For each, give the references, the
+  deciding wording, and what would change if acted on. Write "No
+  recommendations this week" only if there are none.
 - `## Unassessed vacancies`: count digest entries by their `not assessed:`
   reason and explain each reason in plain words. `role_title` means the title
   contained the quoted excluded word. `above_salary_cap` means comparable
@@ -225,7 +264,10 @@ an entry. Do not repeat that sentence elsewhere.
   it. `duplicate_in_run` means another listing of the same vacancy was kept.
   Other `prepare` reasons mean a malformed record. "reason not recorded" means
   the run predates these records. Treat every "unexplained" entry as a
-  pipeline gap to report. Do not equate unassessed with rejected.
+  pipeline gap to report, but runs listed in `runs_without_skip_reasons`
+  predate the records, so their "reason not recorded" is expected. Use the
+  counts in "Facts computed by Python"; do not recount them. Do not equate
+  unassessed with rejected.
 - `## Checks and observations`: the deep sample. Give counts by selection
   reason and by verdict, then explain each `possible_mistake` and
   `insufficient_evidence` with its reference, question and deciding wording.
@@ -234,10 +276,11 @@ an entry. Do not repeat that sentence elsewhere.
 - `## Protected and watch examples`: these are real past vacancies in
   `docs/weekly_review_cases.json`. An `accepted` case records an owner-approved
   treatment that a proposed change must not reverse. A `watch` case records an
-  uncertainty to monitor, not a fixed answer. State which cases you checked.
-- `## Exa lookups`: separate saved descriptions that the daily run already
-  fetched through Exa (`exa_status: enriched`) from fresh `investigate-advert`
-  lookups. Give fresh lookups used out of the limit, with each reference,
+  uncertainty to monitor, not a fixed answer. The published report already
+  defines both terms, so state only which cases this week's evidence touched
+  and whether any recommendation could affect them.
+- `## Exa lookups`: the Exa status counts are in "Facts computed by Python".
+  Report fresh `investigate-advert` lookups. Give fresh lookups used out of the limit, with each reference,
   question and result. With zero lookups, say why no advert question needed one.
   Exa fetches advert text only. It cannot establish the candidate's degree
   class or work permission.

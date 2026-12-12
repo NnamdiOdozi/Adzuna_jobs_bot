@@ -123,43 +123,7 @@ jobs:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           python -m jobs_bot.weekly_context_check
-          python - <<'PY'
-          import json, os, re
-          from pathlib import Path
-          from jobs_bot.weekly_context_check import check_verdicts
-          date = os.environ["MONDAY"]
-          if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-              raise ValueError("Invalid report date")
-          inventory = Path("artifacts/weekly/inventory.md").read_text(encoding="utf-8")
-          review = Path("artifacts/weekly/review.md").read_text(encoding="utf-8")
-          if not review.strip() or len(review.encode("utf-8")) > 100_000:
-              raise ValueError("Empty or oversized review")
-          output = Path("reports/weekly") / f"{date}.md"
-          output.parent.mkdir(parents=True, exist_ok=True)
-          context = json.loads(Path("artifacts/weekly/context_manifest.json").read_text())
-          usage_path = Path("artifacts/weekly/context_usage.json")
-          usage = json.loads(usage_path.read_text()) if usage_path.exists() else None
-          web_path = Path("artifacts/weekly/web_retrieval.json")
-          web = json.loads(web_path.read_text()) if web_path.exists() else {"attempts": [], "characters": 0}
-          verdict_path = Path("artifacts/weekly/verdicts.json")
-          verdicts = json.loads(verdict_path.read_text()) if verdict_path.exists() else {}
-          tiers = check_verdicts(Path("artifacts/weekly"))
-          coverage = ("\n## Review context\n\n"
-                      f"Daily bulletin evidence: {'available for every weekday; see inventory for any extra attempts' if context['archive_complete'] else 'has gaps explained in the inventory above'}. "
-                      f"Vacancy summaries: {context['candidate_included']}/{context['candidate_total']}. "
-                      f"Older-context reading limits: {'applied' if context['reading_limited'] else 'none'}. "
-                      f"Initial words: {context['initial_words']}; characters: {context['initial_characters']}. "
-                      f"Extra webpage checks: {len(web['attempts'])}; returned text: {web['characters']} characters. "
-                      f"Verdicts: deep {tiers['deep_done']}/{tiers['deep_total']}, light {tiers['light_done']}/{tiers['light_total']}; "
-                      f"missing: {', '.join(tiers['missing']) or 'none'}. "
-                      "See the adjacent .context.json for limits, omissions and retrieval accounting. "
-                      "Accounting records tool output, not understanding or semantic correctness.\n")
-          output.write_text(inventory + coverage + "\n" + review.strip() + "\n", encoding="utf-8")
-          output.with_suffix(".context.json").write_text(
-              json.dumps({"context": context, "retrieval": usage, "web_retrieval": web,
-                          "verdict_coverage": tiers, "verdicts": verdicts,
-                          "reading": json.loads(Path("artifacts/weekly/context_ack.json").read_text())}, indent=2) + "\n")
-          PY
+          python -m jobs_bot.weekly_report --monday "$MONDAY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           paths="$(python -m jobs_bot.weekly_review --check-outcome artifacts/weekly/review.md artifacts/weekly/proposal.patch)"

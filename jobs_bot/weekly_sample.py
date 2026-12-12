@@ -4,7 +4,8 @@ The weekly review has two tiers. Every distinct advert gets a light verdict from
 an expanded summary line; a deterministic sample of up to ``deep_sample_size``
 adverts is read in full. ``weekly_context.prepare_context`` calls these pure
 functions while building the reading pack; ``weekly_context_check`` later
-checks that Copilot returned a verdict for each advert.
+checks that Copilot returned a verdict for each advert. ``summarise`` counts
+facts (Exa text status, unassessed reasons) that the report states as given.
 
 The deep sample targets where the daily bot was most likely to err:
 - ``title_rule``: removed by an excluded title word, which may be too broad;
@@ -19,6 +20,7 @@ chose the other label, 0.98 means it was nearly certain.
 """
 
 import random
+from collections import Counter
 
 VERDICTS = ("supported", "possible_mistake", "insufficient_evidence")
 
@@ -128,3 +130,25 @@ def choose_deep(cases, representatives, review, seed):
     # Without enough saved probabilities, use any spare places in reference order.
     add("remaining", sorted(representatives), size)
     return chosen
+
+
+def summarise(cases, unrecorded):
+    """Count Exa text status and unassessed reasons so Copilot need not.
+
+    ``runs_without_skip_reasons`` lists runs saved before skip reasons were
+    recorded (2026-12-12), so their "reason not recorded" is expected, not a gap.
+    """
+    exa, unassessed = Counter(), Counter()
+    for row in cases.values():
+        exa[row.get("exa_status") or "none"] += 1
+        reason = row.get("not_assessed_because") or ""
+        if reason.startswith("reason not recorded"):
+            unassessed["not_recorded"] += 1
+        elif reason:
+            unassessed[reason.split(" ")[0]] += 1
+    return {
+        "vacancies": len(cases),
+        "exa_status": dict(sorted(exa.items())),
+        "unassessed_by_reason": dict(sorted(unassessed.items())),
+        "runs_without_skip_reasons": unrecorded,
+    }

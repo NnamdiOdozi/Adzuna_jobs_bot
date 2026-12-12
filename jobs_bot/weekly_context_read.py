@@ -37,13 +37,19 @@ def _load_case(root, directory, reference):
     return index, case, candidate
 
 
-def read_case(root, directory, reference):
+def read_case(root, directory, reference, deep=False):
     """Return a bounded advert and persist its charged character count.
 
     Only references supplied by the inventory builder can select evidence.
     Repeated reads consume characters again, so loops cannot evade the budget.
+    ``deep=True`` (used only by ``write_deep``) charges the deep tier's own
+    allowance, which Python bounds by choosing the list and capping each
+    advert; ``max_retrieved_chars`` and ``max_full_adverts`` then remain free
+    for follow-up reads instead of being consumed by the deep tier.
     """
     index, case, candidate = _load_case(root, directory, reference)
+    if deep and reference not in index.get("investigation", {}):
+        raise ValueError(f"Not in the deep investigation list: {reference}")
     settings = index["settings"]
     description = candidate.get("description") or ""
     payload = {
@@ -70,6 +76,13 @@ def read_case(root, directory, reference):
             if usage_path.exists()
             else {"characters": 0, "adverts": [], "calls": 0, "denied": 0}
         )
+        if deep:
+            usage["deep_characters"] = usage.get("deep_characters", 0) + len(serialized)
+            usage["deep_adverts"] = sorted(
+                set(usage.get("deep_adverts", [])) | {identity}
+            )
+            usage_path.write_text(json.dumps(usage, indent=2) + "\n")
+            return payload
         unique = identity not in usage["adverts"]
         if (
             usage["characters"] + len(serialized) > settings["max_retrieved_chars"]
@@ -115,12 +128,13 @@ def _screening_settings(directory, run_directories):
 def write_deep(root, directory, output):
     """Write every deep-tier advert, with that day's screening rules, to one file.
 
-    Each advert is charged to the same budget as a single read. Returns the
-    number written and the references refused because the budget ran out.
+    Each advert is charged to the deep tier's own allowance. Returns the
+    number written and any references refused (none, since the deep tier has
+    its own allowance; kept so callers see a refusal if that ever changes).
     """
     index = json.loads((directory / "context_index.json").read_text())
     deep = index["investigation"]
-    results = [read_case(root, directory, reference) for reference in deep]
+    results = [read_case(root, directory, r, deep=True) for r in deep]
     written = [r for r in results if "description" in r]
     refused = [r["reference"] for r in results if "description" not in r]
     runs = {r["source_policy_reference"] for r in written}
@@ -148,8 +162,8 @@ def main():
     """Print adverts by reference (C001 C017), or write all deep adverts (--deep).
 
     Several references per call, or --deep for the whole deep tier, keep the
-    review within Copilot's turn limit; each advert is still charged to the
-    same budget as a separate read.
+    review within Copilot's turn limit. Follow-up reads by reference are
+    charged to max_retrieved_chars; --deep is charged separately.
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("references", nargs="*")

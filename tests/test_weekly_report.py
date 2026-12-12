@@ -1,0 +1,60 @@
+"""Check the published weekly report header without GitHub or Copilot."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from jobs_bot.weekly_report import compose
+
+
+class WeeklyReportTests(unittest.TestCase):
+    """The header states Python facts and always carries the reading guide."""
+
+    def test_report_has_facts_guide_and_review_in_order(self):
+        """Counts come from the manifest and verdicts, not Copilot's text."""
+        with tempfile.TemporaryDirectory() as name:
+            directory, output = Path(name) / "in", Path(name) / "out"
+            directory.mkdir()
+            files = {
+                "context_manifest.json": {
+                    "archive_complete": True,
+                    "candidate_total": 3,
+                    "distinct_adverts": 2,
+                    "settings": {"max_retrieved_chars": 80000},
+                    "facts": {
+                        "exa_status": {"enriched": 2, "none": 1},
+                        "unassessed_by_reason": {"role_title": 1},
+                        "runs_without_skip_reasons": [],
+                    },
+                },
+                "context_index.json": {
+                    "groups": {"C002": ["C001", "C002"], "C003": ["C003"]},
+                    "investigation": {"C003": "close_call"},
+                },
+                "verdicts.json": {
+                    "C003": {"verdict": "supported", "evidence": "Graduate"}
+                },
+                "context_usage.json": {"deep_adverts": ["x"], "adverts": []},
+            }
+            for file_name, value in files.items():
+                (directory / file_name).write_text(json.dumps(value))
+            (directory / "inventory.md").write_text("# Inventory\n")
+            (directory / "review.md").write_text("Material findings: no\n")
+            guide = Path(name) / "guide.md"
+            guide.write_text("### How to read this report\n- **Protected example.**")
+            path = compose(directory, guide, "2026-12-07", output)
+            text = path.read_text()
+            self.assertLess(text.index("# Inventory"), text.index("## Review context"))
+            self.assertLess(text.index("Protected example"), text.index("Material"))
+            self.assertIn("deep 1/1, light 0/1. Missing: C002.", text)
+            self.assertIn("enriched 2, none 1", text)
+            self.assertIn("role_title 1", text)
+            kept = json.loads(path.with_suffix(".context.json").read_text())
+            self.assertEqual(kept["verdicts"]["C003"]["verdict"], "supported")
+            with self.assertRaises(ValueError):
+                compose(directory, guide, "not-a-date", output)
+
+
+if __name__ == "__main__":
+    unittest.main()

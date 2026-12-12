@@ -15,7 +15,7 @@ import re
 import tomllib
 from pathlib import Path
 
-from jobs_bot.weekly_sample import choose_deep, extracts, group, margin
+from jobs_bot.weekly_sample import choose_deep, extracts, group, margin, summarise
 
 _BUDGETS = (
     "max_initial_words",
@@ -121,7 +121,7 @@ def _skip_reason(exclusions, identity):
 def _weekly_cases(root, inventory, missing, review):
     # Latest saved attempt supplies the description and decision for a repeated ID.
     # Nonselection alone is not evidence of rejection or failed Gmail delivery.
-    cases, duplicate_count = {}, 0
+    cases, duplicate_count, unrecorded = {}, 0, []
     for day, runs in sorted(inventory["days"].items()):
         if not inventory["monday"] <= day <= inventory["friday"]:
             continue
@@ -147,6 +147,8 @@ def _weekly_cases(root, inventory, missing, review):
                 recorded = (
                     report.get("exclusions") if isinstance(report, dict) else None
                 )
+                if recorded is None:
+                    unrecorded.append(directory)
                 exclusions = (
                     None
                     if recorded is None
@@ -200,7 +202,8 @@ def _weekly_cases(root, inventory, missing, review):
             row["id"],
         ),
     )
-    return {f"C{n:03}": row for n, row in enumerate(ordered, 1)}, duplicate_count
+    references = {f"C{n:03}": row for n, row in enumerate(ordered, 1)}
+    return references, duplicate_count, unrecorded
 
 
 def _protected(root, settings, missing):
@@ -320,7 +323,10 @@ def prepare_context(root, inventory, output):
         sections.append(f"### {policy}\n" + _path(root, policy).read_text("utf-8"))
     sections.append("## Owner-approved lessons\n" + lessons)
     missing = [] if inventory["complete"] else ["Inventory reports incomplete evidence"]
-    cases, duplicates = _weekly_cases(root, inventory, missing, settings["review"])
+    cases, duplicates, unrecorded = _weekly_cases(
+        root, inventory, missing, settings["review"]
+    )
+    facts = summarise(cases, unrecorded)
     groups = group(cases)
     deep = choose_deep(cases, list(groups), settings["review"], inventory["monday"])
     protected, summaries = _protected(root, settings, missing)
@@ -340,6 +346,11 @@ def prepare_context(root, inventory, output):
         "it does not identify why a vacancy was not ranked. For a specific unresolved "
         "question, the weekly_advert_fetch command can retrieve current text via "
         "Exa within the separate web budget shown in context_manifest.json."
+    )
+    sections.append(
+        "## Facts computed by Python\n"
+        "Use these counts; do not recount them.\n"
+        + json.dumps(facts, ensure_ascii=False)
     )
     sections.append(
         "## Deep investigation list\n"
@@ -403,6 +414,7 @@ def prepare_context(root, inventory, output):
         "candidate_omitted": total - included,
         "duplicates_collapsed": duplicates,
         "distinct_adverts": len(groups),
+        "facts": facts,
         "deep_total": len(deep),
         "light_total": len(groups) - len(deep),
         "prior_review_paths": list(history),

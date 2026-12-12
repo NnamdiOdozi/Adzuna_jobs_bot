@@ -123,7 +123,12 @@ class WeeklyContextReadTests(unittest.TestCase):
         output = self.directory / "deep_adverts.md"
         count, refused = write_deep(self.root, self.directory, output)
         text = output.read_text()
-        self.assertEqual((count, refused), (1, ["C002"]))
+        self.assertEqual((count, refused), (2, []))
+        usage = json.loads((self.directory / "context_usage.json").read_text())
+        self.assertEqual(usage["adverts"], [])
+        self.assertEqual(len(usage["deep_adverts"]), 2)
+        with self.assertRaises(ValueError):
+            read_case(self.root, self.directory, "C999", deep=True)
         self.assertIn("## C001 (close_call): Graduate", text)
         self.assertIn('"exclude_role_title_keywords": ["sales"]', text)
         self.assertIn('"max_salary_gbp": 50000', text)
@@ -261,4 +266,6 @@ class WeeklyAdvertFetchTests(WeeklyContextReadTests):
         self.assertIn("if: always()", upload)
         self.assertIn("artifacts/weekly/web_retrieval.json", upload)
         publisher = Path(".github/workflows/weekly-review.yml").read_text()
-        self.assertIn('"web_retrieval": web', publisher)
+        self.assertIn("python -m jobs_bot.weekly_report", publisher)
+        report = Path("jobs_bot/weekly_report.py").read_text()
+        self.assertIn('"web_retrieval": web', report)

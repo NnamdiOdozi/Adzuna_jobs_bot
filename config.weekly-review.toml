@@ -9,8 +9,10 @@ max_history_chars = 6000
 max_protected_cases = 12
 max_case_summary_chars = 300
 max_digest_entry_chars = 700
-max_full_adverts = 50
-max_retrieved_chars = 320000
+# Follow-up reads only: the deep tier (review.deep_sample_size adverts, each
+# capped at max_advert_chars) has its own allowance so it cannot starve these.
+max_full_adverts = 12
+max_retrieved_chars = 80000
 max_advert_chars = 12000
 
 [review]
@@ -31,6 +33,8 @@ max_extracts = 4
 lessons = "docs/WEEKLY_REVIEW_LESSONS.md"
 cases = "docs/weekly_review_cases.json"
 reviews_directory = "reports/weekly"
+# Fixed "How to read this report" block, inserted by jobs_bot.weekly_report.
+report_guide = "docs/WEEKLY_REPORT_GUIDE.md"
 
 [transfer]
 # One retry is allowed after a failed artifact download, without rerunning inference.

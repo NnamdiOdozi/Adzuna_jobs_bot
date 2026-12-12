@@ -1,0 +1,116 @@
+"""Assemble the published weekly report from Python facts and Copilot's review.
+
+The publish job in ``.github/workflows/weekly-review.yml`` runs
+``python -m jobs_bot.weekly_report --monday YYYY-MM-DD`` after verification.
+Inputs are the downloaded files in ``artifacts/weekly``: the inventory and
+context manifest (written by ``weekly_review`` and ``weekly_context``), and
+Copilot's ``review.md``, ``verdicts.json`` and usage records. Outputs are
+``reports/weekly/<monday>.md`` and its ``.context.json`` companion.
+
+Facts in the header (counts, coverage, the reading guide) are written here,
+not by Copilot, so they are exact and every report explains its own terms.
+Run the same command locally to preview a report from a downloaded artifact.
+"""
+
+import argparse
+import json
+import re
+import tomllib
+from pathlib import Path
+
+from jobs_bot.weekly_context_check import check_verdicts
+
+_MAX_REVIEW_BYTES = 100_000
+
+
+def _load(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def _counts(mapping):
+    return ", ".join(f"{name} {count}" for name, count in mapping.items()) or "none"
+
+
+def review_context(directory, guide):
+    """Return the Python-written header and the data kept beside the report."""
+    context = json.loads((directory / "context_manifest.json").read_text())
+    usage = _load(directory / "context_usage.json", {})
+    web = _load(directory / "web_retrieval.json", {"attempts": [], "characters": 0})
+    tiers = check_verdicts(directory)
+    facts = context.get("facts", {})
+    unrecorded = facts.get("runs_without_skip_reasons", [])
+    evidence = (
+        "saved for every weekday; extra attempts are listed above"
+        if context["archive_complete"]
+        else "has gaps, explained in the inventory above"
+    )
+    limit = context["settings"]["max_retrieved_chars"]
+    lines = [
+        "## Review context",
+        "",
+        f"- Daily run evidence: {evidence}.",
+        f"- Vacancies: {context['candidate_total']}, grouped into "
+        f"{context.get('distinct_adverts', '?')} distinct listings.",
+        f"- Verdicts written: deep {tiers['deep_done']}/{tiers['deep_total']}, "
+        f"light {tiers['light_done']}/{tiers['light_total']}. "
+        f"Missing: {', '.join(tiers['missing']) or 'none'}.",
+        f"- Full adverts read: {len(usage.get('deep_adverts', []))} deep; "
+        f"{len(usage.get('adverts', []))} follow-up, using "
+        f"{usage.get('characters', 0)} of {limit} follow-up characters.",
+        f"- Saved advert text by Exa status: {_counts(facts.get('exa_status', {}))}.",
+        "- Unassessed vacancies by reason: "
+        f"{_counts(facts.get('unassessed_by_reason', {}))}.",
+        f"- Runs saved before skip reasons were recorded: {len(unrecorded)}.",
+        f"- Fresh webpage checks: {len(web['attempts'])}.",
+        "- These counts show what was read. They do not show that each "
+        "judgement is right.",
+        "",
+        guide.strip(),
+        "",
+    ]
+    kept = {
+        "context": context,
+        "retrieval": usage,
+        "web_retrieval": web,
+        "verdict_coverage": tiers,
+        "verdicts": _load(directory / "verdicts.json", {}),
+        "reading": _load(directory / "context_ack.json", {}),
+    }
+    return "\n".join(lines), kept
+
+
+def compose(directory, guide_path, monday, output_directory):
+    """Write the dated report and its companion data; return the report path."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", monday):
+        raise ValueError("Invalid report date")
+    review = (directory / "review.md").read_text(encoding="utf-8")
+    if not review.strip() or len(review.encode("utf-8")) > _MAX_REVIEW_BYTES:
+        raise ValueError("Empty or oversized review")
+    inventory = (directory / "inventory.md").read_text(encoding="utf-8")
+    header, kept = review_context(directory, guide_path.read_text(encoding="utf-8"))
+    output = output_directory / f"{monday}.md"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(
+        inventory + "\n" + header + "\n" + review.strip() + "\n", encoding="utf-8"
+    )
+    output.with_suffix(".context.json").write_text(json.dumps(kept, indent=2) + "\n")
+    return output
+
+
+def main():
+    """Publish (or preview) one weekly report from downloaded artifacts."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--monday", required=True)
+    parser.add_argument("--directory", type=Path, default=Path("artifacts/weekly"))
+    parser.add_argument("--output-directory", type=Path, default=None)
+    args = parser.parse_args()
+    sources = tomllib.loads(Path("config.weekly-review.toml").read_text())["sources"]
+    output_directory = args.output_directory or Path(sources["reviews_directory"])
+    path = compose(
+        args.directory, Path(sources["report_guide"]), args.monday, output_directory
+    )
+    print(f"event=weekly_report state=written path={path}")
+
+
+if __name__ == "__main__":
+    main()
