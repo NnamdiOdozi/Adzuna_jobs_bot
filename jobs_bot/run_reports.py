@@ -63,12 +63,17 @@ def _candidates(jobs, config):
     return [{**job, "fetched_index": i} for i, job in enumerate(cleaned, 1)]
 
 
-def _assessments(records, indices):
+def _receipt_rows(records, indices, field):
+    """Flatten one receipt list (assessments or exclusions) with fetched numbers."""
     return [
         {**row, "fetched_index": indices.get(str(row["id"]))}
         for record in records
-        for row in (record.get("receipt") or {}).get("assessments", [])
+        for row in (record.get("receipt") or {}).get(field, [])
     ]
+
+
+def _assessments(records, indices):
+    return _receipt_rows(records, indices, "assessments")
 
 
 def _markdown(report, candidates, assessments, shortlist):
@@ -103,6 +108,8 @@ def _markdown(report, candidates, assessments, shortlist):
         f"**Delivery:** {states[report['state']]}",
         f"**Fetched:** {len(candidates)} · **Assessed:** {len(assessments)} · "
         f"**Selected:** {len(shortlist)} · **Ranking:** {_text(report['method'])}",
+        f"**Removed before assessment:** {len(report.get('exclusions', []))} "
+        "(reasons are in report.json)",
         f"**Source:** {_text(report['provider'])} · "
         f"**Model:** {_text(report['model'])} · "
         f"**Model requests:** {report['model_calls']}",
@@ -240,6 +247,9 @@ def record_run(jobs, selected, config, records, *, date, mode, state, message=No
             "fetched": len(candidates),
             "assessed": len(assessments),
             "selected": len(shortlist),
+            # Why fetched vacancies never reached the model; see screening.py
+            # and model_ranking.prepare_candidates for each reason's source.
+            "exclusions": _receipt_rows(records, indices, "exclusions"),
             "subject": str(message["Subject"]) if message else None,
             "ranking_records": records,
         }

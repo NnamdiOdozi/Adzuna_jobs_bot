@@ -88,7 +88,7 @@ class RankingIntegrationTests(unittest.TestCase):
         model.return_value = selected, {"calls": 3}
         with self.assertLogs(level="INFO") as logged:
             self.assertEqual(_select(jobs, seen, config, "adzuna"), selected)
-        model.assert_called_once_with(jobs, seen, config)
+        model.assert_called_once_with(jobs, seen, config, exclusions=[])
         rules.assert_not_called()
         self.assertIn("calls=3", logged.output[0])
         self.assertIn("model=test-model", logged.output[0])

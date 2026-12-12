@@ -5,6 +5,8 @@ It returns the retained original records, so rules, Jev and Qwen share the same
 occupation exclusions and salary cap. Raw snapshots are saved before this step.
 Unknown pay information
 remains eligible; model suitability must not depend on invented annual salaries.
+When the caller supplies an ``exclusions`` list, each removed vacancy is also
+recorded there, so the archived run report can explain why it never reached Jev.
 """
 
 import logging
@@ -14,13 +16,15 @@ import re
 from jobs_bot.shortlist import _matching_terms
 
 
-def screen_jobs(jobs, settings, provider):
+def screen_jobs(jobs, settings, provider, exclusions=None):
     """Exclude exact unwanted occupations and above-cap annual GBP pay.
 
     The occupation list is separate from rules-only seniority heuristics, so
     Jev receives the agreed exclusions without losing junior credit collection.
     Employer names and description keywords never trigger this exact title gate.
+    ``exclusions``, when given, receives one record per removed vacancy.
     """
+    exclusions = [] if exclusions is None else exclusions
     terms = settings.get("exclude_role_title_keywords", [])
     if terms:
         retained = []
@@ -32,6 +36,9 @@ def screen_jobs(jobs, settings, provider):
                     "job_id=%s term=%r",
                     job.get("id", "unknown"),
                     matches[0],
+                )
+                exclusions.append(
+                    excluded_record(job, "screen", "role_title", term=matches[0])
                 )
             else:
                 retained.append(job)
@@ -75,9 +82,23 @@ def screen_jobs(jobs, settings, provider):
             if comparable and values
             else "pay_not_comparable",
         )
-        if not excluded:
+        if excluded:
+            exclusions.append(
+                excluded_record(job, "screen", "above_salary_cap", limit_gbp=limit)
+            )
+        else:
             retained.append(job)
     return retained
+
+
+def excluded_record(job, stage, reason, **detail):
+    """Describe one vacancy removed before assessment, for the run report."""
+    return {
+        "id": str(job.get("id", "unknown")),
+        "stage": stage,
+        "reason": reason,
+        **detail,
+    }
 
 
 def salary_details(job, assessment):

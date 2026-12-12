@@ -89,5 +89,7 @@ class QwenRankingTests(unittest.TestCase):
         self.config["ranking"]["method"] = "qwen"
         model.return_value = self.jobs, {"calls": 1, "model": "test-qwen"}
         self.assertEqual(_select(self.jobs, set(), self.config, "adzuna"), self.jobs)
-        model.assert_called_once_with(self.jobs, set(), self.config)
+        model.assert_called_once_with(
+            self.jobs, set(), self.config, exclusions=[]
+        )
         self.assertEqual(record.call_args.args[0]["method"], "qwen")

@@ -38,6 +38,46 @@ class ScreeningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             screen_jobs(jobs, {"max_salary_gbp": -1}, "jsearch")
 
+    def test_removed_vacancies_are_recorded_with_reason(self):
+        """Archive why each vacancy was screened out before any model call."""
+        jobs = [
+            {"id": "r", "title": "Graduate Recruitment Associate"},
+            {"id": "pay", "title": "Analyst", "salary_max": 60000},
+            {"id": "kept", "title": "Analyst"},
+        ]
+        settings = {
+            "exclude_role_title_keywords": ["recruitment"],
+            "max_salary_gbp": 50000,
+        }
+        exclusions = []
+        kept = screen_jobs(jobs, settings, "adzuna", exclusions)
+        self.assertEqual([job["id"] for job in kept], ["kept"])
+        self.assertEqual(
+            [(row["id"], row["reason"]) for row in exclusions],
+            [("r", "role_title"), ("pay", "above_salary_cap")],
+        )
+        self.assertEqual(exclusions[0]["term"], "recruitment")
+        self.assertEqual(exclusions[1]["limit_gbp"], 50000)
+
+    @patch("jobs_bot.__main__.rank_jev")
+    def test_selector_attaches_screen_exclusions_to_the_receipt(self, ranker):
+        """The saved receipt carries removals so run_reports can archive them."""
+        ranker.return_value = ([], {"calls": 0, "model": "test", "assessments": []})
+        config = {
+            "search": {"max_salary_gbp": 50000},
+            "ranking": {"method": "jev", "model": "test"},
+        }
+        records = []
+        _select([{"id": "x", "salary_max": 60000}], set(), config, "adzuna", records)
+        self.assertEqual(
+            [row["reason"] for row in records[0]["receipt"]["exclusions"]],
+            ["above_salary_cap"],
+        )
+        self.assertIs(
+            ranker.call_args.kwargs["exclusions"],
+            records[0]["receipt"]["exclusions"],
+        )
+
     @patch("jobs_bot.__main__.rank_jev")
     def test_daily_coordinator_screens_before_model_call(self, ranker):
         """A model cannot re-admit a vacancy removed by the salary cap."""

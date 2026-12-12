@@ -291,5 +291,10 @@ class JevRankingTests(unittest.TestCase):
                 _select(self.jobs, set(), self.config, "adzuna"), self.jobs
             )
             records = list(Path(directory).glob("*.json"))
-            self.assertEqual(json.loads(records[0].read_text())["receipt"], receipt)
-        model.assert_called_once_with(self.jobs, set(), self.config)
+            self.assertEqual(
+                json.loads(records[0].read_text())["receipt"],
+                {**receipt, "exclusions": []},
+            )
+        model.assert_called_once_with(
+            self.jobs, set(), self.config, exclusions=[]
+        )

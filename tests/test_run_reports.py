@@ -122,6 +122,20 @@ class RunReportTests(unittest.TestCase):
         self.assertEqual(self._read("report")["fetched"], 3)
         self.assertEqual(self._read("report")["selected"], 2)
 
+    def test_exclusions_are_saved_with_fetched_numbers(self):
+        """Explain removed vacancies in report.json and count them in the summary."""
+        self.records[0]["receipt"]["exclusions"] = [
+            {"id": "b", "stage": "screen", "reason": "role_title", "term": "sales"}
+        ]
+        self.assertTrue(self._record())
+        saved = self._read("report")["exclusions"]
+        self.assertEqual(
+            [(row["id"], row["reason"], row["fetched_index"]) for row in saved],
+            [("b", "role_title", 2)],
+        )
+        summary = (self.directory / "summary.md").read_text()
+        self.assertIn("**Removed before assessment:** 1", summary)
+
     def test_exact_email_body_excludes_headers_and_private_config(self):
         """Publish the prepared text while withholding recipient and secret settings."""
         self.assertTrue(self._record())

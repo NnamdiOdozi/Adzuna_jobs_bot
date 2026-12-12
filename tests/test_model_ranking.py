@@ -83,6 +83,20 @@ class ModelRankingTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in prepared], ["one", "two"])
         self.assertEqual(prepared[0]["title"], "Senior finance manager")
 
+    def test_preparation_names_each_removed_advert(self):
+        """Distinguish already-emailed, repeated and malformed adverts."""
+        jobs = [_job(), _job(), _job("seen"), {"id": "broken"}, _job("two")]
+        exclusions = []
+        prepare_candidates(jobs, {"id:seen"}, self.config, exclusions)
+        self.assertEqual(
+            [(row["id"], row["stage"], row["reason"]) for row in exclusions],
+            [
+                ("one", "prepare", "duplicate_in_run"),
+                ("seen", "prepare", "already_emailed"),
+                ("broken", "prepare", "missing_id_or_title"),
+            ],
+        )
+
     def test_salary_provenance_survives_preparation_into_email(self):
         """Label estimates after model preparation without relabelling real pay."""
         for predicted in ("1", "0"):

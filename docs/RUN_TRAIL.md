@@ -86,6 +86,11 @@ advert text; raw runner logs and email headers are deliberately excluded.
 ## Weekly quality review
 
 Cloudflare triggers the weekly review every Saturday at 02:00 Europe/London.
+On 2026-12-07 the owner ran the daily email manually, then had Cloudflare
+trigger a second send-mode run at 08:30 to test the timer. The once-a-day
+guard stopped it, so it shows `no_new_report` (owner-confirmed). Runs since
+commit 84c4e7d record such stops explicitly as `skip_reason: already_sent`.
+
 The native GitHub schedule was removed on 2026-12-05 after the owner confirmed
 Cloudflare deployment. To run it manually, open **Actions → Weekly job quality
 review → Run workflow**. It reviews the most recently completed Monday–Friday,

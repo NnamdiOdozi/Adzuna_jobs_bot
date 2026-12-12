@@ -83,7 +83,7 @@ def _choice(answer, labels):
     return answer["choice"], probabilities
 
 
-def rank_jobs(jobs, seen, config, *, api_key=None):
+def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
     """Assess each unseen advert once; return selected jobs and probabilities."""
     settings = config["jev"]
     if settings["base_url"] != "https://api.typesafe.ai/v1/systemone":
@@ -107,7 +107,7 @@ def rank_jobs(jobs, seen, config, *, api_key=None):
         )
         if not set(salary_policy["excluded_labels"]) <= set(salary_policy["criteria"]):
             raise ValueError("Salary exclusions must be defined categories")
-    candidates = prepare_candidates(jobs, seen, config)
+    candidates = prepare_candidates(jobs, seen, config, exclusions)
     if (
         math.ceil(len(candidates) / settings["batch_size"])
         > config["ranking"]["max_calls"]

@@ -1015,3 +1015,16 @@ test. Existing historical reports and archives are unchanged. No Exa/JSearch/Jev
 Copilot inference, email or notification was called during this verification.
 First live tool execution remains to be observed on GitHub; compilation and mocked
 execution do not establish remote service availability or review quality.
+
+## 2026-12-12 — Record why vacancies never reached Jev
+
+The weekly review could not explain 94 unassessed vacancies because each
+removal was only logged to expiring Actions output. The code that removes a
+vacancy now records it: `screen_jobs` (title word, salary cap) and
+`prepare_candidates` (already emailed, repeated in the same run, malformed).
+`_select` attaches the list to the ranking receipt, `record_run` copies it into
+`report.json` with fetched numbers, and the weekly digest shows the reason.
+Records are written by the deciding code, not reconstructed later, so they
+describe the real decision. Runs before this change say "reason not recorded";
+a new run's unassessed vacancy with no record says "unexplained", keeping any
+remaining gap visible. Selection itself is unchanged.

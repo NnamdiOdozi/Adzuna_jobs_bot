@@ -22,7 +22,7 @@ from jobs_bot.model_ranking import RankingFailure, _hash, _infer, prepare_candid
 from jobs_bot.ranking_validation import _settings
 
 
-def rank_jobs(jobs, seen, config, *, api_key=None):
+def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
     """Assess bounded batches once and rank their acceptable scores globally."""
     settings = _settings({**config, "ranking": {**config["ranking"], **config["qwen"]}})
     levels = settings["score_levels"]
@@ -32,7 +32,7 @@ def rank_jobs(jobs, seen, config, *, api_key=None):
         or any(not isinstance(level, str) or not level.strip() for level in levels)
     ):
         raise ValueError("Qwen score levels must be descriptive labels")
-    candidates = prepare_candidates(jobs, seen, config)
+    candidates = prepare_candidates(jobs, seen, config, exclusions)
     if len(candidates) > settings["batch_size"] * settings["max_calls"]:
         raise ValueError("Qwen call budget exceeded before inference")
     policy = json.loads(Path(settings["policy_path"]).read_text())

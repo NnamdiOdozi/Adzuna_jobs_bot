@@ -22,6 +22,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from jobs_bot.ranking_validation import _settings, validate_assessments
+from jobs_bot.screening import excluded_record
 from jobs_bot.shortlist import job_keys
 
 _FIELDS = ["title", "description", "location"]
@@ -35,7 +36,31 @@ def _hash(value):
     ).hexdigest()
 
 
-def prepare_candidates(jobs, seen, config):
+def _invalid_reason(job):
+    """Name the first structural defect that stops a record being assessed."""
+    if not isinstance(job, dict):
+        return "not_a_record"
+    if not isinstance(job.get("id"), (str, int)) or isinstance(job["id"], bool):
+        return "invalid_id"
+    if (
+        not str(job["id"]).strip()
+        or not isinstance(job.get("title"), str)
+        or not job["title"].strip()
+    ):
+        return "missing_id_or_title"
+    if any(not isinstance(job.get(name), dict) for name in ("company", "location")):
+        return "invalid_company_or_location"
+    if any(
+        not isinstance(job[name].get("display_name", ""), str)
+        for name in ("company", "location")
+    ):
+        return "invalid_company_or_location"
+    if job.get("description") is not None and not isinstance(job["description"], str):
+        return "invalid_description"
+    return None
+
+
+def prepare_candidates(jobs, seen, config, exclusions=None):
     """Remove malformed, seen and duplicate adverts without suitability rules.
 
     Parameters
@@ -46,6 +71,9 @@ def prepare_candidates(jobs, seen, config):
         Previously delivered ID and role keys.
     config : dict
         Ranking limits and candidate profile.
+    exclusions : list, optional
+        Receives one record per removed advert, so the run report can say why
+        it never reached the model (malformed, already emailed or duplicate).
 
     Returns
     -------
@@ -53,31 +81,21 @@ def prepare_candidates(jobs, seen, config):
         Adverts with explicit description truncation metadata.
     """
     settings = _settings(config)
+    exclusions = [] if exclusions is None else exclusions
+    seen = set(seen)
     candidates, used = [], set(seen)
     for job in jobs:
-        if not isinstance(job, dict):
-            continue
-        if not isinstance(job.get("id"), (str, int)) or isinstance(job["id"], bool):
-            continue
-        if (
-            not str(job["id"]).strip()
-            or not isinstance(job.get("title"), str)
-            or not job["title"].strip()
-        ):
-            continue
-        if any(not isinstance(job.get(name), dict) for name in ("company", "location")):
-            continue
-        if any(
-            not isinstance(job[name].get("display_name", ""), str)
-            for name in ("company", "location")
-        ):
-            continue
-        if job.get("description") is not None and not isinstance(
-            job["description"], str
-        ):
+        reason = _invalid_reason(job)
+        if reason:
+            record = job if isinstance(job, dict) else {}
+            exclusions.append(excluded_record(record, "prepare", reason))
             continue
         keys = job_keys(job)
         if keys & used:
+            # Seen keys come from delivery history; other overlaps are repeats
+            # of a vacancy already kept earlier in this same run.
+            reason = "already_emailed" if keys & seen else "duplicate_in_run"
+            exclusions.append(excluded_record(job, "prepare", reason))
             continue
         used.update(keys)
         # Keep salary provenance so model-ranked emails still identify estimates.
@@ -316,7 +334,7 @@ def _infer(request, settings, api_key, timeout):
         raise RankingFailure("invalid_response", **diagnostics) from None
 
 
-def rank_jobs(jobs, seen, config, *, api_key=None):
+def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
     """Run bounded batches and select configured label tiers without retries.
 
     Parameters
@@ -339,7 +357,7 @@ def rank_jobs(jobs, seen, config, *, api_key=None):
     """
     started = time.monotonic()
     settings = _settings(config)
-    candidates = prepare_candidates(jobs, seen, config)
+    candidates = prepare_candidates(jobs, seen, config, exclusions)
     calls_needed = math.ceil(len(candidates) / settings["batch_size"])
     if calls_needed > settings["max_calls"]:
         raise ValueError("Required calls exceed ranking budget; no inference attempted")

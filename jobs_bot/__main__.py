@@ -49,7 +49,10 @@ def _select(jobs, seen, config, provider, records=None):
     function saves for later inspection. Email formatting and sent-job history
     remain the caller's responsibility, whichever ranking method is selected.
     """
-    jobs = screen_jobs(jobs, config.get("search", {}), provider)
+    # One list per attempt collects every vacancy removed before assessment;
+    # it travels inside the receipt so run_reports can archive the reasons.
+    exclusions = []
+    jobs = screen_jobs(jobs, config.get("search", {}), provider, exclusions)
     method = config.get("ranking", {}).get("method", "rules")
     if method == "rules":
         return select_jobs(jobs, seen, {**config["search"], "provider": provider})
@@ -60,9 +63,9 @@ def _select(jobs, seen, config, provider, records=None):
         )
     ranker = rankers[method]
     try:
-        selected, receipt = ranker(jobs, seen, config)
+        selected, receipt = ranker(jobs, seen, config, exclusions=exclusions)
     except RankingFailure as error:
-        partial = _with_vacancies(error.receipt, jobs)
+        partial = {**_with_vacancies(error.receipt, jobs), "exclusions": exclusions}
         if records is not None:
             records.append({"method": method, "receipt": partial})
         _record_ranking(
@@ -74,7 +77,7 @@ def _select(jobs, seen, config, provider, records=None):
             config,
         )
         raise
-    receipt = _with_vacancies(receipt, jobs)
+    receipt = {**_with_vacancies(receipt, jobs), "exclusions": exclusions}
     if records is not None:
         records.append({"method": method, "receipt": receipt})
     _record_ranking({"status": "success", "method": method, "receipt": receipt}, config)

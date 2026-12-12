@@ -13,6 +13,11 @@ max_full_adverts = 12
 max_retrieved_chars = 80000
 max_advert_chars = 12000
 
+[review]
+# Minimum full-description sample for each weekly review, read by Copilot.
+min_selected_sample = 3
+min_nonselected_sample = 3
+
 [sources]
 lessons = "docs/WEEKLY_REVIEW_LESSONS.md"
 cases = "docs/weekly_review_cases.json"

@@ -89,6 +89,17 @@ def _records(path):
     return rows
 
 
+def _skip_reason(exclusions, identity):
+    """Explain an unassessed vacancy from the daily run's own exclusion record."""
+    if exclusions is None:
+        return "reason not recorded (run predates skip-reason records)"
+    row = exclusions.get(identity)
+    if row is None:
+        return "unexplained (no assessment and no recorded exclusion)"
+    term = f' "{row["term"]}"' if row.get("term") else ""
+    return f"{row.get('reason', 'unknown')}{term}"
+
+
 def _weekly_cases(root, inventory, missing):
     # Latest saved attempt supplies the description and decision for a repeated ID.
     # Nonselection alone is not evidence of rejection or failed Gmail delivery.
@@ -111,6 +122,18 @@ def _weekly_cases(root, inventory, missing):
                     for row in _records(base / "shortlist.json")
                     if isinstance(row.get("id"), str)
                 }
+                # Runs before skip reasons were archived have no "exclusions" key;
+                # None keeps "not recorded" distinct from "recorded but absent".
+                report_path = base / "report.json"
+                report = _json(report_path) if report_path.is_file() else {}
+                recorded = (
+                    report.get("exclusions") if isinstance(report, dict) else None
+                )
+                exclusions = (
+                    None
+                    if recorded is None
+                    else {row["id"]: row for row in recorded if isinstance(row, dict)}
+                )
             except (OSError, ValueError, KeyError) as error:
                 missing.append(f"{directory}: {type(error).__name__}")
                 continue
@@ -131,6 +154,9 @@ def _weekly_cases(root, inventory, missing):
                     "selected": identity in selected,
                     "suitability": decision.get("suitability"),
                     "salary_category": decision.get("salary_category"),
+                    "not_assessed_because": None
+                    if decision
+                    else _skip_reason(exclusions, identity),
                     "source_commit": run.get("manifest", {}).get("source_commit"),
                 }
     ordered = sorted(
@@ -292,11 +318,14 @@ def prepare_context(root, inventory, output):
         raise ValueError("Mandatory review context exceeds max_initial_words")
     entries = []
     for reference, row in cases.items():
+        suitability = (
+            row["suitability"] or f"not assessed: {row.get('not_assessed_because')}"
+        )
         entry = (
             _short(
                 f"{reference} {row['date']} {row['title']} | "
                 f"{'selected' if row['selected'] else 'nonselected'} | "
-                f"suitability={row['suitability'] or 'unassessed'} | "
+                f"suitability={suitability} | "
                 f"pay={row['salary_category'] or 'unassessed'}",
                 settings["max_digest_entry_chars"],
             )

@@ -113,6 +113,24 @@ class WeeklyContextTests(unittest.TestCase):
         self.assertEqual(first["sha256"], hashlib.sha256(text.encode()).hexdigest())
         self.assertEqual(index["cases"]["C001"]["source_commit"], "a" * 40)
 
+    def test_unassessed_vacancies_show_the_recorded_reason(self):
+        """Separate recorded, unexplained and pre-record unassessed vacancies."""
+        jobs = [self.job("old"), self.job("cut"), self.job("lost")]
+        base = "archive/2026-11-23_{}_GMT/job-run-report/"
+        self.add_run("06-30-00", jobs[:1])
+        self.write_json(base.format("06-30-00") + "assessments.json", [])
+        self.add_run("08-30-00", jobs[1:])
+        self.write_json(base.format("08-30-00") + "assessments.json", [])
+        self.write_json(
+            base.format("08-30-00") + "report.json",
+            {"exclusions": [{"id": "cut", "reason": "role_title", "term": "sales"}]},
+        )
+        prepare_context(self.root, self.inventory, self.output)
+        text = (self.output / "bundle.md").read_text()
+        self.assertIn("not assessed: reason not recorded", text)
+        self.assertIn('not assessed: role_title "sales"', text)
+        self.assertIn("not assessed: unexplained", text)
+
     def test_latest_attempt_replaces_same_id(self):
         """A repeated advert is counted once and retains the latest evidence."""
         self.add_run("06-30-00", [self.job("one", "Old title")], ["one"])

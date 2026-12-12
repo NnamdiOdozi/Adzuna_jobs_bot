@@ -188,18 +188,45 @@ in each sentence and keep sentences under 20 words. Use "because" or
 sentence. Copy these exactly, without rewording: quotations, vacancy
 titles, IDs, file paths, configuration keys, numbers and the Material
 findings line. This style rule does not apply to context_ack.json.
-After the required Material findings line, include a Review summary
-that states what was checked, what could not be checked, why, and the consequence.
-Never use "limited", "inconclusive", "unassessed" or "filtered" without explaining
-what happened in this case. For example: "There is no saved Jev decision for this
-vacancy. The records do not establish whether a title rule, duplicate check or
-processing limit stopped it." Do not equate unassessed with rejected. Say
-"Copilot read summaries for 340 vacancies and full descriptions for 8" rather
-than implying every advert was inspected in full. Separate missing daily bulletin
-evidence from unanswered questions about individual adverts. A failed optional
-web lookup does not mean a daily email or the whole review failed. A known extra
-attempt that skipped delivery is not a missing bulletin; an old no_new_report
-record is ambiguous unless independent evidence establishes what happened.
+After the required Material findings line, use these sections in this order.
+Start each section with one sentence that says what it covers and what earns
+an entry. Do not repeat that sentence elsewhere.
+
+- `## Review summary`: bullet points only. State what was checked, what could
+  not be checked, why, and the consequence.
+- `## Unassessed vacancies`: count digest entries by their `not assessed:`
+  reason and explain each reason in plain words. `role_title` means the title
+  contained the quoted excluded word. `above_salary_cap` means comparable
+  annual pay exceeded the cap. `already_emailed` means an earlier email sent
+  it. `duplicate_in_run` means another listing of the same vacancy was kept.
+  Other `prepare` reasons mean a malformed record. "reason not recorded" means
+  the run predates these records. Treat every "unexplained" entry as a
+  pipeline gap to report. Do not equate unassessed with rejected.
+- `## Checks and observations`: vacancies whose full saved description you
+  read. Read at least `min_selected_sample` selected and
+  `min_nonselected_sample` nonselected vacancies, from the `[review]` section
+  of `config.weekly-review.toml`, plus any vacancy with a concrete concern.
+  For each, say why you chose it and what you concluded.
+- `## Protected and watch examples`: these are real past vacancies in
+  `docs/weekly_review_cases.json`. An `accepted` case records an owner-approved
+  treatment that a proposed change must not reverse. A `watch` case records an
+  uncertainty to monitor, not a fixed answer. State which cases you checked.
+- `## Exa lookups`: separate saved descriptions that the daily run already
+  fetched through Exa (`exa_status: enriched`) from fresh `investigate-advert`
+  lookups. Give fresh lookups used out of the limit, with each reference,
+  question and result. With zero lookups, say why no advert question needed one.
+  Exa fetches advert text only. It cannot establish the candidate's degree
+  class or work permission.
+- `## Prior reviews and lessons`, then `## Context coverage`.
+
+Say "Copilot read summaries for 340 vacancies and full descriptions for 8"
+rather than implying every advert was inspected in full. Separate missing
+daily bulletin evidence from unanswered questions about individual adverts. A
+failed optional web lookup does not mean a daily email or the whole review
+failed. A run whose report shows `skip_reason: already_sent` was stopped by
+the once-a-day delivery guard; it is not a missing bulletin. An old
+no_new_report record is ambiguous unless independent evidence establishes
+what happened.
 
 Produce a short evidence-linked Markdown review in
 `artifacts/weekly/review.md`. Its first line must be exactly
