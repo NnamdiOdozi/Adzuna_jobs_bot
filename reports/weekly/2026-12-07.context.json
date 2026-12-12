@@ -14,49 +14,68 @@
       "max_advert_chars": 12000,
       "lessons": "docs/WEEKLY_REVIEW_LESSONS.md",
       "cases": "docs/weekly_review_cases.json",
-      "reviews_directory": "reports/weekly"
+      "reviews_directory": "reports/weekly",
+      "web": {
+        "enabled": true,
+        "max_pages": 20,
+        "max_advert_chars": 12000,
+        "max_total_chars": 80000,
+        "timeout_seconds": 30
+      }
     },
     "monday": "2026-12-07",
     "friday": "2026-12-11",
-    "initial_characters": 56611,
-    "initial_words": 6884,
+    "initial_characters": 59870,
+    "initial_words": 7214,
     "candidate_total": 340,
     "candidate_included": 340,
     "candidate_omitted": 0,
     "duplicates_collapsed": 0,
     "prior_review_paths": [
+      "reports/weekly/2026-12-07.md",
       "reports/weekly/2026-11-23.md"
     ],
-    "prior_reviews_included": 1,
+    "prior_reviews_included": 2,
     "prior_reviews_omitted": 0,
-    "missing_evidence": [
-      "Inventory reports incomplete evidence"
+    "missing_evidence": [],
+    "shortened_sections": [
+      "reports/weekly/2026-12-07.md"
     ],
-    "shortened_sections": [],
-    "archive_complete": false,
+    "archive_complete": true,
     "digest_complete": true,
-    "reading_limited": false,
+    "reading_limited": true,
     "coverage": "limited",
-    "sha256": "27e31996879d9be49a05bcf97558325f5b5315c11b7c3cd67e8f051f613aea15"
+    "sha256": "5e0768915320a781a4947c2d2f318392dad6777851f8d16e535ece68dcfafb8b"
   },
   "retrieval": {
-    "characters": 9310,
+    "characters": 18785,
     "adverts": [
-      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:dWJSYWZEaTZnU3dWdVcxYkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXUzFMZFdwbGJVVjJjV00yTlY4eExXZGFWbVIwYzJ4cWFWWlhXVWhOTUZOME1UZ3RZblJxV1ZoNVdXODNTVXhRVG1OSllYQmlhekV5V1ZwbmExVkNUSFU0U1MxNFZVMUVPRlJPWVdRd00zbEpjVkk0UTFOeWQwSlpPVWcyUlhkWGEzTjBhMW8yYzNveVdYSkdMVGxOZGpkdVkyOTVhemhhYVhoalNYVkdkR2QwZEdsNWNUSVNGM1ZIWTFkaE4wZFZUalZYVjNkaWExQTNkRE5LYjFGbkdpSkJTRTR3UlRkSWJsZzFaMHhxWlRKVlFWOUNXWGRDYVVSeVdVTktia3RNY1Vabjo3YzU5MGRmNA"
+      "archive/2026-12-07_08-00-41_GMT/job-run-report/candidates.json#jsearch:X3paZW10MGhIb2xYcnRBM0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa3RtTVd0WFptOUZja3hVU3pWWldETm9lVkJZUVdoSVdFUmFTMlJwV0VkV05rMU5WVGh6YkRoNFFXb3lhbFZGVlZOTlVFRkdORVEzWlVOSk1GTTNZbTF6WlhwT01FbGhObTlCWldOUWNuTmZTMUUwU3pVeVJtNXZOV1phTVhCUVpWVlphMmQwY1dwZmJVUkJOWFIxY0hSNVFrRnJMVWg0VmsxdVNrcHlRbEZvWkdGVVFYWVNGM1J0WTFkaE5UTkRRelJ4Y1hkaWExQjNkbWsxT0VFd0dpSkJTRTR3UlRkSWJrWldTVlZaTlV4WVdrdDNTRTQ0Y1dOUmFtdzNTVlZtVEdGbjo3MDE5MzBjMA",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:QmFYU1lXWUFtY2FTWUNJRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa1YwWmtOVmEwZENjeloyYXpadlZFOWlZakJFUVRobE1rNU1VSGQxUVVoUlNsRnRUR0ZMVUZGTllrbG1aa3BMTTFFME1FWlJhbmRaTTBSUU9IRXlVV1ZwWTJ0cFdGa3pTMWRYZVdWV1VXMTBSRXh3U21wc1prSnpVV2x0Ylc5clUxaGxSMlkwWkc1V1JVbzRWMjl1YUU4eFZYZFVjMVpvYTJOeE9FVkJTMlJOUlhGd1Iwc1NGekJ3WjJKaE9GTjJSMkp0YVRWT2IxQm9UMGczTkVGekdpSkJTRTR3UlRkSWJFSklWblZRT0VSeGFXbFllbmROUm5CRmEyeFNYemhwY0hWQjo1YjA3YjMzMg",
+      "archive/2026-12-10_06-30-37_GMT/job-run-report/candidates.json#jsearch:YUplcFlmWEdDOFlORWh6Z0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbkp0VldkVk5HVnRZVmRwUjJkM2VUTjZORlp0TjBzeFJGOUlTMnd5V2pST1p6UlZVRmxOWlVGR1YwdFRWR3hCVDFKM1pWY3RXRWRyVDB4U1h6TjZSVWRsVTJoRmJVSk9UM3BJY1UxTlEyY3haV0ZHVXkxM1RrSkthRUZaV21sV05XRnBZVFZDVmw5NVFqSkZjVEJrTjNvNGRuVmpaVVp5U1VwUlFVTnJjMHhmVVcxTlQzZ1NGMDFGWTJGaE5qZHRTRTFoYURWT2IxQnVjVWMzTmtGdkdpSkJTRTR3UlRkR2FrVXhkalpKVTE5WE5FWktOa05DU0RaRVJpMU9WMnB3TVY5UjplOTBjNWZhMQ",
+      "archive/2026-12-11_06-30-37_GMT/job-run-report/candidates.json#jsearch:X2gzYUg1blB4OUtsQS1FVUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa2x1YzBnM2NYUjZVelZHTXpWSVdGQkhaR2RPWDAxMVZHZERia3hZYldzdFRrcFpSbVJqY3pWVVpscE9abnBuVmtkUmNqbHlNalpNT0VWWFFVdHdOVWxEVW5SblVqTm1hbEJaUWtGR1pVRlVXak5aUjA1cWFXNUpObkUwVG10amIzQkNNR2N4WmxSM1JHZFVlVXd0YVU0eFlXcFFORzltU0VaWVRXTk5Wa0ZTTlZreVQyOFNGekExWjJKaE9FdERUMlJtVlRWT2IxQTROREpTTWtGWkdpSkJTRTR3UlRkSFVHWTRlVUpuVVRWeVNHVTFORTlwYjNScFkwWllPSEZKUjB4MzpmZDhkNjY3Ng"
     ],
-    "calls": 1,
+    "calls": 4,
     "denied": 0
   },
+  "web_retrieval": {
+    "attempts": [],
+    "characters": 0
+  },
   "reading": {
-    "bundle_sha256": "27e31996879d9be49a05bcf97558325f5b5315c11b7c3cd67e8f051f613aea15",
+    "bundle_sha256": "5e0768915320a781a4947c2d2f318392dad6777851f8d16e535ece68dcfafb8b",
     "sources": {
       "docs/WEEKLY_REVIEW_LESSONS.md": {
-        "quote": "Require a concrete vacancy and a material consequence before proposing a",
-        "application": "C032 is a concrete vacancy, but its selection pre-dates the 2026-12-07 owner recruitment decision and is already in main, so no new change is proposed."
+        "quote": "Require a concrete vacancy and a material consequence before proposing a change.",
+        "application": "I found no concrete vacancy with a material consequence, so I propose no change and make no edits."
+      },
+      "reports/weekly/2026-12-07.md": {
+        "quote": "No material improvements identified from the evidence examined.",
+        "application": "The earlier review reached the same conclusion; I checked fresh adverts and agree, without treating it as proof."
       },
       "reports/weekly/2026-11-23.md": {
-        "quote": "explicitly instruct the salary assessment to classify third-party predicted pay as unknown",
-        "application": "This earlier proposal was superseded by the accepted lesson to use predicted salary as an estimate; I do not repeat it, and the Jersey proposal is already resolved in the policies."
+        "quote": "Add this saved vacancy as an offline regression example",
+        "application": "This is an unapproved prior suggestion about the Jersey case; I do not repeat or promote it as a new finding."
       }
     }
   }
