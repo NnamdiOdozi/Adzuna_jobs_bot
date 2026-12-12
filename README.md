@@ -72,6 +72,31 @@ which saves candidates, assessments and available email reports for later inspec
 Cloudflare schedules the daily route and checks whether delivery was recorded;
 it does not rank jobs.
 
+### Saturday quality review
+
+```mermaid
+flowchart TB
+  subgraph prepare[Prepare]
+    direction LR
+    A[Saturday 02:00: Cloudflare starts the review] --> B[Collect the week's saved daily runs]
+    B --> C[Build a reading pack: rules, lessons, every job's summary]
+    C --> D[Pick 50 jobs to read in full]
+  end
+  subgraph review[Review and publish]
+    direction RL
+    E[Copilot gives every job a verdict] --> F[Python checks the verdicts and quotes]
+    F --> G[Save the report to reports/weekly]
+    F -. If a fix is proposed .-> H[Pull request waits for your approval]
+  end
+  D --> E
+```
+
+Each Saturday, Copilot checks the past week's emails for mistakes the daily bot
+may have made. Every job gets a quick verdict from its summary, and 50 are read
+in full: the bot's closest calls, jobs with missing details, and 10 random
+checks. Copilot cannot change the bot itself. Any proposed fix arrives as a pull
+request for you to approve; otherwise the report is simply saved.
+
 ## Try it locally
 
 Run commands from the project root with Python 3.12 or later. The bot uses only
