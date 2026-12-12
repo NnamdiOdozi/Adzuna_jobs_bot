@@ -80,7 +80,7 @@ flowchart TB
     direction LR
     A[Saturday 02:00: Cloudflare starts the review] --> B[Collect the week's saved daily runs]
     B --> C[Build a reading pack: rules, lessons, every job's summary]
-    C --> D[Pick 50 jobs to read in full]
+    C --> D["All jobs: quick check<br/>50 jobs: read in full"]
   end
   subgraph review[Review and publish]
     direction RL
