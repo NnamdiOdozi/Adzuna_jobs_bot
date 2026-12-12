@@ -57,6 +57,7 @@ jobs:
       source_run_id: ${{ github.run_id }}
     secrets:
       COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+      EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
 
   verify:
     needs: [inventory, review]
@@ -137,16 +138,19 @@ jobs:
           context = json.loads(Path("artifacts/weekly/context_manifest.json").read_text())
           usage_path = Path("artifacts/weekly/context_usage.json")
           usage = json.loads(usage_path.read_text()) if usage_path.exists() else None
+          web_path = Path("artifacts/weekly/web_retrieval.json")
+          web = json.loads(web_path.read_text()) if web_path.exists() else {"attempts": [], "characters": 0}
           coverage = ("\n## Review context\n\n"
-                      f"Archive evidence: {'complete' if context['archive_complete'] else 'missing or invalid files'}. "
+                      f"Daily bulletin evidence: {'available for every weekday; see inventory for any extra attempts' if context['archive_complete'] else 'has gaps explained in the inventory above'}. "
                       f"Vacancy summaries: {context['candidate_included']}/{context['candidate_total']}. "
                       f"Older-context reading limits: {'applied' if context['reading_limited'] else 'none'}. "
                       f"Initial words: {context['initial_words']}; characters: {context['initial_characters']}. "
+                      f"Extra webpage checks: {len(web['attempts'])}; returned text: {web['characters']} characters. "
                       "See the adjacent .context.json for limits, omissions and retrieval accounting. "
                       "Accounting records tool output, not understanding or semantic correctness.\n")
           output.write_text(inventory + coverage + "\n" + review.strip() + "\n", encoding="utf-8")
           output.with_suffix(".context.json").write_text(
-              json.dumps({"context": context, "retrieval": usage,
+              json.dumps({"context": context, "retrieval": usage, "web_retrieval": web,
                           "reading": json.loads(Path("artifacts/weekly/context_ack.json").read_text())}, indent=2) + "\n")
           PY
           git config user.name "github-actions[bot]"

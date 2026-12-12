@@ -2,7 +2,8 @@
 
 Provider snapshots retain the original extracts. Returned records keep those
 extracts alongside the longer text used by Jev and saved in the run report.
-One bounded contents request is made per selection batch; failures leave the
+The shared ``fetch_contents`` request also serves targeted weekly checks.
+One bounded contents request is made per daily selection batch; failures leave the
 original descriptions usable so extraction cannot prevent the morning email.
 """
 
@@ -16,6 +17,44 @@ from urllib.request import Request, urlopen
 
 from jobs_bot.screening import screen_jobs
 from jobs_bot.shortlist import job_keys
+
+
+def fetch_contents(urls, timeout, *, max_characters=None):
+    """Retrieve advert text through the shared daily and weekly Exa boundary.
+
+    Parameters
+    ----------
+    urls : list[str]
+        Saved advert URLs chosen by the calling workflow.
+    timeout : int
+        Maximum seconds to wait for Exa's response.
+    max_characters : int or None
+        Optional per-page text limit; daily calls retain their existing setting.
+
+    Returns
+    -------
+    dict
+        Exa's contents response. Callers own selection, accounting and persistence.
+    """
+    # Credentials go only to Exa, never to the advert's website.
+    request = Request(
+        "https://api.exa.ai/contents",
+        data=json.dumps(
+            {
+                "urls": urls,
+                "text": True
+                if max_characters is None
+                else {"maxCharacters": max_characters},
+            }
+        ).encode(),
+        headers={
+            "x-api-key": os.environ["EXA_API_KEY"],
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urlopen(request, timeout=timeout) as response:
+        return json.load(response)
 
 
 def enrich_jobs(jobs, seen, config):
@@ -56,18 +95,7 @@ def enrich_jobs(jobs, seen, config):
             job["original_description"] = job.get("description", "")
             job["exa_status"] = "unavailable"
     try:
-        # Authentication is sent only to Exa's fixed endpoint, never advert URLs.
-        request = Request(
-            "https://api.exa.ai/contents",
-            data=json.dumps({"urls": list(targets), "text": True}).encode(),
-            headers={
-                "x-api-key": os.environ["EXA_API_KEY"],
-                "Content-Type": "application/json",
-            },
-            method="POST",
-        )
-        with urlopen(request, timeout=settings["timeout_seconds"]) as response:
-            payload = json.load(response)
+        payload = fetch_contents(list(targets), settings["timeout_seconds"])
         fetched_at = datetime.now(UTC).isoformat()
         for result in payload.get("results", []):
             url, text = result.get("url"), result.get("text")

@@ -205,6 +205,113 @@ class WeeklyReviewTests(unittest.TestCase):
             ["Only skipped attempts saved; original bulletin evidence unavailable"],
         )
 
+    def _save_attempt(self, root, stamp, state, *, fetched=0, complete=True):
+        """Create fingerprinted evidence, with optional legacy empty output."""
+        run = root / "archive" / stamp
+        (run / "job-run-report").mkdir(parents=True)
+        files = {
+            "job-run-report/report.json": json.dumps(
+                {
+                    "state": state,
+                    "mode": "send",
+                    "fetched": fetched,
+                    "assessed": 0,
+                    "selected": 0,
+                }
+            ),
+            "job-run-report/candidates.json": json.dumps([{"id": "a"}] * fetched),
+            "job-run-report/assessments.json": "[]",
+            "job-run-report/shortlist.json": "[]",
+        }
+        if complete:
+            files.update(
+                {
+                    "job-run-report/email.txt": "email",
+                    "job-candidates/a.json": "{}",
+                    "job-ranking-receipts/a.json": "{}",
+                }
+            )
+        for name, value in files.items():
+            (run / name).parent.mkdir(exist_ok=True)
+            (run / name).write_text(value)
+        (run / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "workflow": ".github/workflows/daily-jobs.yml",
+                    "source_local_time": stamp[:10]
+                    + "T"
+                    + stamp[11:19].replace("-", ":")
+                    + "+00:00",
+                    "source_commit": "a" * 40,
+                    "conclusion": "success",
+                    "sha256": {
+                        name: hashlib.sha256(value.encode()).hexdigest()
+                        for name, value in files.items()
+                    },
+                }
+            )
+        )
+        return run
+
+    @patch("jobs_bot.weekly_review._source_policies")
+    def test_legacy_empty_extra_attempt_is_explained_without_false_gap(self, policies):
+        """A later empty record does not invalidate five complete bulletins."""
+        policies.return_value = {
+            "config.toml": "[candidate]",
+            "prompts/jev_suitability.json": "{}",
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for day in range(23, 28):
+                self._save_attempt(
+                    root, f"2026-11-{day}_06-30-00_GMT", "accepted_history_saved"
+                )
+            later = self._save_attempt(
+                root, "2026-11-23_08-30-00_GMT", "no_new_report", complete=False
+            )
+            result = collect(root, date(2026, 11, 28))
+            self.assertTrue(result["complete"])
+            extra = result["days"]["2026-11-23"][1]
+            self.assertEqual(extra["errors"], [])
+            self.assertIn("reason", " ".join(extra["warnings"]))
+            rendered = markdown(result)
+            self.assertIn("5/5", rendered)
+            self.assertIn("earlier bulletin", rendered)
+            # The exception must not conceal a corrupted empty record.
+            (later / "job-run-report/candidates.json").write_text("[{}]")
+            self.assertFalse(collect(root, date(2026, 11, 28))["complete"])
+
+    @patch("jobs_bot.weekly_review._source_policies")
+    def test_legacy_record_without_prior_bulletin_or_with_activity_stays_incomplete(
+        self, policies
+    ):
+        """Do not infer a harmless skip from the legacy state alone."""
+        policies.return_value = {
+            "config.toml": "[candidate]",
+            "prompts/jev_suitability.json": "{}",
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self._save_attempt(
+                root, "2026-11-23_05-30-00_GMT", "no_new_report", complete=False
+            )
+            self._save_attempt(
+                root, "2026-11-23_06-30-00_GMT", "accepted_history_saved"
+            )
+            self._save_attempt(
+                root,
+                "2026-11-23_08-30-00_GMT",
+                "no_new_report",
+                fetched=1,
+                complete=False,
+            )
+            result = collect(root, date(2026, 11, 28))
+            self.assertTrue(result["days"]["2026-11-23"][0]["errors"])
+            self.assertTrue(result["days"]["2026-11-23"][2]["errors"])
+            rendered = markdown(result)
+            self.assertIn("cannot", rendered)
+            self.assertIn("email", rendered)
+
 
 def _diff(path, extra=""):
     return (
@@ -234,6 +341,7 @@ class PatchValidationTests(unittest.TestCase):
             "tests/test_weekly_review.py",
             "jobs_bot/weekly_context.py",
             "jobs_bot/weekly_context_read.py",
+            "jobs_bot/weekly_advert_fetch.py",
             "jobs_bot/weekly_context_check.py",
             "tests/test_weekly_context_check.py",
             "tests/test_weekly_context.py",

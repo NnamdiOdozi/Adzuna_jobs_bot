@@ -59,7 +59,11 @@ def load_settings(root, config_path="config.weekly-review.toml"):
         Flattened settings, validated before any evidence is read.
     """
     data = tomllib.loads(_path(root, config_path).read_text(encoding="utf-8"))
-    settings = {**data["context"], **data["sources"]}
+    settings = {
+        **data["context"],
+        **data["sources"],
+        "web": data.get("web", {"enabled": False}),
+    }
     for name in _BUDGETS:
         value = settings.get(name)
         if type(value) is not int or value <= 0:
@@ -272,7 +276,10 @@ def prepare_context(root, inventory, output):
         "Nonselected does not mean rejected. "
         "Selected does not prove delivery.\n"
         "Use the advert reader for original wording "
-        "and source-policy evidence."
+        "and source-policy evidence. Unassessed means no saved model decision; "
+        "it does not identify why a vacancy was not ranked. For a specific unresolved "
+        "question, the weekly_advert_fetch command can retrieve current text via "
+        "Exa within the separate web budget shown in context_manifest.json."
     )
     text = "\n\n".join(sections) + "\n"
     # Reserve the exact maximum footer so counts never make a full pack overflow.

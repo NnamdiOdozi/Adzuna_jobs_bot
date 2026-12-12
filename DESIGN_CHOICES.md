@@ -962,3 +962,56 @@ saved-acceptance recovery, uncertain SMTP, auth rejection, gate waits, role
 boundaries and skipped-attempt evidence. Coverage remains above its unchanged
 85% threshold. First live receipt transfer/recovery and notification delivery
 are still unverified; GitHub's normal CI is checked after the push.
+
+## 2026-12-12 — Targeted weekly advert checks (approved design and plan)
+
+The daily Exa request will become a shared `fetch_contents` function in
+`jobs_bot/exa_contents.py`; daily enrichment keeps its existing behaviour.
+One new `jobs_bot/weekly_advert_fetch.py` command will resolve a saved C/P
+reference through the existing archive reader, ask Exa for that saved URL, and
+save the question, date, text and outcome. It permits at most 20 attempted pages,
+including failed calls, and never retries automatically. A locked journal charges
+each attempt before requesting it. Individual and total text limits bound output.
+
+The weekly source workflow will receive EXA_API_KEY through the existing repository
+Secret scoped only to an `investigate-advert` MCP script tool. General agent
+network permissions stay unchanged. The tool uses trusted code/settings/evidence
+copied before inference to a runner directory outside the editable checkout.
+Only its bounded journal and returned text leave that directory; its only API
+destination is Exa. The journal is evidence/accounting, not a repository change. Its generated lock
+file will be regenerated with the pinned compiler, not edited by hand. Retrieved
+text will travel with the draft artifact and into the existing dated context JSON.
+Current pages are supplementary evidence, not proof of their wording on email day.
+Missing pages must identify the question left unanswered, not imply no requirements.
+
+The inventory will distinguish a valid daily bulletin from an ambiguous additional
+empty legacy attempt. Integrity failures and missing original bulletins remain
+visible. Reports must explain actual omissions and terms such as unassessed.
+
+Plan: (1) shared Exa request and mocked tests; (2) indexed weekly retrieval,
+locked accounting, persistence and failure tests; (3) inventory regressions;
+(4) workflow/prompt/publication wiring; (5) offline coverage and strict compilation.
+No new dependencies, paid test calls, emails, daily-policy changes or archive
+rewrites are part of this work. Estimated maintained diff: 260–370 lines; reuse
+reduces duplicated networking. Production totals will be reported after checks.
+
+The Exa credential and budget journal stay outside the agent sandbox. The tool
+receives only an indexed reference and question; it does not accept arbitrary URLs
+or commands. The compiler approved the newly referenced EXA_API_KEY after this
+review; no new external actions or redirect destinations were introduced. Source
+code and evidence copies are made before agent edits. This narrows credential
+access but does not prove the agent interprets the returned text correctly.
+Tests prove accounting, format and integration contracts, not whether Copilot's
+interpretation is right or an advert is complete.
+
+Verification on 2026-12-12: 282/282 offline tests passed; combined statement/branch
+coverage was 89.79%, above the unchanged 85% minimum. Both agent workflow sources
+compiled with strict pinned v1.2.2. The exact trusted-copy setup and Copilot tool
+wrapper were exercised with the actual 340-case weekly index and a fake Exa
+response. All five saved bulletins passed inventory checks; the legacy empty extra
+remains explained separately. A focused review caught failure-time journal loss;
+the draft artifact now uploads even after agent failure, with a wiring regression
+test. Existing historical reports and archives are unchanged. No Exa/JSearch/Jev,
+Copilot inference, email or notification was called during this verification.
+First live tool execution remains to be observed on GitHub; compilation and mocked
+execution do not establish remote service availability or review quality.

@@ -424,3 +424,21 @@ configured `ranking.max_calls` and elapsed-time limits. A single vacancy that
 still exceeds the limit causes a visible failure rather than a partial email.
 Optional salary metadata with invalid types becomes unknown. Invalid advert
 URLs skip enrichment rather than stopping the bulletin.
+
+Weekly reviews can investigate a specific vacancy through the `investigate-advert`
+tool when saved wording leaves an important question unanswered. It reuses the daily
+Exa request and allows at most 20 attempted pages, including failed lookups; it does
+not repeat the Adzuna/JSearch search. Limits and an off switch are in
+`config.weekly-review.toml` under `[web]`. The existing `EXA_API_KEY` repository
+Secret is supplied only to this tool. Fresh text, questions, times and failures
+are saved in `reports/weekly/YYYY-MM-DD.context.json` under `web_retrieval`.
+A current advert may differ from its wording when the email was prepared.
+
+For a local investigation, prepare the evidence pack with
+`python3 -m jobs_bot.weekly_review`, then run
+`/home/nodozi/.local/bin/run-with-secrets python3 -m jobs_bot.weekly_advert_fetch C001 --question "Does it require prior insurance experience?"`.
+This second command makes one paid Exa lookup, saves a local journal under
+`artifacts/weekly`, and sends no email. It requires Python 3.11+ and no new packages.
+The GitHub tool calls the same Python code, with its credentials and budget isolated
+from the agent's editable files. The report distinguishes missing daily evidence
+from a failed optional lookup and explains what each gap prevents checking.

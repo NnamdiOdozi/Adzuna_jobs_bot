@@ -21,3 +21,11 @@ reviews_directory = "reports/weekly"
 [transfer]
 # One retry is allowed after a failed artifact download, without rerunning inference.
 retry_wait_seconds = 20
+
+# Optional current-page checks for unresolved weekly questions, not daily searches.
+[web]
+enabled = true
+max_pages = 20
+max_advert_chars = 12000
+max_total_chars = 80000
+timeout_seconds = 30

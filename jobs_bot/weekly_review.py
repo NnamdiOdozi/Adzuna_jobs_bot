@@ -32,10 +32,10 @@ ALLOWED_PATCH_PATHS = (
     re.compile(r"config\.toml"),
     re.compile(r"prompts/[A-Za-z0-9_.-]+\.(?:json|md)"),
     re.compile(
-        r"jobs_bot/(?!weekly_(?:review|context|context_read|context_check)\.py)[A-Za-z0-9_]+\.py"
+        r"jobs_bot/(?!weekly_(?:review|context|context_read|context_check|advert_fetch)\.py)[A-Za-z0-9_]+\.py"
     ),
     re.compile(
-        r"tests/test_(?!weekly_(?:review|context|context_read|context_check)\.py)[A-Za-z0-9_]+\.py"
+        r"tests/test_(?!weekly_(?:review|context|context_read|context_check|advert_fetch)\.py)[A-Za-z0-9_]+\.py"
     ),
 )
 MAX_PATCH_BYTES = 60_000
@@ -206,6 +206,7 @@ def collect(root, today):
             }
         )
     for runs in days.values():
+        _explain_legacy_extras(runs)
         if runs and all(
             (run.get("report") or {}).get("state")
             in {"skipped_already_sent", "skipped_non_send_day"}
@@ -224,6 +225,72 @@ def collect(root, today):
     }
 
 
+def _explain_legacy_extras(runs):
+    """Separate missing bulletin evidence from a later empty legacy attempt."""
+    earlier_bulletin = False
+    expected_absences = {
+        "job-run-report/email.txt missing",
+        "candidate snapshots missing",
+        "ranking receipts missing",
+    }
+    for run in runs:
+        report = run.get("report") or {}
+        if (
+            earlier_bulletin
+            and report.get("state") == "no_new_report"
+            and all(
+                type(report.get(key)) is int and report[key] == 0
+                for key in ("fetched", "assessed", "selected")
+            )
+        ):
+            # Only these expected absences are waived. Hash, count and policy
+            # failures remain errors, even when the daily bulletin exists.
+            run["errors"] = [
+                error for error in run["errors"] if error not in expected_absences
+            ]
+            run["warnings"] = [
+                "An earlier bulletin is saved for this date. This additional "
+                "attempt records no new search, assessment or email, but its "
+                "legacy record does not explain the reason. The earlier "
+                "bulletin remains available for review."
+            ]
+        if (
+            not run["errors"]
+            and report.get("state") == "accepted_history_saved"
+            and report.get("mode") == "send"
+            and run.get("manifest", {}).get("conclusion") == "success"
+        ):
+            earlier_bulletin = True
+
+
+def _evidence_problem(error):
+    """Translate common archive failures into what cannot be checked."""
+    if "email.txt" in error:
+        return (
+            "The prepared email text is missing or invalid, "
+            "so its wording cannot be checked."
+        )
+    if "candidate snapshots missing" == error:
+        return (
+            "The original search response was not saved, "
+            "so the fetched wording cannot be checked."
+        )
+    if "ranking receipts missing" == error:
+        return (
+            "The original ranking response was not saved, "
+            "so its decisions cannot be checked."
+        )
+    if "Only skipped attempts" in error:
+        return (
+            "Only attempts that sent no email were saved; "
+            "the actual daily bulletin cannot be checked."
+        )
+    return (
+        f"The saved evidence failed a file or policy check ({error}); "
+        "the full record cannot be verified."
+    )
+
+
 def markdown(inventory):
     """Render a deterministic inventory that cannot be hidden by model output."""
     lines = [
@@ -232,9 +299,48 @@ def markdown(inventory):
         "**Evidence status: "
         + ("complete**" if inventory["complete"] else "review incomplete**"),
         "",
-        "## Evidence inventory",
-        "",
     ]
+    saved_days = sum(
+        any(
+            (r.get("report") or {}).get("state") == "accepted_history_saved"
+            and not r["errors"]
+            for r in runs
+        )
+        for runs in inventory["days"].values()
+    )
+    lines.extend(
+        [
+            f"Saved accepted bulletins: {saved_days}/5 weekdays. "
+            "Fetched means returned by a job API; assessed means given a ranking "
+            "decision; selected means included in the prepared email.",
+            "",
+        ]
+    )
+    if not inventory["complete"]:
+        lines.extend(
+            ["The review cannot check all saved evidence for these reasons:", ""]
+        )
+        for day, runs in inventory["days"].items():
+            if not runs:
+                lines.append(
+                    f"- {day}: No daily evidence was archived, so that day's "
+                    "email and decisions cannot be checked."
+                )
+            for run in runs:
+                for error in run["errors"]:
+                    lines.append(
+                        f"- {day} ({run['directory']}): {_evidence_problem(error)}"
+                    )
+        lines.append("")
+    else:
+        lines.extend(
+            [
+                "All expected saved evidence passed the file checks. "
+                "This does not mean every job was examined in depth.",
+                "",
+            ]
+        )
+    lines.extend(["## Evidence inventory", ""])
     for day, runs in inventory["days"].items():
         lines.append(f"### {day}")
         lines.append("")
@@ -253,6 +359,19 @@ def markdown(inventory):
                 f"fetched / assessed / selected: {report.get('fetched', '?')} / "
                 f"{report.get('assessed', '?')} / {report.get('selected', '?')}."
             )
+            state = report.get("state")
+            if state == "skipped_already_sent":
+                lines.append(
+                    "  - No new email was prepared because an email "
+                    "had already been sent that day."
+                )
+            elif state == "skipped_non_send_day":
+                lines.append(
+                    "  - No email was prepared because this date is outside "
+                    "the configured sending days."
+                )
+            for warning in run.get("warnings", []):
+                lines.append(f"  - {warning}")
             for error in run["errors"]:
                 lines.append(f"  - Missing or invalid: {error}")
         lines.append("")

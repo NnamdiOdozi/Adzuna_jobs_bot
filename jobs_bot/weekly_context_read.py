@@ -12,12 +12,8 @@ import json
 from pathlib import Path
 
 
-def read_case(root, directory, reference):
-    """Return a bounded advert and persist its charged character count.
-
-    Only references supplied by the inventory builder can select evidence.
-    Repeated reads consume characters again, so loops cannot evade the budget.
-    """
+def _load_case(root, directory, reference):
+    """Resolve only an indexed archived vacancy for either evidence reader."""
     index = json.loads((directory / "context_index.json").read_text())
     case = index["cases"].get(reference)
     if case is None:
@@ -37,6 +33,16 @@ def read_case(root, directory, reference):
     candidate = next((row for row in candidates if row.get("id") == case["id"]), None)
     if candidate is None:
         raise ValueError(f"Indexed vacancy missing from evidence: {reference}")
+    return index, case, candidate
+
+
+def read_case(root, directory, reference):
+    """Return a bounded advert and persist its charged character count.
+
+    Only references supplied by the inventory builder can select evidence.
+    Repeated reads consume characters again, so loops cannot evade the budget.
+    """
+    index, case, candidate = _load_case(root, directory, reference)
     settings = index["settings"]
     description = candidate.get("description") or ""
     payload = {

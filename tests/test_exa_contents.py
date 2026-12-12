@@ -28,6 +28,23 @@ class ExaTests(unittest.TestCase):
         """Verify the documented extraction boundary offline."""
         self.config = {"exa": {"enabled": True, "max_pages": 1, "timeout_seconds": 10}}
 
+    def test_shared_contents_can_limit_returned_text(self):
+        """Daily and weekly callers share authentication and text retrieval."""
+        from jobs_bot.exa_contents import fetch_contents
+
+        with (
+            patch.dict("os.environ", {"EXA_API_KEY": "offline-placeholder"}),
+            patch("jobs_bot.exa_contents.urlopen") as request,
+        ):
+            request.return_value.__enter__.return_value = io.BytesIO(b'{"results": []}')
+            self.assertEqual(
+                fetch_contents(["https://example.com/job"], 10, max_characters=100),
+                {"results": []},
+            )
+        body = json.loads(request.call_args.args[0].data)
+        self.assertEqual(body["text"], {"maxCharacters": 100})
+        self.assertEqual(request.call_args.kwargs["timeout"], 10)
+
     def test_malformed_url_cannot_prevent_fallback(self):
         """An unparsable advert link must not stop ranking the original vacancy."""
         job = vacancy(url="https://[broken")
