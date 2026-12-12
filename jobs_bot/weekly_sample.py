@@ -8,9 +8,10 @@ checks that Copilot returned a verdict for each advert. ``summarise`` counts
 facts (Exa text status, unassessed reasons) that the report states as given.
 
 The deep sample targets where the daily bot was most likely to err:
-- ``title_rule``: removed by an excluded title word, which may be too broad;
+- ``title_rule``: removed by an excluded title word, which may be too broad
+  (drawn at random, because these have no Jev margin to rank by);
 - ``incomplete_evidence``: no Exa text (``exa_status`` missing/unavailable),
-  Jev-assessed first, then unassessed listings for any spare places;
+  Jev-assessed first by margin, then unassessed ones at random for spare places;
 - ``salary_close_call``: Jev's salary decision had a small probability margin;
 - ``random_control``: a reproducible random draw, because Jev can be confidently
   wrong and close calls alone would never reveal that;
@@ -96,17 +97,28 @@ def choose_deep(cases, representatives, review, seed):
                 chosen[reference] = reason
                 count -= 1
 
+    def shuffled(references, label):
+        # Groups with no margin to rank by are drawn at random, not in date
+        # order; seeding with the week and group keeps each draw repeatable.
+        ordered = sorted(references)
+        return random.Random(f"{seed}:{label}").sample(ordered, len(ordered))
+
     def by_margin(field):
         rows = [r for r in representatives if cases[r].get(field) is not None]
         return sorted(rows, key=lambda r: (cases[r][field], r))
 
     add(
         "title_rule",
-        [
-            r
-            for r in representatives
-            if str(cases[r].get("not_assessed_because", "")).startswith("role_title")
-        ],
+        shuffled(
+            [
+                r
+                for r in representatives
+                if str(cases[r].get("not_assessed_because", "")).startswith(
+                    "role_title"
+                )
+            ],
+            "title_rule",
+        ),
         review["deep_title_rule_removals"],
     )
     add(
@@ -115,7 +127,7 @@ def choose_deep(cases, representatives, review, seed):
         # unassessed listings without full text fill any places left over.
         [
             r
-            for r in by_margin("margin") + sorted(representatives)
+            for r in by_margin("margin") + shuffled(representatives, "incomplete")
             if cases[r].get("exa_status") in (None, "unavailable")
         ],
         review["deep_incomplete_evidence"],

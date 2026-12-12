@@ -72,6 +72,17 @@ class WeeklySampleTests(unittest.TestCase):
         chosen = choose_deep(cases, list(cases), review, "2026-12-07")
         self.assertEqual(chosen, {"C002": "incomplete_evidence"})
 
+    def test_title_rule_removals_are_drawn_at_random_not_by_date(self):
+        """Later weekdays can be chosen; the same week gives the same draw."""
+        cases = {
+            f"C{n:03}": _case(f"T{n}", not_assessed_because="role_title")
+            for n in range(1, 21)
+        }
+        review = {**REVIEW, "deep_sample_size": 5, "deep_title_rule_removals": 5}
+        chosen = choose_deep(cases, list(cases), review, "2026-12-07")
+        self.assertNotEqual(sorted(chosen), [f"C{n:03}" for n in range(1, 6)])
+        self.assertEqual(chosen, choose_deep(cases, list(cases), review, "2026-12-07"))
+
 
 if __name__ == "__main__":
     unittest.main()
