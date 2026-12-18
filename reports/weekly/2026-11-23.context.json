@@ -1,0 +1,67 @@
+{
+  "context": {
+    "settings": {
+      "min_quote_chars": 40,
+      "max_initial_chars": 40000,
+      "max_lessons_chars": 6000,
+      "max_history_reviews": 6,
+      "max_history_chars": 6000,
+      "max_protected_cases": 12,
+      "max_case_summary_chars": 300,
+      "max_digest_entry_chars": 300,
+      "max_full_adverts": 12,
+      "max_retrieved_chars": 80000,
+      "max_advert_chars": 12000,
+      "lessons": "docs/WEEKLY_REVIEW_LESSONS.md",
+      "cases": "docs/weekly_review_cases.json",
+      "reviews_directory": "reports/weekly"
+    },
+    "monday": "2026-11-23",
+    "friday": "2026-11-27",
+    "initial_characters": 39987,
+    "candidate_total": 226,
+    "candidate_included": 210,
+    "candidate_omitted": 16,
+    "duplicates_collapsed": 0,
+    "prior_review_paths": [
+      "reports/weekly/2026-11-23.md"
+    ],
+    "prior_reviews_included": 1,
+    "prior_reviews_omitted": 0,
+    "missing_evidence": [
+      "Inventory reports incomplete evidence"
+    ],
+    "shortened_sections": [
+      "latest-week decision digest"
+    ],
+    "coverage": "limited",
+    "sha256": "bb849b728a515ea1d66341bbc241d0aeec5fa4ca64f1373308f6a237ed1c97cd"
+  },
+  "retrieval": {
+    "characters": 30191,
+    "adverts": [
+      "archive/2026-11-23_06-30-45_GMT/job-run-report/candidates.json#5975767292",
+      "archive/2026-11-23_06-30-45_GMT/job-run-report/candidates.json#5975589417",
+      "archive/2026-11-23_06-30-45_GMT/job-run-report/candidates.json#5975767112",
+      "archive/2026-11-23_06-30-45_GMT/job-run-report/candidates.json#5975760645",
+      "archive/2026-11-27_06-30-44_GMT/job-run-report/candidates.json#jsearch:QVdSNVlNYVdhMmxxRkNUYkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbUptVlVsZlMwRTFjelZVVVVGUU5FTm1PVXN6TlVsMmNXaFFMVEJ4YjJsbFJWTmZja1Z6YjFZMFFrSktaa2x3ZWxwQmJtcDRVbTlQY25aTlZGZFpObFpPVUc1Qk0zTm9WMkpUZFRBMGFYVjZRWEpwU1VkSmJETlBWRVJSWVVaUWQzZGZibUZyVUU5TldtSTRRM2xJZUdkVU9VZGhPWEpOVDBOWVgzTkhjVmMzYkVSTlprVVNGM1ZwVFVwaE5XNUNSRzkyYVRkTk9GQnhUakpzZVZGWkdpSkJTRTR3UlRkSGREVmxkbFpxTlZSUWFtbFZORE4zY0ZkZlgzWmtUbGhQUmpOUjphZjgwNzkwMw",
+      "archive/2026-11-25_06-30-44_GMT/job-run-report/candidates.json#jsearch:ZkpfcHBjajktMzVramhPQkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFF5U0dKa05XSnJjM2xHY25SbFdtdHhRVXRPV0U5ek5sOVhVa1kzYUhJeVVGVTBXRGt0UzJRd1pqVm1ibVJxV0hSVVVGUlpkakZ4WTB0QmRsUkZUSE5TVHpGNlRVUTNablI0TjFOT1FWZ3RUWEJwVDBST2MwbFdSWEJrYWpKWmNWSTVVek5IUTB4WE1EbHNlVWhDWkhGTWExZHZjVlIyTmxGM2RIUjZka0k1WlRSNGJsOFNGMjlKUVVkaE4zcEtUVGt0TkcxTVVWQjJOV0pMZFZGbkdpSkJTRTR3UlRkRlEzaFRjMXAwVjFWMFlVeExkVVoyWlhkdFNUZG1ORUZTUzBGMzoyMTllZGUzNw",
+      "archive/2026-11-27_06-30-44_GMT/job-run-report/candidates.json#jsearch:NFh5cHRHOTZ1ODc4Tnh2b0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV1pzWmtWVFFtcE1OV3RTZG1aa01XbHlWR3R5TmpWVkxTMVVZbVZLY2xsck1YTm9XbXBsWjAxcVFUaGhYMEp2Ukc1UWEyVlZkRkU0VmtZekxUaGFaR0YzTUd0TmFFcGtibEJQTkdGSVNtRkRiVkpTWDJGeU0zVnVSbVZqUm10U1psVnZNVzFQVmpsWlowNWhUamREYmtNMFFqVkljazAwTjIxeVJtMW9YMng1UjNJeGNtSVNGM0Y1VFVwaExXbHZTa296VW5kamMxQXpMWEpLYVVFNEdpSkJTRTR3UlRkR2JXcE1VazVKUld4Q1VYUm1OVUZHZW5oYVZWOURNekpsTm1WbjpkNmQzMTBmMQ"
+    ],
+    "calls": 8,
+    "denied": 0
+  },
+  "reading": {
+    "bundle_sha256": "bb849b728a515ea1d66341bbc241d0aeec5fa4ca64f1373308f6a237ed1c97cd",
+    "sources": {
+      "docs/WEEKLY_REVIEW_LESSONS.md": {
+        "quote": "Require a concrete vacancy and a material consequence before proposing a change.",
+        "application": "No concrete new vacancy with demonstrated material consequence was found, so no change is proposed and no edits are made."
+      },
+      "reports/weekly/2026-11-23.md": {
+        "quote": "have the ranker resolve actual work location from the substantive advert before trusting provider metadata",
+        "application": "The Jersey recommendation is already resolved in main prompts; the 25 November run predates it, so it is not a new finding."
+      }
+    }
+  }
+}
