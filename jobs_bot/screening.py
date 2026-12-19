@@ -29,7 +29,9 @@ def screen_jobs(jobs, settings, provider, exclusions=None):
     if terms:
         retained = []
         for job in jobs:
-            matches = _matching_terms(job.get("title", ""), terms)
+            # "Sales Ledger" is accounts work, not the excluded "finance sales".
+            title = re.sub(r"sales[\s-]+ledger", " ", job.get("title", ""), flags=re.I)
+            matches = _matching_terms(title, terms)
             if matches:
                 logging.info(
                     "event=role_screen state=fetched->excluded reason=role_title "

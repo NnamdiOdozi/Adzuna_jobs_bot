@@ -59,6 +59,17 @@ class ScreeningTests(unittest.TestCase):
         self.assertEqual(exclusions[0]["term"], "recruitment")
         self.assertEqual(exclusions[1]["limit_gbp"], 50000)
 
+    def test_sales_ledger_titles_are_not_finance_sales(self):
+        """Keep Sales Ledger work while still removing finance sales roles."""
+        jobs = [
+            {"id": "ledger", "title": "Finance Sales Ledger and Credit Control Administrator"},
+            {"id": "sales", "title": "Finance Sales Launchpad: Graduate Client Growth"},
+            {"id": "both", "title": "Sales Ledger Clerk and Sales Executive"},
+        ]
+        settings = {"exclude_role_title_keywords": ["finance sales", "sales executive"]}
+        kept = screen_jobs(jobs, settings, "adzuna")
+        self.assertEqual([job["id"] for job in kept], ["ledger"])
+
     @patch("jobs_bot.__main__.rank_jev")
     def test_selector_attaches_screen_exclusions_to_the_receipt(self, ranker):
         """The saved receipt carries removals so run_reports can archive them."""
