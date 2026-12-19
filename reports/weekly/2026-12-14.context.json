@@ -1,0 +1,1414 @@
+{
+  "context": {
+    "settings": {
+      "min_quote_chars": 40,
+      "max_initial_words": 80000,
+      "max_lessons_chars": 6000,
+      "max_history_reviews": 6,
+      "max_history_chars": 6000,
+      "max_protected_cases": 12,
+      "max_case_summary_chars": 300,
+      "max_digest_entry_chars": 700,
+      "max_full_adverts": 12,
+      "max_retrieved_chars": 80000,
+      "max_advert_chars": 12000,
+      "lessons": "docs/WEEKLY_REVIEW_LESSONS.md",
+      "cases": "docs/weekly_review_cases.json",
+      "reviews_directory": "reports/weekly",
+      "report_guide": "docs/WEEKLY_REPORT_GUIDE.md",
+      "web": {
+        "enabled": true,
+        "max_pages": 20,
+        "max_advert_chars": 12000,
+        "max_total_chars": 80000,
+        "timeout_seconds": 30
+      },
+      "review": {
+        "deep_sample_size": 50,
+        "deep_title_rule_removals": 5,
+        "deep_incomplete_evidence": 5,
+        "deep_salary_close_calls": 5,
+        "deep_random_controls": 10,
+        "extract_keywords": [
+          "experience",
+          "years",
+          "degree",
+          "qualified",
+          "language",
+          "fluent",
+          "salary",
+          "commission",
+          "based in",
+          "visa"
+        ],
+        "extract_window_chars": 90,
+        "max_extracts": 4
+      }
+    },
+    "monday": "2026-12-14",
+    "friday": "2026-12-18",
+    "initial_characters": 138302,
+    "initial_words": 19794,
+    "candidate_total": 341,
+    "candidate_included": 341,
+    "candidate_omitted": 0,
+    "duplicates_collapsed": 0,
+    "distinct_adverts": 234,
+    "facts": {
+      "vacancies": 341,
+      "exa_status": {
+        "enriched": 238,
+        "none": 87,
+        "original_longer": 3,
+        "unavailable": 13
+      },
+      "unassessed_by_reason": {
+        "already_emailed": 59,
+        "duplicate_in_run": 5,
+        "role_title": 23
+      },
+      "runs_without_skip_reasons": []
+    },
+    "deep_total": 50,
+    "light_total": 184,
+    "prior_review_paths": [
+      "reports/weekly/2026-12-07.md",
+      "reports/weekly/2026-11-23.md"
+    ],
+    "prior_reviews_included": 2,
+    "prior_reviews_omitted": 0,
+    "missing_evidence": [],
+    "shortened_sections": [],
+    "archive_complete": true,
+    "digest_complete": true,
+    "reading_limited": false,
+    "coverage": "complete",
+    "sha256": "e3eb80b9aa4a81698f8b81bd43eef47c5eac8f26b0976c7b42a7c3b67ebcc7c1"
+  },
+  "retrieval": {
+    "characters": 15984,
+    "adverts": [
+      "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json#jsearch:OXQxRVY2UUJjN09JSjZVSUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbEUxVWxCa05sZDZOV1pXYmxCWVRFSjJjVE56TlUwMmRXVTNjMkoxVFRkQ1h5MUlhMlo0WlVKWU5EQmpURmR0Vmt3eGVrUnJPR2g2TVdOVE1HOUpjbE52WkdvMFZXeG5UWFJMUlhKeU1VcFhNMUF5Y2xaa2MyMUdjSFUxV1RkWVIzTlNWa1JmTUVGMU9URTNWMHBtZWxSVmFYb3diWGwzWlVKUlptTXhUbUp0Ym1GbU1URVNGMGhTWjA1aE5DMHpSRTVNVW10UVNWQjJjMWRsTkVGdkdpSkJTRTR3UlRkR056WXRRVEphUlRkbmRrTXlOa1ZIT1dsaFZFczJlVXBLTm1abjpkNGQ0YTJiYg",
+      "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json#jsearch:MnpjVkI1bnRWSkZtMl9FX0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbFY1VGsxQmRVMVNNVzU2Y1c0MVJYQlpUMEYwZVRjeFpGRnFTblZoZFZoclNXUnNVVk5MVFd4a2RtRXRja0phUVdoTFFYWmpiVU56WmkxdFFYTkRZbTVaUzAxYWNUTnJPRTgwU1MxRVYza3RXWEI2VDNOSFZFMVdhMUJTVm0xMmMwbElOR3hGT1ZwTVlUbERNMGRWVFd0bE9YWnNSalZxZFVSek9HeENORGxwWHpSUldGa1NGMHg0WjA1aE5ISlVUamw1WjI1bGMxQTFjMTh6TFVFNEdpSkJTRTR3UlRkRk4xcFdkVFpIVDE5RU5tZ3dkemxJTmtSc1QyWlBTRTlRTW01bjowMzk2MGVmYw",
+      "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json#jsearch:T281cVNpZ3ZPU3pOQWdQM0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbm96VjBoRFlUSklUemszY2xOeFpFdHlibko0VW05bE0zQkpha1ZSTVVsVFFuVnFZVzVCZDNFMk4wNDNUVzFzVDNSTFRFbDRiMFphTFhocWRtaDJSMmRoU1cxcFFtcGpVMGN5VXpONlprTmhTemRLTVhSc1ZGcFVUMVYzWjBwRE5XTm9YMGxZZDJOcGNEVllSRGt6U1VWWFQyeFJiVEo1ZGxCa2EzcE1kVzlXTTBaeVZuWVNGMHg0WjA1aE5ISlVUamw1WjI1bGMxQTFjMTh6TFVFNEdpSkJTRTR3UlRkR09YSnBSVkV3Y3pGS1gzaFFWbE41UjB4VWQzWjVOR0ZUTmtoQjpiYjQ2OGEwOQ"
+    ],
+    "calls": 3,
+    "denied": 0,
+    "deep_characters": 261068,
+    "deep_adverts": [
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:NU5OOXBmdFhvUWV3bmYyMkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVEYwT1dFdFRsQXhTV0Y1WDA5bVExcFRTa1E1Y2tVeWVHTmFlbUZ1VVc4MU5YRk5ha3MyVjBwd1R6RlZNRXRsV21oVlJsZHNja2g0YW0xcWMzSnNOMUJuT0hKdldFNVRPRzVHWlRCdmJscDVjamxUZVRGNVNGOW5OM2wxVTJwNU5VMVljR3RmTFhOT2VFNTJXVUZuTldsQ0xVa3hVR3R5U1hvMU4xUktRVlZVVWtGcVFWOFNGMGRaTUdaaE4zSnBSR1pVZVhsamExQTVPRVI1YTFGekdpSkJTRTR3UlRkRmJXVXhNbWR1VTNZelJrZFFZa293Y1hGaVltVlFTazFIUm5oMzo2MzY3ZWI2Yw",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:NW12WkRfNlA4NnRhU0FKcEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV05mYW01RGFFcFlXVzAyY205WVlsTktNV2xKVEdKdFpVOVBkMDlEUkZGdVlYaGFhRVZwU2w5NmJ6VkNlRFpRU0VkeWNrTnNRbXBTTFVnM1UxWkhOR1Y1T1U5cE1UVllUQzFJTkhGVWRFRnpWRWs0V0d0eVVXNVZTblptTFdsRWJWSnphbTEzZDNCc2NVWTJWMFptYzNOVmJtbHNSRjloT0ZVM2Vsb3lNemhuTlVaT2JWb1NGMGMwTUdaaE5IbDZRMjlYWTJ0UVNWQmZaVzVYYzBGM0dpSkJTRTR3UlRkSUxWcHFhbEp6Y25rM0xXODJkbEpFTURrMVpXRTFhVUZPTURoQjo3ZDFlZTJlNg",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:NnBpcHJ1VUdMX1YtTjA4TkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVzk2TUZabk0zaHNkVlJNYVRocGEycFhaVU5GTjNwa1ZFNVhWbnBGVkU5Sk9FZGxZalZ2Tm1JelRGTkdkRlpFTVRaV2VrWlBOMUozU0RGb2MxSnFURmx4Tmt4MlZqWk5WVVZOWlRFNWNXMURUbkozUzNsYWNVUkdOR2hCWlZjek4xcEtkV3BpYkdoclR6VlFaRE5xZDI5MlV6aEJPRFpwUVhkWmQxaHBkRWhMUnpCNVZWUVNGMGh2TUdaaE9USlVTSFZIVXpoTU1GQXhTV2xHZFVGWkdpSkJTRTR3UlRkRlNFVkhhbmt3TUdSdlZtdFVWalY0VG1VeVJrMXpjWHBpU1dWMzo1NTk1YWZiOQ",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:OEZSQmZKU19Sa0UxUHdRdkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbmMzYlRCTU1IVk5XR1U1Y2pRMVNucERORkpTUVdzMlUyOXRabFF3U0hsZmJtVjFXVGxRTlV0eWJqVkhSVzV3TlUxeFFVVXpTM2xrWDNWaGRVMW9WVEkwTW01emRtMWtTVWxUTUd4dloxbE1ja2xJZEVOS05GQk5ZVmgyTjI4eFpWUnRlREZyVW5GRGRYaGFSRUpSTUZvNGNFSlVlRVJTVG1aUE5XeFNUekpMVm1sTE1Yb1NGMGRaTUdaaE4zSnBSR1pVZVhsamExQTVPRVI1YTFGekdpSkJTRTR3UlRkSGJ6ZzJZV3B1ZFdaaFdERTFaM2x5VVVvNFlWZGxNRzlpZWtGUjo2Yzc2MjY0MA",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:T3gxNUNKalBuNUxudm43RkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV2QyYjJGNFJsSjVUR2RoVTJrM1JVWnhPVlphYVhGemNucGZSbUp0ZFRac05XSTFTVUY0YzFJMFQyUXllVlYyVVVVd2VHdE1NelpEWlY5VVRrRlVjR296V0dwVldEbGtTbU50VjB0NmMwY3hkVGQ2Ym1WclowWnJhVkUwVUZKdFVGZEJTa2hwZFMweFQzYzBlRmxxVjJ0RFQzQk1Ta0pGZEhKZlVYTXhUa0pmVDFReFJtSVNGMGhaTUdaaE9FeHRUblp1UjJ0UVNWQnlPRmRwZDBFd0dpSkJTRTR3UlRkSFRHTjFSek54WDFCSVRtbDJVazFLTmpnMGFUWTVkekZmTjFKMzplNDY1ZjMyMA",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:TDdZaHBDM0xUcWFrSXlmZEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVzF1Y0dwdVJqUlhNa2hyYm5WTGFYbFNPWGRDTFUxNVEwa3RiMUZMVUdGUlpFTXhRVFUyWW1WaVF6Vk9NRkZvZG1WTlFuVXpjVEZTU0hsUWNVSnVVR0ZDTTNwc1pYUlRRakJDWDFBMlNFMTBRa1JPVkU1SFZrZGlhblF6VkVONFZYbFZkMVV0U0VWcVpqbERNSFl3V0RKbFNuWnRNSGhCUkhocWVuTXdTVWg0YW5sSFZ6UVNGMGMwTUdaaExYbFdUelEyV1d0UVNWQndOUzFVY1VGbkdpSkJTRTR3UlRkSGEycHdVbEp1WWxKNVZYQjRlRUYyWTJabVJIbzVNMFYwUjJoMzo4M2YxZmY2NQ",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:TFRBS1VYN1hhMFdyQnNFZkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV2xmTWxBMWJqQjFPVFpKT0VaVmNGTlNXbW80YzB4Wk4xWnJhMWxhTjFCRVFtZGlhMlZVYTAxQk1HODRWSEZOUWt0ZlYxVXlNbTVTWldod1V6QXhNMHBIU1ROTk9FbGFObmh0UWxjdGRTMXZUMGxKUmpKRlJub3lZbFZwVTBSRVdIQjVWbkJDWm1sblZYRXRSRTVSV1ZGTVIxbExaV3R6VjJwMWJuTm9la3RDYzJneVZXY1NGMGRaTUdaaE4zSnBSR1pVZVhsamExQTVPRVI1YTFGekdpSkJTRTR3UlRkRmRFTTBjVWt6YW1aeGMwWmZWelJUUzFkaldtaE5TWFV0YTJ4Qjo5OGViZjVkMg",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:TTJuUG1ac1dOQ1ByNjAzY0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVFY0U1RGRlZsZElaRk5NU1MwMGQyWkVjRlp5ZG5NeldrOUlZV2RVVjBGc1ZEWm1TbTlwTW5ad1FrUnVOR1pFY3paV01sQnZlVVp0WVVVelUxTTFRMDQyTWpkRGRIZzBNRWxpWWpacFNGRk9abGgxZVZNd1VGQXdabHBGUldweFR6WkNObFJJVTJGRWEwNDJPRFZ0Tms5cVZGQnVVblJCUTJsSmNuaE1Xa3M0WW5WdGVWWVNGMGhaTUdaaE9FeHRUblp1UjJ0UVNWQnlPRmRwZDBFd0dpSkJTRTR3UlRkRmExVkJSVEZvZURsMVgxTkZlVWxmZEZWVmVUaHZTbFJsV1c1QjozMjJjYTVkNg",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:TklDVFpVVTE5Y1JQOFNvQUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbGMxWDNvM09YTlBNbUZ5YmtoSVRXeGxSMUJvYW5kNmIyaHhOV3hDV2xkWE5XZG5TV1l5TXpKdlNWTnBSM0I1ZUMxbmVXVTNURGh0VFVGbmFqSnhabkZ0VlRsVWJYWm1PWGRpY0VGeVRWWXpTazFHZEZSV1dXUlRVMHhVWVROdU9DMTBTV0ZDTFdoNllVczVVWGxNTUU5UVJYRmhXWGhGWnpJM1l6YzRlbTQwUW14bGRVc1NGMGMwTUdaaE5IbDZRMjlYWTJ0UVNWQmZaVzVYYzBGM0dpSkJTRTR3UlRkRkxYZGtlR0ZGUVZrNWMzVkVTakJqYkdSSk1XSmtia3R2TTJGQjo3MzAwMzc4Yg",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:UlA3Tkh0WHgwOWVJQ0pLeUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa28wWDI1WVVGSXdXR2hFTVhnNFMxRXRkemxMZEcxSFIxOTZhMGxYWjJkSmVHazVZa051UTFKbGMwdEpiRFJoVVY4MU5VWjBha2xNTkVoQ2ExQTViVXBSYm1KZlVsZ3pVVGRhYWs5b05EQlJTbnBrWDIxeVJtY3RTall5V0Y5SFkzSjBNa1JwTWxGT1QxbDNUWEExTUhWVFRXMTRYM0Z0TlVsdVdtRXRNMHRuY1hFd2FVRVNGMGhaTUdaaE9FeHRUblp1UjJ0UVNWQnlPRmRwZDBFd0dpSkJTRTR3UlRkR2EwcHJTRGhsZVZCYVkycHFZWFJuUms1a1RFWlRRVmQzYW5WMzpiODc4MjAzNw",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:Z2QyRzBibDFVRjdoU2p4NkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVmsyT1dJNFUzZG9Wa051U1RrMldIVlJiazlwY1hwUWIzSmxlbTlrZUVaamJscEtaV0ZMTUd0QlFYZDVlbkZyZUV4VE9DMHdVbTVQWm14aFRVZGpSM2Q0VEdselVXNDNVMW81UTB4blNqUTNiMUpUVWxSV01GSkZiRlY0UkdRek1rSlRkMUZLVDFkVFEwMXROVEl4TFcxNFFXeFlabDlLTjNBeE9FOVBOazAwU1ZSdlUzY1NGMGRaTUdaaE4zSnBSR1pVZVhsamExQTVPRVI1YTFGekdpSkJTRTR3UlRkR2VsQlZSbUowWHpGWWVrbGpjRjl5ZVRrdE1qWTBNV0pDUW14MzoxMDk0NGE4ZQ",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:Z3doZ3FEVE5ONi1EQ0VNWkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZalpQVXpKdFVXTmZlakF3WkZneWJGbE9jVkUyWkhabmIzWk5NMHRGVUU1amRXMWtUVmxRTldzd2NucGpkVmRpUjBNMVVWRjVaR0pHTVVWZlNYWTNXalpTVEc4dFRHNXNTelIxWDBNNU5uSXhaalJ5V1hObU5XTmlTbll4VUVKclZsRkZORGRpTkc1TVZXbFBlamxTZDBGUFJFOXhaM2RSU2xNeU4ySlViRmxTVGpkME1FZ1NGMGMwTUdaaExYbFdUelEyV1d0UVNWQndOUzFVY1VGbkdpSkJTRTR3UlRkRllVTnJVVUZNYW5aMFZYUm5jblkyVEU5VFkzWjRVMVJVUVV4QjoxZmI0OWUwNA",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:ZVpad3VZREtpTkVOSnY0d0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbUUwTmxkRlYzcHlWVTFOVFdkMWMyaHJZVUY0VjFCeFZ6bDFaMU14VDFoUWIxVjZZMGxJWjBWa1dsZEdiSGxrUjBSeExWWjVlamw1YUVJd1ZsVklla0p4Y2t4RlQwZHhTR3BoVERsbFVVUktNMEUwYkZnd2JWVk5ZbkUzYzBGMFZXcE1kVXBLZFd4R2NtVk1PVFF6YW1wRloyZ3lja3RJVG10a1Vrb3pXbmQzU0daeFZub1NGMGMwTUdaaE5IbDZRMjlYWTJ0UVNWQmZaVzVYYzBGM0dpSkJTRTR3UlRkSFdVTmxUek00TmpsTU5XNVphR1J3UTBkVFFtSmxTSFYxYW5GMzphMDhkYzM1MQ",
+      "archive/2026-12-14_06-30-36_GMT/job-run-report/candidates.json#jsearch:ZW9xeFhIYWRYQjR2OEdRdEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVk4yTVRKWVNEVjRaVTVCYW1SMVR6ZHhaRkEyYVdKVVRERTFaMmxLYWxaRlFWUTROREZLYWpkeE5GQnJUVzR4VURWR04yZDZMWGs1WVZCaFIzZHVaMnR4V21VMWVuQjNZV3BxWlZCdE1pMVNaa3BIWlhKR09VdFRNekF4WDFOd2IyOTFkRTF1TURRMGF6QXRNalV4YTNBMGNtRlFNSFJMUlZrM00wSmhlVTVoVnpSbGMzWVNGMGhKTUdaaE9FTnpTazVJVFd0UVNWQnZURlJmZDBGekdpSkJTRTR3UlRkSVVHOXNhSEpRV1hrM1NGSnhjbGw1Tkc1Nk1YUjZSMU5CZEc1UjplNmMzZGI0Yw",
+      "archive/2026-12-15_06-30-37_GMT/job-run-report/candidates.json#jsearch:UTlJZzNyeWhjYjctNVlTRUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVkpVTFc1TVoxWm1aWGQyTVZCdWMzcExPVTF5V2xwRWFscHNaV0o0VDJSTGVIRktVVVpDWm5WbFYyaHdhbVJYYnpKNVEzbDJjbGR5VTJ0bVVsWXpZVGRYTTFGR1ZucGpWR0l3V2w5TWFXZDVRVU5KUTA1TVRDMTRVamx0YlZGMVJISTNMV3BzWnpsdkxVbEpWRkoyWmxOWU1XcDJMVzVPUVhGeVMwOWtXVW81TVc0NWNrWVNGMjFrTkdkaFgwaHRUbUptWVRCUVJWQnhTMlY2TFZGVkdpSkJTRTR3UlRkSWQyMVRWbWRXTTNGcFptbHJaVXAzY1ROeFQxTkdjRlYxTmpkMzpjODkxNjNjMA",
+      "archive/2026-12-15_06-30-37_GMT/job-run-report/candidates.json#jsearch:V1h6d0U5R3ZZdHVWdFI3NUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV2w1WWs1aVIyMUJUbXRSVUZod1lWRnhVVVV6V1c1TFluTkxVM1J5TVU5cVgySlZaVkF6ZUZRM05FRllWMFZhYUhORWFYSjBTMkpRUjJWZlpXMVRZVWgxZUZGUk1tUlFiMmR6VFY5TmRVSnplSGRRT1hWS2IwRldUbXd3Y0ZkTmRrdGlZMmx4YUVWcFUxTkpMWGx3UTFkTVJXUTBXV041YzJsMmN6QmFMWGxoT1ZKeVdrY1NGMjVPTkdkaE5uWklSamwyYURCUVJWQTVjM2xUTFZGVkdpSkJTRTR3UlRkSVFWcGxNbXQxWmxKdFZqZHRjMHh5T0V0SVlUZHJXVEZZV21wQjoxMDQ0MGExMA",
+      "archive/2026-12-15_06-30-37_GMT/job-run-report/candidates.json#jsearch:VWxOa2o3QW45LVFEWGZnNkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXamRUTVV0WE5EbFdabVpWUVVwcVYwUm9lRzFGTmxJMWNtRnBaSEJHWnpKck1sWlJkV0ZIV25vMGVWRnhlbFZHYUd4eVR6QnJZV2w2VkRGRU1FOUhTbG94ZFVsMGVVRkRXbEJmVkMxRE1reHVkRXRTV2s1WVVqQnhNR3htTmpnemFHeFViVk5zYWs1alZXVjVRMVJ5ZWpkbVp6bDZRbWMyTFVrMlgxUTNibmRoZFZSUlF6UVNGMjFrTkdkaFgwaHRUbUptWVRCUVJWQnhTMlY2TFZGVkdpSkJTRTR3UlRkSGExZDZaRkpKUmtvM05WRTVWa2wzY0V0RFJqbDRhMkZoVXpGbjo4MWEwMzVkMQ",
+      "archive/2026-12-15_06-30-37_GMT/job-run-report/candidates.json#jsearch:YThUR0NkaDdyZDJGVlZ6UUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVUpzY2s5TlNXTmhWSGxoVVROaWEzVndSbkZtTlVSVmMyVkliWEJGYkVOTlN6RjZUR1J3V0ZNNFNVMXFVRVZqTXpGcWF6Vm9RbHBDZGpsSVgyNVZSRzU1U0UxbU1XVmlUVkl0WlVrNWIyTnhSR1JTT0hjeWJqWndUWFF0ZEhCSWRWaEJXVGRVWVZFMVoyeFRXbXBtV1RNMlZsWktlRzlYVUdZNGVFczJZa1IyU0ZCR1FqTVNGMjFrTkdkaFgwaHRUbUptWVRCUVJWQnhTMlY2TFZGVkdpSkJTRTR3UlRkSU9YbHBXa2REUVhsU2JIbEpZbmR2UldoTGRGRjZUbTlwZVhkQjpkNDMxZTIwZA",
+      "archive/2026-12-15_06-30-37_GMT/job-run-report/candidates.json#jsearch:YmdnS01yMUk3MHl5VGxBY0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa296Y0hSRk5sOUhiemxWVWs5bmNFUkdhWE50Um04MmVXcG9ZbGRpUTJneFlsTkZYMDVUT1ZkU2FXWlZkekpTVjBKRlVHUlZSbEJCTld4VWJFZEZRWGxJZUhCNGMwazVSa0ZYZWxKS1NVbG1RbEpPWmtOblFYVTBUR3BCTWtST1RHUnJSMU0xWlRsQ05ESjJhM0pDUVdrNGFWZzNWR1F5ZFdsaGRYQllPRkIwVTI5NVZWSVNGMjFPTkdkaFgxQnhRWEZUZFRCUVJWQnZaSGx5ZVVGRkdpSkJTRTR3UlRkR2RVZEZkRGhMVG10b1ZUbHlZV3B0VFZabFRsUjVXVU4zYjJKUjpiZGMwYjI0NA",
+      "archive/2026-12-15_06-30-37_GMT/job-run-report/candidates.json#jsearch:aVJWQjZTVUl6UTNPWUR2VEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVzluZURSa05IWTNOek5YV0hGT2NsOUZXazFaVjFwT0xXOVhSazFEWmpsNFNXZDBWbUpJVEhwTGRFWTNkVE14U1hwQ0xXaDNaVzQyVTJsWk4zSmFVRU5MTFVKT2RubGtWRkEyUkVnNVVqQk1UWEp4VGtoTmMyVkJaRFYzVTNaYWIwaFVabVpGTFhGRVdsZFRNVUpXYjAwd05HWkJjVVJzZHkxdlYzUjFka0YwYkVoMWMyY1NGMjFPTkdkaE4xQkdUa3hMYURCUVJWQTVMWEZyZVZGRkdpSkJTRTR3UlRkR1ltWmpaakE1VkVoU1ZVZ3lNMDF4TmxZNWIzZFBVV3gzZEd0QjplMDA5NTBlZA",
+      "archive/2026-12-15_06-30-37_GMT/job-run-report/candidates.json#jsearch:ckp1cXZ4OXhOUVFpQTBmM0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbWhzYXpoSWMwMTBRVEV0V2pGVGVucG9kVzVoYVZrNGJXOW5RbEI2VDE5V2R6bDBWVlZ0TTFSTlp6TmlVWFpNVVRKUGJWTXpNMXBYU0ZsQlVGaFhXRTFGUmxNeVRtRkNUa3Q0V201aFQzbHVPR0pYWlc5SlNtbHpaRk5GWnpGcVFUaHNUazVXYVRJeFZVZGpURzF3YlhjNU0yTTVielZ1ZFhocU9WUnpkbEJrZDFSaFVra1NGMjEwTkdkaE4ybFpUV0pQZGpCUVJWQnFZMlV6TUVGWkdpSkJTRTR3UlRkSFZIZHFZWHBGZW5CRWMydGxNVnBxV1ZSdGQyZGpVMlZVZG5KbjpiYzc3OGY5Mw",
+      "archive/2026-12-16_06-30-37_GMT/job-run-report/candidates.json#jsearch:RnBOb0oyM284VVJKcE50VEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbXhwYkVNNGNtTTBZalowTTFsT01UVjBRalY2Vm1weWJXRnFNMDVhVG1sT2MwNUVUV3RzYlZaT1RFVlJMVGxQY1ZkblkyZEJUVTF4ZVRReE5GcDJhaTF3UWtwb1UzbE9iUzE2YjFwSGRrMHpjRTlRUVcxUE1ISm1ibkZNTkZGVWRqTllUbWs0UWs5NmFHY3lORGd5UmkxMldtaDZhVUZQYW1zMU0wOWpPRm94WW5OMlVWZ1NGMGxVUVdsaE5rTlVSR0pQUkdoaVNWQndkRXRTYVVGekdpSkJTRTR3UlRkSVkwOXhkbUZqVWtGYWVGQTFWM0ZzVjNSRE5EUlFkRVY0Y201bjpmYmMwYmRiYQ",
+      "archive/2026-12-16_06-30-37_GMT/job-run-report/candidates.json#jsearch:S1QzR3hJamJzRWV2NnV3UkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXazkwVWtGRmFVWTJTRlUwZHpWR1NXWXljMDUxZEdoTFYyVTRibTFRZUc1Q1RUbE5TVVpCVVdWQ1gxQXliWEEwYTNKdFFVWmpZbkJYUVhGR2RsbFNOSEJXVUZrMWRFTkpXRFZXZGs1MGVtMXhSREJOUkhodlYyaERjV3BEWWtOamRrZHVjRk14ZUhGQ2RXeFJZMnBxVm5NMVpXTkVNMkpTU1MwNVR6Rk9Va3R3TjI5bGJuTVNGMGRxUVdsaE9VaGFSMkl5YTJoaVNWQTVUM0pQYTBGbkdpSkJTRTR3UlRkSFdrNHpWVE5uU0VKcloyVmZOVTl0WWsxQ1NrZFBaSGhGWlcxQjo5NjI3NjA0YQ",
+      "archive/2026-12-16_06-30-37_GMT/job-run-report/candidates.json#jsearch:TDdZaHBDM0xUcWFrSXlmZEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV0YxVDFSclZ6RnJjbEJ0TTBaSmRqUlpTRE5OWmpKaGNUSllSeTFCUTFCb2RFa3hMVk4zY1VWalYweEhkemxVWmxoRU5rcEhVRTE2VlZGa1NVUm1PVUZhZG5wMGNWaHNPRm8wVDBSVWVFTndOVzV1VDNJd1ozbEhVa00yWWxNM1YxRjZTazgyY0c1RFVGWmpTMkU1U0dWVU1HaE5XRTFGYVVaeFdXdHlVbVpNUVVGUlRrSVNGMGRxUVdsaE9VaGFSMkl5YTJoaVNWQTVUM0pQYTBGbkdpSkJTRTR3UlRkSVIyWlRhbEY2TWxwWmNGZFJUR1ZpZVZwSWFtbFZNMkp5YVRGUjo4M2YxZmY2NQ",
+      "archive/2026-12-16_06-30-37_GMT/job-run-report/candidates.json#jsearch:WEdQeERTQ1dIbnBuQjZ2bkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbEowUnpSMVdFRjZaWGRFV2xRNVpXVjZWVEZxYVVkak16VnJjakJ0TFZsSk9GbFNjRzlvWVZaRVZEVk5ORmc0YWtWaU5tdGlTR2hhYTNsdldqRjRjamcwWXpCYVJEWXhPSFpFVFZsUlQxTnVOVVpCTTIxSVZEbFFjVXgxVGtST2NYVkdkM0ZpV1ZGM1oyVnJZa3RaTFVaemIzbEtRM0ZoZWpoeE1rRkNOR1ZXU25GdFNIa1NGMGQ2UVdsaE9IWlZUMkp4U1doaVNWQTVjVFpNYlZFd0dpSkJTRTR3UlRkR2EyNVJVMDkwT0ZVMlJFNUxjRU5EWWtwb1prTlJNazlhUmsxbjoyNzM5Zjk1NA",
+      "archive/2026-12-16_06-30-37_GMT/job-run-report/candidates.json#jsearch:Ym1pZ3FxWDNpTlhkdFZwN0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa3RIUkU1V09HeEdVakJXZVdWNVdqaEtaRjl1Tm13MWNqaE9WbEk1ZVZrMlpsQm9OMlJ4U0VwMlVFZERaMDFJWTNseFduUklTSGhxTFVwWmNFSk5Wa0phUmxOVWNYZHdObk5CY2xZMFp6RnBUMlpOUkRGQmVWSmZOMGRrZDNWUmFubzRaVkJmUW10UE1HSTJkSEJIYTNJeWJHaFVRVUZRUm5KRFoyc3Raa0pLUVRKQlRFRVNGMGxFUVdsaExXbG9RbkV0YTJoaVNWQmZZVVIxYjFGckdpSkJTRTR3UlRkSVNEUlRTVWRvZW1wcVpXcGxOR3R3Tlc1QlpVTlRia1EyWm5wUjoxMDRkMjczMA",
+      "archive/2026-12-16_06-30-37_GMT/job-run-report/candidates.json#jsearch:eHJkOTEya0V6bFo2QVlHUUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVzVYVG1ORmQxQlVTM1pETkRNMloxZGpXSGRWU21Ka1IyeFBlRFJxUlVOak5EZEtNVnAwUVZOeGMxVjBZa1pvYlU1YU1qQlhjbGxEVEZSWVkxRjFVeTAyV25kcU5GSmhTa05qVFVkMlVFRkpiVFpFVVdWMlYwdEdZVjkxTW5kdFVVbGpTbGxOTkdvMVZuTXdlR2hRUkdGek5URjVjemRuWmpOM1JFdEVSMG94ZDNCWVREQVNGMFo2UVdsaE5VOXdTMGxmU210UVNWQnhjVlI2ZFZGWkdpSkJTRTR3UlRkRlIxQnFaamhKU1hoQlVHdHZZaTFHWTNSUFVucHJMVGxSYVd4Qjo0M2VkYWFhOQ",
+      "archive/2026-12-17_06-30-36_GMT/job-run-report/candidates.json#jsearch:QkgwaERBUEU0V29rTk43MEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVTF2YjAxdmNWOVBjbWxYVFhRNE5tRmZWVTVVWDBJME4zTTNhMGhuZWpGbE1HMDRZbEJ3VEdFdFVscE1NR0ZhV1c1S1JrMVNRbWQzT1U1T04zQk9Ta05aWDFONVVFbEpRWEpYYVRkQlozTmZRak5UZGpKUlJHVkdSalpmUkVad1VXRnZWRzlwU2tOU2FGTXhXVmhvVG5oSk0wZzFTVkZoTURSWFFqQmFVR280VTFwQmJ5MFNGMjlKUldwaE9FaElUblZMVERWUFZWQnpOM3B6TmtGWkdpSkJTRTR3UlRkSVUyRmFhVFYyV0RrMllqWm5hMGN3UzFCWGIzcEpTV3RNVGpWMzpmZGM1ZmVmNg",
+      "archive/2026-12-17_06-30-36_GMT/job-run-report/candidates.json#jsearch:X0JNeU83Z2pEdldaT2FIMEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVTExTFhoNFVXUkpOVmM0T0RkVmVuQlRPREl6TlVOaUxYRXpTRjlDYVZaWlNWUkhRMWhWTTNSbWMwdzBWM3BDVFUxMGJqSk9Sa1JuVnpKdU9VWTBYMlV5UTNWYVpFYzJkVWczWjBOZk4yUndlalEwVlRoNFh6VlZXbHBNVFV4RWJUWTFiSGRKVlVWelYySjZNMHRUWmpaalMyWjVlVFV5WVhScFJFZHJSekJEVVhacllUQVNGMjQwUldwaE5IVldUM0EzTXpWUFZWQm9TbWx3T0VGekdpSkJTRTR3UlRkR2IxTnBTMGh6YUZsQ1JrbFZkMHhPWkc5VWQzZEdhWE14YlhkUjo2ODA1ZTQ5Yg",
+      "archive/2026-12-17_06-30-36_GMT/job-run-report/candidates.json#jsearch:ZERFRWdiTW5WdlhjbEtqeEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbk5HYWtGblgxWjZZMmxPTkdwSFZGcEtkbWxXTFVSbmRIWXlNaTAwV2w5aVpqWTJZV3B4VjNSUk9VVTNMV1psTm1wUk4zVjRYemxMYkc1cFlWTlpZV0UxVmpJM1h6VlhZMHhWWVY4d2FGcFVUWEo1VjFOb1QwMTFXbVpRVlRNNWFtSmliRVZqWTBFeE4yWmxXbGRrUmxwVFNtOTJhRWhUTlRsa2JXdG5kMGRhZFVWelEyd1NGMjAwUldwaE9WTmFTbkJsZFRWUFZWQjVPSGx2YlZGTkdpSkJTRTR3UlRkSVkwc3hiWGsxTVZRMWJGWndXbTVhZUd0bGVVMURUR1pHWmtoQjowNmEwZDMwZQ",
+      "archive/2026-12-17_06-30-36_GMT/job-run-report/candidates.json#jsearch:akVzXzNOQjRlVnVyM2pvcUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXaTB3UWpCR1ZFWm5VVFZYWlV0NFlUQTBZa2xFV1RCZlJGbDBMVnBDU1RaTGJFTTRjbnBFZWtoSmFteElkSGhvUzBkUU1VeHRUVTVxVHkxVmJIRk9kakIwUlVWTVZpMUZTV2d5WVVsZldVNXdORTB3YzB0UlkzSnZPVEZqV1ZreVlWZEpjVGMyYlV0SWIzaE9SR1IxUzFOVVpIaDVUa1V3VjJaVGF6Rk5ZWGQ0U1hRM1h6UVNGMjlKUldwaE9FaElUblZMVERWUFZWQnpOM3B6TmtGWkdpSkJTRTR3UlRkRlUwWkpiMmhZVFVKeWNHSjFSRkZJY0dkMmJHdE5jRVZ1ZUhsQjphOTMxYWVkNQ",
+      "archive/2026-12-17_06-30-36_GMT/job-run-report/candidates.json#jsearch:d09jZVA3S1pyOWRCYzVFdEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV1Y1V1hGUVpITk1VVmRRVlZoeFREVXRORUpaWmxaM2RFTjNNRFpaYTJobVNGcERaMjVrYVV0V1VFaFZjSEV3VVhWTlZXbEthekpVZFZOMk5sWkpjRVJ6TUVWR1VIcGFORnB6Ym05aFUycFlPR1ZWTjJoZlJtaFpXa3BtWW5sVk5Xa3dUVEJHZUU5aU4ybGplbFZmVWpoU2NITmZiVTl3YmxaMWFsQmpNVFUxUWxGS1dHUVNGMjQwUldwaE5IVldUM0EzTXpWUFZWQm9TbWx3T0VGekdpSkJTRTR3UlRkSE1HNVdhbWRUV1ZOSFNFeG1jMVppZUZCUFpqWnpRazlXVGt0UjowZjc5NDAzNg",
+      "archive/2026-12-17_06-30-36_GMT/job-run-report/candidates.json#jsearch:elo1M0hRdkdXNXpvdUxwNkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVk5MYUVSS1ptUllWamsxZEhvd01HOHllbEl3VUhGTFMweHdjM04yUmxNelJUbExkVk40WTBsWFl6STJWMnhqYjB4aGNGUkdOa3BFYUVWT1ltVk1iekJuZFdJeldFMUVNWHBDY2taRmRFUlhlbHBwVDNkb1kxaGhWamhPTkVjM1QwZzNiV3BzZUdscFJHVnVVMFZ4Y0hveUxXeFVNblYxYlV4cVlrUnRZMk5qTFdWSmExRVNGMjlaUldwaE9VUTRUblp0T0RWUFZWQXhUSHB3ZDFGbkdpSkJTRTR3UlRkSFFWOXdWelJuWnpSTU5sQkRURE5MVVdkV2VVOTNNVUZpUTNSQjpiYjM5NDJhYQ",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:RGc5S0RfeEZRN0J0a2ZidUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa0ZhVTFGbWVIazNRbloxV1ZSNVZsaFpaRVJEYW1aaWJqbHJRak5vTFU1Tk9FUkhXREIxYjJ0blQxRm5NelV5TlRWS05tMXNWMHhuVDFwVVkzWnJRMTh0VjBzNWNVZGpSSEp4VURod1JVWk1aMUpZU0c5eFoyWXhPV3BaZVRoU2RsbDVaWGRTVlVodmFVUjFSR0l0VEVGdUxYRTFlV05YVVdoV2JURktMVEJDUjNCdVZGRVNGMGwwVFd0aE4wTnNSRFJFYjIxTVVWQTNjbE5pZVVGM0dpSkJTRTR3UlRkSFRFMVhkbVJtV1ZsMWMyMVZkRnBoVG05T1NVdFpSbEZKWVRWMzplNDZmZDZkYg",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:T0g3ZmxMZzZ2eEhqX29feEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWGs1UTFCMFZtUkpWRkl5WlVoTGQzWnJMV1JpWDFab1ltRjFjMHRYVGw5YVNHeHhSVTVKWW5wVmF6TTVaRzgxY21OTFZIRldZVmszWldSRk1HOVNXa2d3T0RGRFh6ZHhjMGg1UldKQ1JVaHFlVEp3Y25kbFYzRmFTRXRwYUVSZk1XNVlZVVo1YjBaT1EwSTJZVzFuWXpCc1gzQXdlRVJKWm1OTlJHbDBja016UkZsTlZGZ1NGMGxrVFd0aFgwTkVTRFJIVW5KMVJWQjFYM2wzTUZGWkdpSkJTRTR3UlRkSVdVMVhaekpST1hNMFVFZ3pMVGxwVkRORGIyTXpaa3QzUlRkbjpjYTM3OTNlOQ",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:Vnp1dk1sODFwWFpZQnpkSkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXV1ZFVVdwck4xRTBMVzVQY2twUFQxZ3dNRlJLVUV4T05sTlRjSGhuTURCa2RYcElSSEl3WmxjeU5XMUZUVU00VWxOa1FrMU1lSG96YmsxVFkwOW1OSEF6Y0ZWSU5tdEdlR1JzTmsxcVpUUmlla0ZZUm1rd2RXdHhUMUpwVnkxNk4yY3laV3RtTjFKdFUxbE9aall6TTJnM2FGcFBkMEpFTW5kb2VWSjFiVzFMTFVGWlVUQVNGMGxrVFd0aFgwTkVTRFJIVW5KMVJWQjFYM2wzTUZGWkdpSkJTRTR3UlRkSVUzTnZhMGgwY0ZBMFVHdE5TVkJXZFdsWldYRkdaQzB3UnpCUjozNThlYjE4NQ",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:WGx1NUh1aE1sZ0E2SVJ3bkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbWswVVVsdmVHUmljakZIYmtNeWVESk1OMk5WT1hSMmVrVTBRbEJRWW5GblZGWkZjMDlGTlRCSFRuSXpSamRUY1hSVU9IVnpXSEZNZEZGdlZXOTNSM0p5YW1WVFNXbFpPREJYVG5RMlozVlFkRGs0VUhaMFZVNDBOWEJOTUZoVVpHUndPRUZWU0dOdk1FaDZiMmgyZW1VMWNuUTJjMnhvVkdoWVNXMWZUakJuTjFwdlZVNFNGMGxrVFd0aFgwTkVTRFJIVW5KMVJWQjFYM2wzTUZGWkdpSkJTRTR3UlRkRmJGZFNPRlptUVV4eVlUbDNkRXBDTW1wbFUzZDFOM0pKV1VObjo2ODA1ZTQ5Yg",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:XzVvbnhrLXVWWkZ1NEg3SkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWGN0TVU1cWJXdHRWbU16UVROYWQybHdia054ZWpCRk0wUjFTemR0T1RBM1ExaEtjVTlzU0VWMlowbHFXazlJWjBGdlEydG5jbUZNWmxCVWRrVkdkVWxQTW1oSE5VZEtUbG93YlY5TFN6VnVNVVU1U0hORE5GUTNjVlkwVTBSVGJreEpOa3hDV1ZZelJuUlFZMGQyTldRNVprMVBOMFZWTkhwYVFtVk5iMkpqU2xNeU1YVVNGMGc1VFd0aExVOVNSVTAyVm5KMVJWQjFUVjh4TUVGbkdpSkJTRTR3UlRkR1MwcGpNMjV3VEc1bFMyMXhPWEpVZVhCQ01GTnlVVnBEV1doUjpkN2M2MDBkZA",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:YTFxTHBzUVRwYUVtZjAyVEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVE5DVVVKSWNFMXFYMU5JZVZWT2JqRm5RbXBTU0c5TU9WUk5lbUpYWVRaMWNHVjFaM050U1VsNGFHRnpTRXBFYVVGcVEyeExVRzg1TVRoc2NXaDFTM0ZuYTJWclpUQkVTM1JsTmtaTE0zUXpkVVppY1doUk1YbEpjVTVSVUc5T2RWWkxSMlpLVTJWd1JITnpjR2c1ZERWUE5scGhNV2t3VjJoZmJ6RjJjMDV6TUZsT1JIb1NGMGhPVFd0aExYRjRUMlpMT1hBNE5GQTJUek5HYjBGckdpSkJTRTR3UlRkR2JYaG9lVGswWjJaMGVVZHBVVXBzYmpaNlZGZHhVRGcyVTNSbjozMjFiYzdjNA",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:ZFhXRkdzRXFqSU9QNkxmZEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWg0Y25kaVJHcDFRVzEzVHpOVVRrTm1jVGxvZDBndFdVdGxaVEZoTFY4d2IwNUhXV2s1U1VGWlQzZE5RMVJKVTJGWU5qQm1hVk5WY25wdFRWcEhNSGN3YkdWaFIyYzFlRGROYzE5U2ExTXdjVlJwWVRoVWJWUlphMUk0Y3pGSlNtUlZiR1JVWTNabU1VdHdkbXBNUWtoWk5VSmZaM2RpVDJjdE1ubFlaMnBNYkVkdWRrb1NGMGhPVFd0aExYRjRUMlpMT1hBNE5GQTJUek5HYjBGckdpSkJTRTR3UlRkSVpUWlNTa1ZsVkVoR2ExWXdTbWt5V0Y4d01tOWlVRXQyWHpOMzpiYmY1NjY2Ng",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:ZGloNTNtSFBmV3V4a052SUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVkIzUW5oV1FVOWFWV3BwZW5OYVdrTkJkM2d0ZVhVemREbHhjak0zUm1sVE5XbFFTMDVuTmpGWmNFbzNkRWx3VWxSV2F6TmlPV3BxTUhObFh6VkpjR2xsUVhNMFpVNVpTRUZXWlhJMmJ6VnBNemx4UWxsWWRGUkliVU5MYWtObFlXUmxkVWsyUW5CUlFuRk1RMU16TlZjMFpYaERjamt0UkVFdE1FaEZiMloxVHpKcVZtZ1NGMGhPVFd0aExYRjRUMlpMT1hBNE5GQTJUek5HYjBGckdpSkJTRTR3UlRkSFJ6QlpRVGRNVEV0dlRrdFRlREoxVERoSFFWSk9iWEoyVWsxbjo1MTkzOWEzMg",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:ZlR0bHNvWlhxVWtXdjVpQUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWHBJWDAxdFdWSk1TeTFYUlVOYWEyYzJhbk5yUVRVNGFHSjFTM055Y0RSUWJuSndaMlp3ZEVaelUwZ3hVRTVETXpoR1lUSkVXVlZOVVVoSlFWTXljblJWVVhaYU0ybzJMVVJ1UlRRMVVVRkxYMWxoU0ZoVFltWjVZVGhRVVdWTFlsaElibUYxYjNCWVduZFFUazFsTjBGSVZGcERVVEZ0YWpCRVpIUXdSRXBoUzJGUWVUVVNGMGxPVFd0aE9EWlRRbUp1UzNKMVJWQjBXaTFTYTFGTkdpSkJTRTR3UlRkSE1FeE9aVWxRT0hwb1ZuWndkMGwxUVVoNWVISnVkVEJUTUV4bjo0ZjkzZjIwOA",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:ZllyVlJvWmlrZDlWeEN5VkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZaTE0Um1SVmFrUjZWVzVGVWxsSk5XVkRjVlY2U210WVlWOVpjRVY1UlVab1ZEaEljMFUwYUZKblJEaHZUblZFVDNSTGNFOXlWSEozWkhoTGRqSkJjV05aVG5CUFpWSkhZVWcxUTNCWU9IWmlZbXBtUm1Jd1JqbEtTMHhDZEVKdVQzbE5aVTl4VlVKMWRUZHRkMlJCVFRZMU9VdHFjME55UmpWNlVraERaa0YyUm5GR1ptZ1NGMGwwVFd0aE4wTnNSRFJFYjIxTVVWQTNjbE5pZVVGM0dpSkJTRTR3UlRkR05YQkpXVTQzZFVNMmNVcEVSbUZLU1hGQmFIQmZOMnRPZDBSQjpmMjlmOTBjNQ",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:aUxZZUdKeTdoRy1fXzlqNEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbDlNY2taSE9EVkhlVFJuTUdoSmRqaHBUbUp1TlV3ME5XNXBZV05DTVdoaGQyZzRWamR6TVdSTFYxaDJjbEZKZWs1bkxYcFNhRkE0TUVWUWMweHNiRTA0T1U1SVVGZEZSVEEyYTJnMlltaG5NRzlMUnpOaU0wRkpUbGxGTUZSclZrNWFRbk0zYkhsNmNWVkRRV0pFZG13M1kwcDVaSE5KWkVSaFVrMU1ZbEIyU1hKRVEyRVNGMGwwVFd0aE4wTnNSRFJFYjIxTVVWQTNjbE5pZVVGM0dpSkJTRTR3UlRkSU5URnhjMDFtYkc1RWFISTVNSFZGVmtwTWJYbHNNVGhEZWxkUjo3OWZmODI0Yw",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:cHhNUXIwdUdfLUNJRFB0a0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa04xYVRkcGRIbEVRWGs1Y2pCNlgxSkxXWHBvWDJjeFIyRjBZVkJwVjFCc2JqVkpNbTl2YVRCVFVITmtTV3gzZEhFeFRIZDFWbEJqYVZJeU9GZFpNMWRKYTJSbFVIRTNaa1ZHWVRSMmRHRTRibXBrV1ZKQ04xbE5OazV2VVhnMWFVOVlTMFpxV0RBMlMxQldMWFZYU2psb01WbFVOa2swZG10amRFcHZOM1pTZVU0NFIwMFNGMGwwVFd0aE5WUlNUMkpsYTJvNU5GQmZURU5zWjBGRkdpSkJTRTR3UlRkR2VsTlhUalp0VVdaalRuTm1RM2x5V1VWWVMwOTFSV3BXUVROUjo0ZmUzMTA2NQ",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:cVZCSmZjRGxHU1ZfUGRSbkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXazlLVlZGUlJIRm1ibG80YVZGdVduZG9lbmcwU0hGQ1JXaEVZemt0V2s1SGNHbDFVR1pUYkRNeGN6UlBhMkZJUW5wUU1XUlZkREpuUlRNd05ISm5OMng1WTFaTE5tOURjSGRMWlhsdlpYcE1TRWMyTFZjMU1rOUxkbVZVTWxWTE5HeE5URTlOVEhwMFdsWTVSRmszZUZkNWMyaFdRM1pLYlZsUGF6RmpabFJGV1Robk9YRVNGMGxPVFd0aE9EWlRRbUp1UzNKMVJWQjBXaTFTYTFGTkdpSkJTRTR3UlRkRmVWQklWRXg0ZGsxNFJtWkVVRE56T0U1SGNuRmhNVXRxV1hoQjoxMDRkMjczMA",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:cnRIMUFJaFZoTjRDa0E5Y0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbU5wYlZsZmJFbFVUMmRyZWpBMldqTkNka05tV210MGFFa3pURGhWZEUxb1pVdERUWEZpZERWcVdrTndjbUYzU25SaU5GZFJRbVp6TjFsNVdXZElOWEZQYmt0VmFsaHNUVkZZVWt0T2JYUlBRbWhXZG05TVUyZFVUazFWYmtSdWJVSXpVSFpmUVdvNVlXUmlhbVIwUWt0eFFVZDVXbGh6VmpCTk9YaFVRalZOVW01Q2RsUVNGMGgwVFd0aE5YcGFTRFZQVEcxTVVWQnpZMlpUTFVGUkdpSkJTRTR3UlRkRlVXTlpXazh0YVVWemRWSndhamg2UWxjeFpXSldkM0ZwYkhWMzoxZmI0OWUwNA",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:dVE2VmUwMzAyWk9WRmhvX0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZak5QV2paVmFUaDVUV2RyTUdwa1MyZDZUekpKTlVNd2NIaFpaME5VUlcxV1FsZFRPVTUwYTNOemNHWTFha2wzZFc0eGQxZElaSHBOWDA5b2MxQXlYM0ZQYldscVpGTmxZVmR2U0hSRlNrWjRSVEp2UjNObGVYSjZjVFJmTkUwd2NYVlJkRXA1VVdaMWJIRkdSMnhEVlhoUU0wOXhiRTlhTVdNNFh5MUVRMlpMVGtGSWNUa1NGMGxrVFd0aFgwTkVTRFJIVW5KMVJWQjFYM2wzTUZGWkdpSkJTRTR3UlRkSU5HSkdWazlFTnpWdmQyMVVlbXB5VDAwNE5GY3dWMWcwTUhKQjpkNTJhNTJkZg",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:dmdwMXBIa1RhVV8zaHBZU0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVGhYVVhkQ1NYSXdkbGxHWlMxeFMxb3RaM1JRTm5kWGFVeDBWMHRMUzFad2FuTnBMVGd4VTNCUFMwMUlhMjlLY0Zac1pWVXlWVGRtZDAxd1ZrVlhSMHhOYldWUmRUUjBOMWQzWTA5NldYQnZaVVpWU1ZVd2VuZG9WbWhaZURGaFVqSk1WelpaUVVKdWVteHdaSFIxYUZJMmFURjRWemhNWVdWS1dWTkRhbmQ2WkZCTFNWWVNGMGwwVFd0aE4wTnNSRFJFYjIxTVVWQTNjbE5pZVVGM0dpSkJTRTR3UlRkRlVYTXpjUzFNVm1WSldYUndXR3RJTW5Kc1MxTmZUamRDUlRKUjoxMTc1MzU5OQ",
+      "archive/2026-12-18_06-30-37_GMT/job-run-report/candidates.json#jsearch:eGEyVzdVRXpzOVI4Wm15OUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa0l3V25KQmExWnBhMlZrYVVsYWIwbFZNa05hTmxwTVMxUTFVUzFhU3psck9XMVlSM0pHYVVsYVR6QldlVEYxTUZkaVVFSjFTMjlTV0VZNFRXUTJPRE5QYVhreWNsWktUbFJHUlcxRVZXOUhlSGxPWjFWUmFqZG1hSGhGWmpCbk0yVkdZVFp3YTIxTGJrbHJMVmR5ZWpOblZ6UlpUbVZMVVZka01YVTJWRVIyWW0xVVdVSVNGMGxPVFd0aE9IVlpURTFsY0hKMVJWQndYMGhtYlZGbkdpSkJTRTR3UlRkR2JucEdOSGwwYkRaSVJuaEtSRkZCTWpZNFVFaGxSMjlEWmtsbjphMDE0YmUyNA"
+    ]
+  },
+  "web_retrieval": {
+    "attempts": [],
+    "characters": 0
+  },
+  "verdict_coverage": {
+    "deep_done": 50,
+    "deep_total": 50,
+    "light_done": 184,
+    "light_total": 184,
+    "missing": [],
+    "ignored_non_representative": [],
+    "possible_mistakes": [
+      "C051",
+      "C060",
+      "C081",
+      "C091",
+      "C117",
+      "C197",
+      "C282",
+      "C301",
+      "C315",
+      "C328"
+    ]
+  },
+  "verdicts": {
+    "C003": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Ideally 5 years relevant and progressive professional experience"
+    },
+    "C004": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Basic salary circa \u00a380,000"
+    },
+    "C007": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Other European language fluency is advantageous"
+    },
+    "C015": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C018": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: duplicate_in_run"
+    },
+    "C019": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "recent graduates, having completed their bachelor s degree no more than 3 years ago"
+    },
+    "C020": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: duplicate_in_run"
+    },
+    "C022": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "from \u00a361,230 to \u00a390,000"
+    },
+    "C024": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "natural flair for sales"
+    },
+    "C026": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Over three 12-month rotations in core finance teams"
+    },
+    "C027": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Relevant professional accreditation (or willingness to work towards)"
+    },
+    "C029": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "No extract saved; Lloyd's syndicate role with unknown entry requirements"
+    },
+    "C031": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C034": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Commercial Finance Graduate | 3-Year CIMA Programme"
+    },
+    "C035": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance - Shell Graduate Programme"
+    },
+    "C036": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required Our training will help you kick-start a new career"
+    },
+    "C040": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "degree in a STEM subject such as Mathematics, Physics, Engineering or Computer Science"
+    },
+    "C044": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: duplicate_in_run"
+    },
+    "C046": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Ideally 1-2 years\u2019 experience within a Finance Assistant/Credit Management position"
+    },
+    "C047": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C049": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "commercially astute accountant"
+    },
+    "C054": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "5 or more years of experience in Finance Accounting or Controlling"
+    },
+    "C055": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "CCAB accountancy qualification or finalist"
+    },
+    "C057": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Fully qualified member of a professional accounting body"
+    },
+    "C058": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Data & AI Engineer"
+    },
+    "C059": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "ensuring a smooth, compliant sales process"
+    },
+    "C060": {
+      "tier": "light",
+      "verdict": "possible_mistake",
+      "evidence": "you will have some of the following skills and experience; \u00a328,000 - \u00a330,000 starting salary; unlikely_fit with margin 0.32 and no stated mandatory experience"
+    },
+    "C061": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Data Scientist"
+    },
+    "C062": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduating in 2027 with a degree in machine learning"
+    },
+    "C064": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Accounts Assistant for a company based in Redhill"
+    },
+    "C067": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "No extract saved; insurance graduate trainee requirements unknown"
+    },
+    "C069": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "\u00a360,000 OTE; Commission: Uncapped"
+    },
+    "C071": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "experienced Finance Recruiters"
+    },
+    "C072": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Lecturer Accounting"
+    },
+    "C074": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C079": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C081": {
+      "tier": "light",
+      "verdict": "possible_mistake",
+      "evidence": "Graduate \u2013 Finance, Woking, pay=crosses_cap; the same advert as C027 (DP World) shows pay=unknown and was selected"
+    },
+    "C083": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "reliable and experienced Admin/Finance Assistant; \u00a316 - \u00a318 per hour"
+    },
+    "C086": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "We\u2019re looking for an AAT qualified finance professional; candidate qualification unknown"
+    },
+    "C092": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "outbound calls ... passing qualified leads to the busy Sales Team"
+    },
+    "C093": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C095": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C102": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Professional accounting qualification (ACCA, CIMA, ACA or equivalent)"
+    },
+    "C104": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "15 hours per week; \u00a313-\u00a316 per hour"
+    },
+    "C105": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C107": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Accounts Assistant to join their team"
+    },
+    "C109": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C110": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance Intern role designed for graduates; \u00a326,000\u2013\u00a328,000"
+    },
+    "C111": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "5+ years of relevant experience"
+    },
+    "C113": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Proficiency in additional languages. Unknown whether required or desirable"
+    },
+    "C114": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C116": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C117": {
+      "tier": "light",
+      "verdict": "possible_mistake",
+      "evidence": "Fintech Customer Support & Financial Care Specialist; The successful candidate has contact centre experience"
+    },
+    "C123": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C124": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "City Sales Manager ... uncapped commissions"
+    },
+    "C125": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "the right to live and work in a Crown Dependency"
+    },
+    "C128": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "recent graduates or graduates with one to two years of sales experience"
+    },
+    "C130": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Approximately 2\u20134 years of relevant professional experience"
+    },
+    "C133": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C141": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Location shown as Anywhere; Ability to obtain Baseli(ne clearance) cut off"
+    },
+    "C145": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C155": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C157": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Recruitment Consultant - Financial Markets"
+    },
+    "C158": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C160": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "No extract saved; entry requirements unknown"
+    },
+    "C163": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C165": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C171": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Structured Products Sales Graduate"
+    },
+    "C172": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance Pathway of Impact, a four-year programme"
+    },
+    "C173": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Finance Analyst; no extract"
+    },
+    "C174": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Previous admin or finance experience; 3 months part-time"
+    },
+    "C175": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "setting direction for an Affluent customer segment"
+    },
+    "C177": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C178": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Software Engineer"
+    },
+    "C180": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "hands\u2011on experience of structured finance products such as RMBS, CLOs"
+    },
+    "C181": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Financial Journalist Trainee Programme"
+    },
+    "C182": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: duplicate_in_run"
+    },
+    "C184": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C185": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Starting salary: \u00a387,500 - \u00a3111,000"
+    },
+    "C187": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C190": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C192": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Recruitment Consultant"
+    },
+    "C194": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "experienced POS Finance/BNPL leader"
+    },
+    "C198": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C200": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "min. 4-5 years"
+    },
+    "C201": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C202": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C205": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Professor and Head of Department"
+    },
+    "C206": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "around three years\u2019 experience within an IFA or financial planning environment"
+    },
+    "C208": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Senior Finance Systems Analyst"
+    },
+    "C216": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "\u00a360,000 - \u00a390,000 AVP"
+    },
+    "C217": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance Graduate \u2013 Business Insights & Growth"
+    },
+    "C219": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "at least 5 years"
+    },
+    "C222": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Corporate Finance Analyst; achieved or predicted 2:1"
+    },
+    "C223": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C224": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "suited to an experienced accounting professional"
+    },
+    "C225": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "experienced Financial Controller"
+    },
+    "C227": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Experience in a Product Owner ... role"
+    },
+    "C228": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C229": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C230": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance Manager | Vistry Group"
+    },
+    "C231": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Uncapped Commission & \u00a3100K+ OTE"
+    },
+    "C232": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Do you have 6+ months experience providing customer support"
+    },
+    "C233": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Chief Financial Officer"
+    },
+    "C234": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C236": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "experienced Paraplanner"
+    },
+    "C237": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C238": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C239": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "A minimum of 3 years' banking experience"
+    },
+    "C240": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Recruitment Consultant - Quantitative Finance"
+    },
+    "C242": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance Graduate | QinetiQ"
+    },
+    "C243": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "No extract saved for Finance Intern, Fuse Energy; reason for unlikely_fit unclear"
+    },
+    "C245": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C246": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "recruiting for an experienced School Finance and HR Officer"
+    },
+    "C249": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Technology Services Specialist (IT Systems Engineer)"
+    },
+    "C250": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C251": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Minimum three years' experience providing regulated financial advice"
+    },
+    "C252": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "experienced Recruitment Consultant"
+    },
+    "C253": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C254": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Fully Funded CIPFA Qualification"
+    },
+    "C257": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Sales, communication and relationship-building skills; commission"
+    },
+    "C259": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Finance Management Accountant; extract does not show entry requirements"
+    },
+    "C261": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "experienced leveraged and acquisition finance bankers"
+    },
+    "C263": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C264": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "at least 3 years' experience"
+    },
+    "C265": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Sales & Trading Graduate Training Program \u2013 Global Fixed Income FRENCH or SPAN(ISH)"
+    },
+    "C266": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C267": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "additional languages, particularly Mandarin, are advantageous; wealth advisory duties unclear"
+    },
+    "C268": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C269": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C271": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Location: Guernsey"
+    },
+    "C272": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "A minimum of 3 years' banking experience"
+    },
+    "C274": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "A Level Mathematics? Start your career in Finance today! Duties not visible"
+    },
+    "C276": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Minimum of 3 years banking experience; \u00a349,500 to \u00a355,000"
+    },
+    "C277": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "CCAB qualified, part-qualified, or able to demonstrate equivalent relevant professional experience"
+    },
+    "C278": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "extensive and relevant Project Finance Infrastructure experience"
+    },
+    "C279": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance Paralegal"
+    },
+    "C280": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Fintech Sales Executive; sell marketing exposure packages"
+    },
+    "C281": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Banking Paralegal candidate"
+    },
+    "C283": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Summer Internship ... eight week internship; programme type for a 2025 graduate unclear"
+    },
+    "C284": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C285": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C286": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Audit Graduate; apprenticeship programme"
+    },
+    "C288": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "3 years of fully costed study support towards the CIMA qualification"
+    },
+    "C289": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C290": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Salary: \u00a360,000 per annum"
+    },
+    "C291": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Quantitative Finance Associate Off Cycle Internship"
+    },
+    "C292": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "You must have graduated ... in 2026 or be graduating in 2027"
+    },
+    "C293": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Fluent Mandarin ... is highly desirable; 2 to 3 years of practical work experience; Finance Manager title"
+    },
+    "C294": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C295": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "recognised accounting qualification (ACA, ACCA or CIMA)"
+    },
+    "C296": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C298": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Minimum of 3 years banking experience"
+    },
+    "C299": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C300": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Markets Technology Analyst"
+    },
+    "C303": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Achieved or on track for a 2.1 degree in any subject"
+    },
+    "C304": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C305": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C306": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Hands-on exposure to prospecting ... Commission"
+    },
+    "C307": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C308": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C309": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Finance & Strategy Leader"
+    },
+    "C310": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C311": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "\u00a328.35k basic salary and year-one OTE of up to \u00a346.35k"
+    },
+    "C312": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Group Financial Reporting Lead"
+    },
+    "C313": {
+      "tier": "light",
+      "verdict": "insufficient_evidence",
+      "evidence": "Accounting & Finance Placement Programme - No Experience Required"
+    },
+    "C314": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Recruitment Consultant"
+    },
+    "C315": {
+      "tier": "light",
+      "verdict": "possible_mistake",
+      "evidence": "Team Assistant in Boutique Finance, possible_fit but pay=above_cap; no extract saved"
+    },
+    "C320": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "minimum 2:1 degree or equivalent, strong analytical and quantitative ability, and relevant experience"
+    },
+    "C322": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "2+ years PQE in a large organization or practice"
+    },
+    "C325": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Financial Transformation Assistant Manager"
+    },
+    "C326": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "from the first \"hello\" to the signed contract"
+    },
+    "C327": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "up to \u00a336 per hour (Inside IR35)"
+    },
+    "C329": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Conference Producer"
+    },
+    "C331": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: duplicate_in_run"
+    },
+    "C332": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Senior Capital Actuary"
+    },
+    "C333": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Graduate Financial Journalist"
+    },
+    "C335": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "A professionally qualified accountant (ACA, ACCA, CIMA)"
+    },
+    "C336": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Global Finance Events Coordinator"
+    },
+    "C337": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "5 or more years of experience in Finance Accounting"
+    },
+    "C338": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "someone who has some previous accounts or finance experience"
+    },
+    "C340": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "work closely with experienced Senior Managers and Directors"
+    },
+    "C341": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "Around 3\u20135 years' experience"
+    },
+    "C127": {
+      "tier": "light",
+      "verdict": "supported",
+      "evidence": "not assessed: already_emailed"
+    },
+    "C324": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this recruiter role a recruiting occupation?",
+      "evidence": "Trainee Recruitment Consultant in Quant Finance"
+    },
+    "C025": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this a predominantly sales role?",
+      "evidence": "outbound prospecting, pitching to major financial brands, acquiring new business"
+    },
+    "C045": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this a recruiting role?",
+      "evidence": "take your first step into recruitment"
+    },
+    "C152": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Are the duties recruiting duties?",
+      "evidence": "Sourcing: Finding strong candidates through LinkedIn, job boards"
+    },
+    "C051": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "question": "Does the title term finance sales match genuine sales work?",
+      "evidence": "Sales Ledger & Credit Control ... invoices are issued accurately, outstanding balances are collected effectively"
+    },
+    "C063": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does preferred banking experience block this internship?",
+      "evidence": "Prior experience in investment banking, management consulting or another advisory setting is preferred"
+    },
+    "C339": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this graduate FP&A role need prior experience?",
+      "evidence": "Desirable \u2022 Prior finance internship, placement year, or relevant operational finance experience."
+    },
+    "C053": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this Finance Assistant need years of experience?",
+      "evidence": "someone with previous finance experience ... Up To \u00a335,000 per annum DOE"
+    },
+    "C334": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this STEM internship open to the candidate?",
+      "evidence": "minimum 2:1 STEM degree and, for the 2027 programme, be in their penultimate year"
+    },
+    "C103": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "question": "Does the saved text show entry requirements and work permission?",
+      "evidence": "UBS in London is seeking graduates for its 2027 Graduate Talent Program in Global Banking DCM."
+    },
+    "C319": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does the estimated hourly pay breach the cap?",
+      "evidence": "\u00a321.4 - \u00a324 per hour Estimated"
+    },
+    "C120": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this tax role need qualification or experience?",
+      "evidence": "Professional tax or accounting qualification (ATT, CTA, ACA, ACCA or equivalent), or working towards qualification."
+    },
+    "C043": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is pay within the cap?",
+      "evidence": "\u00a316.6 - \u00a319.1 per hour Estimated"
+    },
+    "C323": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this legal practice?",
+      "evidence": "Qualified Solicitor (England & Wales) with a minimum of 8 years post-qualification experience"
+    },
+    "C094": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this role need senior qualified experience?",
+      "evidence": "Fully qualified accountant ACA, ACCA, CIMA or equivalent."
+    },
+    "C275": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does the role need 5 years?",
+      "evidence": "5+ years of relevant experience in financial analysis, billing"
+    },
+    "C321": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this client services role suitable?",
+      "evidence": "full-time Client Services Assistant role ... Diploma in Regulated Financial Planning"
+    },
+    "C146": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "question": "Does the UK degree requirement or permission block this Shell programme?",
+      "evidence": "UK-based degree with 2:1 honours or higher, completed or on track for 2027, is expected."
+    },
+    "C097": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this a senior finance director role?",
+      "evidence": "seeking a Director of Finance to lead the hotel\u2019s finances"
+    },
+    "C316": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is the placement open to a 2025 graduate?",
+      "evidence": "Undergraduates working towards a degree in Finance, Accounting or Business"
+    },
+    "C248": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "question": "Why was the same MHA scheme insufficient here but strong when selected as C009?",
+      "evidence": "Achieved or predicted 2:1 degree or above and at least 112 UCAS points"
+    },
+    "C144": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this Finance Administrator suitable?",
+      "evidence": "Experience working with financial or project management systems (IFS desirable)."
+    },
+    "C010": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this graduate analyst role fit?",
+      "evidence": "Salary of \u00a327,000 to \u00a336,500"
+    },
+    "C179": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "question": "Is the Wood role junior and in the target area?",
+      "evidence": "based in Reading or Aberdeen"
+    },
+    "C070": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this controller role senior?",
+      "evidence": "Qualified Accountant preferably ACA; ACCA or ACMA"
+    },
+    "C297": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does legal billing need legal experience?",
+      "evidence": "Previous legal billing experience would be an advantage"
+    },
+    "C091": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "question": "Is this operational resilience graduate work finance or accounting work?",
+      "evidence": "Assist with Operational Resilience, Business Continuity and Third-Party & Intercompany Management (TIPM) activities."
+    },
+    "C301": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "question": "Does a strong_fit fit an advert allowing Reading or Aberdeen, which the same text scored insufficient_information as C179?",
+      "evidence": "based in Reading or Aberdeen"
+    },
+    "C014": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this Finance Administrator suitable?",
+      "evidence": "Seniority level Entry level"
+    },
+    "C082": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this placement open to a recent graduate?",
+      "evidence": "Currently pursuing or recently graduated with a Bachelor\u2019s degree"
+    },
+    "C258": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this role need a financial planning qualification?",
+      "evidence": "Level 4 qualification or higher in Financial Planning."
+    },
+    "C001": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does the ING programme suit a 2025 graduate?",
+      "evidence": "Is studying towards a degree in Finance, Accounting, Economics ... Salary: \u00a340,000 per annum"
+    },
+    "C270": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does the surety programme need insurance experience?",
+      "evidence": "No insurance experience needed. You must have the full and unrestricted right to work in the UK."
+    },
+    "C282": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "question": "Does the Glenrothes or Harlow workplace justify unlikely_fit given C188 selected Harlow?",
+      "evidence": "Primarily based at our Harlow and Glenrothes sites ... Minimum 2:2 degree in any subject"
+    },
+    "C318": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this QinetiQ programme fit?",
+      "evidence": "A degree in Accounting, Finance, Business, Economics or a related discipline"
+    },
+    "C287": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does Carlisle conflict with London?",
+      "evidence": "Flexitime Carlisle ... AAT qualified (minimum level 2)"
+    },
+    "C188": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does this Harlow programme fit?",
+      "evidence": "Fully funded CIMA; GBP 32,000 - 39,000"
+    },
+    "C328": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "question": "Is this mainly finance work?",
+      "evidence": "support brand events, product sampling, advocacy and customer training, alongside finance administration"
+    },
+    "C244": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is this Finance Analyst junior?",
+      "evidence": "Finance related degree or part-qualified accountant [desirable]"
+    },
+    "C260": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "question": "Does the extract show entry requirements for this law-firm accountant role?",
+      "evidence": "seeking a commercially minded, ambitious Accountant ... newly created position offers greater responsibility"
+    },
+    "C006": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does the 2.1 requirement block this analyst?",
+      "evidence": "Minimum 2.1 degree from a top university, ideally in a related degree"
+    },
+    "C017": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does Ocado programme fit?",
+      "evidence": "bachelor's degree in any subject ... requires full right to work in the UK"
+    },
+    "C009": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does MHA scheme fit?",
+      "evidence": "Achieved or predicted 2:1 degree or above"
+    },
+    "C002": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does unrestricted right to work block this role?",
+      "evidence": "Must have unrestricted right to work in the UK; visa sponsorship is unavailable."
+    },
+    "C213": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "question": "Is the candidate on a sandwich course?",
+      "evidence": "on a recognised sandwich course with a 12-month placement year"
+    },
+    "C317": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Does legal cashiering assistant need 3-5 years?",
+      "evidence": "Required Experience \u2022 Flexible and adaptable ... Strong IT"
+    },
+    "C302": {
+      "tier": "deep",
+      "verdict": "insufficient_evidence",
+      "question": "Does mandatory SAP/ERP experience exclude a junior candidate?",
+      "evidence": "Previous hands-on experience using SAP or another ERP system is essential"
+    },
+    "C065": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Do European language skills block this programme?",
+      "evidence": "additional European language skills are a plus"
+    },
+    "C197": {
+      "tier": "deep",
+      "verdict": "possible_mistake",
+      "question": "Is this customer-support graduate role finance work?",
+      "evidence": "Act as a primary contact for clients on TS Imagine\u2019s trading, risk, and data products, and investigate and resolve technical and functional issues"
+    },
+    "C330": {
+      "tier": "deep",
+      "verdict": "supported",
+      "question": "Is pay above cap?",
+      "evidence": "Up to \u00a360,000 - \u00a370,000"
+    }
+  },
+  "reading": {
+    "bundle_sha256": "e3eb80b9aa4a81698f8b81bd43eef47c5eac8f26b0976c7b42a7c3b67ebcc7c1",
+    "sources": {
+      "docs/WEEKLY_REVIEW_LESSONS.md": {
+        "quote": "invoice collection and Sales Ledger Assistant work remain eligible.",
+        "application": "Sales Ledger Assistant work stays eligible, so C051 titled Finance Sales Ledger and Credit Control Administrator was wrongly removed by the finance sales title term."
+      },
+      "reports/weekly/2026-12-07.md": {
+        "quote": "The review found no demonstrated mistake that justifies a code or prompt change.",
+        "application": "This earlier excerpt is an unapproved proposal, not a lesson. This week C051 is a new demonstrated mistake, so it is treated as new evidence."
+      },
+      "reports/weekly/2026-11-23.md": {
+        "quote": "the substantive advert before trusting provider metadata, and withhold when",
+        "application": "This older proposal is already accepted as a lesson. Location checks applied to C301, C179 and C287, which name Reading, Aberdeen and Carlisle."
+      }
+    }
+  }
+}
