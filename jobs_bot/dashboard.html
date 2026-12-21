@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>London finance jobs · Run history</title>
+  <style>
+    :root { font:16px/1.55 system-ui,sans-serif; color:#203047; background:#f3f5f8; }
+    body { max-width:1150px; margin:auto; padding:24px; }
+    h1 { margin-bottom:0; }
+    h2 { font-size:1.3rem; }
+    header,section,details { background:white; border:1px solid #d9e0e8; border-radius:10px; padding:18px; margin:16px 0; }
+    button,select,input { font:inherit; padding:8px; border:1px solid #acb9c9; border-radius:5px; background:white; color:inherit; }
+    button,summary { cursor:pointer; }
+    a { color:#195b9c; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { text-align:left; padding:10px; border-bottom:1px solid #e3e8ef; vertical-align:top; }
+    th { font-size:.85rem; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; }
+    .muted { color:#526477; }
+    .scroll { overflow-x:auto; }
+    summary { font-weight:600; }
+    label { display:inline-block; margin:5px; }
+    #message { color:#9b3219; }
+    button:focus-visible,a:focus-visible { outline:3px solid #488ce1; }
+  </style>
+</head>
+<body>
+<header>
+  <p class="muted">ADZUNA JOBS BOT · SAVED EVIDENCE</p>
+  <h1>London finance jobs</h1>
+  <p>A readable trail of searches, ranking decisions and prepared emails.</p>
+  <p id="freshness"></p>
+  <p class="muted">This covers archived runs only. An absent run is not proof that nothing happened.
+    Gmail acceptance does not prove inbox delivery.</p>
+</header>
+<nav aria-label="Dashboard views">
+  <button data-view="history">Run history</button>
+  <button data-view="settings">Current settings</button>
+</nav>
+<p id="message" role="alert"></p>
+<main id="history">
+  <section>
+    <label>Find a run <input id="run-search" type="search" placeholder="Date, outcome or provider"></label>
+    <p id="count"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>London date / time</th><th>Outcome</th><th>Source / ranker</th>
+        <th>Fetched / assessed / selected</th><th>Open</th></tr></thead>
+      <tbody id="runs"></tbody>
+    </table></div>
+  </section>
+  <section id="detail" hidden aria-live="polite">
+    <h2 id="run-title"></h2><p id="run-links"></p><p id="run-note"></p>
+    <label>Find a vacancy <input id="job-search" type="search" placeholder="Title, employer or description"></label>
+    <label>Show <select id="job-filter">
+      <option value="all">All fetched vacancies</option>
+      <option value="selected">Selected for email</option>
+      <option value="unassessed">Not assessed</option>
+    </select></label>
+    <p id="job-count"></p><div id="jobs"></div>
+    <details><summary>Prepared email</summary><pre id="email"></pre></details>
+  </section>
+</main>
+<section id="settings" hidden>
+  <h2>Current settings</h2>
+  <p>These are selected non-secret settings from the checkout used to build this site.
+    Historical runs may have used different settings. This page cannot change the bot.</p>
+  <div id="config"></div>
+</section>
+<script id="index" type="application/json">__INDEX__</script>
+<script>
+// This template is filled by dashboard.py. Adverts are untrusted text: only
+// textContent is used to display them, so embedded HTML is never executed.
+const data = JSON.parse(document.getElementById('index').textContent);
+const el = id => document.getElementById(id);
+function node(tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  return element;
+}
+const labels = {
+  accepted_history_saved: 'Gmail accepted email; history saved',
+  accepted: 'Gmail accepted email; history save not confirmed',
+  preview: 'Preview; no email sent',
+  prepared: 'Email prepared; submission not confirmed',
+  failed: 'Run failed',
+  authentication_rejected: 'Gmail login rejected',
+  submission_failed_or_unknown: 'Email submission failed or is unknown',
+  no_new_report: 'No new email report was saved'
+};
+function outcome(run) {
+  if (run.skip_reason === 'already_sent') return 'Already sent today; deliberately skipped';
+  if (run.skip_reason === 'non_send_day') return 'Not a configured sending day';
+  return labels[run.state] || `${run.state || 'No daily report saved'} · workflow ${run.conclusion}`;
+}
+const reasons = {
+  already_emailed: 'Already emailed on an earlier run',
+  probable_repost: 'Likely a repost of an earlier vacancy',
+  title_term: 'Excluded by a title rule',
+  no_finance_title_match: 'No required finance wording in the title'
+};
+const categories = {
+  strong_fit: 'Strong fit', possible_fit: 'Possible fit',
+  unlikely_fit: 'Unlikely fit', insufficient_information: 'Not enough information'
+};
+function field(value) {
+  if (value && typeof value === 'object') return value.display_name || JSON.stringify(value);
+  return String(value ?? 'Not recorded');
+}
+// The build date and latest evidence date have different meanings. Show both.
+el('freshness').textContent = `Site built ${data.generated} (UTC). ${data.runs.length} archived attempts; latest: ${data.runs[0]?.time || 'none'}.`;
+const settingNames = {
+  provider: 'Primary job source', fallback_provider: 'Backup source (blank means disabled)',
+  shortlist_size: 'Maximum jobs per email', max_salary_gbp: 'Salary cap in GBP per year',
+  max_experience_years: 'Maximum experience in years', query: 'Search wording',
+  num_pages: 'JSearch pages per search', radius: 'Search radius in kilometres',
+  method: 'Ranking method', timezone: 'Email timezone',
+  send_weekdays: 'Sending days (0 = Monday, 6 = Sunday)'
+};
+for (const [section, settings] of Object.entries(data.settings)) {
+  el('config').append(node('h3', section));
+  for (const [key, value] of Object.entries(settings)) {
+    el('config').append(node('p', `${settingNames[key] || key}: ${field(value)}`));
+  }
+}
+document.querySelectorAll('[data-view]').forEach(button => {
+  button.onclick = () => {
+    el('history').hidden = button.dataset.view !== 'history';
+    el('settings').hidden = button.dataset.view !== 'settings';
+  };
+});
+function renderRuns() {
+  const query = el('run-search').value.toLowerCase();
+  const rows = data.runs.filter(run => `${JSON.stringify(run)} ${outcome(run)}`.toLowerCase().includes(query));
+  el('runs').replaceChildren();
+  el('count').textContent = `${rows.length} of ${data.runs.length} archived attempts. Retries and previews are listed separately.`;
+  for (const run of rows) {
+    const row = node('tr', '');
+    const values = [run.time, outcome(run), `${run.provider || 'Not recorded'} / ${run.method || 'Not recorded'}`,
+      `${run.fetched ?? '?'} / ${run.assessed ?? '?'} / ${run.selected ?? '?'}`];
+    for (const value of values) row.append(node('td', value));
+    const cell = node('td', '');
+    const button = node('button', 'View');
+    button.onclick = () => openRun(run);
+    cell.append(button);
+    row.append(cell);
+    el('runs').append(row);
+  }
+}
+let jobs = [], currentRequest = 0;
+async function openRun(run) {
+  // A late response must not replace the newer run the user has since selected.
+  const request = ++currentRequest;
+  jobs = [];
+  el('message').textContent = '';
+  el('detail').hidden = false;
+  el('run-title').textContent = run.time;
+  el('run-note').textContent = 'Loading saved evidence…';
+  el('jobs').replaceChildren();
+  el('email').textContent = '';
+  el('job-count').textContent = '';
+  el('run-links').replaceChildren();
+  for (const [text, url] of [['GitHub run', run.run_url], ['Original saved files', run.evidence_url]]) {
+    const link = node('a', text);
+    link.href = url;
+    el('run-links').append(link, document.createTextNode(' · '));
+  }
+  try {
+    const response = await fetch(`run-${run.run_id}.json`);
+    if (!response.ok) throw Error(`HTTP ${response.status}`);
+    const payload = await response.json();
+    if (request !== currentRequest) return;
+    jobs = payload.jobs;
+    el('run-note').textContent = outcome(run) + '. Unassessed means no ranking decision was saved; it does not by itself mean unsuitable.';
+    el('email').textContent = payload.email ?? 'No prepared email was saved for this attempt.';
+    el('job-search').value = '';
+    el('job-filter').value = 'all';
+    renderJobs();
+    el('detail').scrollIntoView?.({behavior: 'smooth'});
+  } catch (error) {
+    if (request !== currentRequest) return;
+    el('run-note').textContent = 'Evidence could not be loaded. Use the original saved files link.';
+    el('message').textContent = `Could not load run ${run.run_id}: ${error.message}`;
+  }
+}
+function renderJobs() {
+  const query = el('job-search').value.toLowerCase(), filter = el('job-filter').value;
+  const rows = jobs.filter(job => JSON.stringify(job).toLowerCase().includes(query)
+    && (filter !== 'selected' || job.email_index != null)
+    && (filter !== 'unassessed' || !job.suitability));
+  if (filter === 'selected') rows.sort((a, b) => a.email_index - b.email_index);
+  el('jobs').replaceChildren();
+  el('job-count').textContent = `${rows.length} of ${jobs.length} saved vacancies shown. Fetched # identifies the original search order; Email # is its shortlist position.`;
+  for (const job of rows) {
+    const detail = node('details', '');
+    const emailNumber = job.email_index != null ? ` · Email #${job.email_index}` : '';
+    detail.append(node('summary', `Fetched #${job.fetched_index ?? '?'}${emailNumber} · ${job.title || 'Title not recorded'}`));
+    detail.append(node('p', `Employer: ${field(job.company)} · Location: ${field(job.location)}`));
+    const reason = job.exclusion ? reasons[job.exclusion] || `Recorded exclusion: ${job.exclusion}`
+      : !job.suitability ? 'No reason was saved for the missing assessment.' : '';
+    detail.append(node('p', `Assessment: ${categories[job.suitability] || job.suitability || 'Not assessed'}. ${reason}`));
+    detail.append(node('p', `Probabilities: ${field(job.probabilities)}. These are saved model outputs, not verified eligibility.`));
+    detail.append(node('p', `Provider salary: ${field(job.salary_min)} to ${field(job.salary_max)} ${field(job.salary_currency)} ${job.salary_period || ''}`));
+    if (job.salary_assessment) detail.append(node('pre', `Salary assessment: ${JSON.stringify(job.salary_assessment, null, 2)}`));
+    detail.append(node('pre', job.description || 'No vacancy description was saved.'));
+    el('jobs').append(detail);
+  }
+}
+el('run-search').oninput = renderRuns;
+el('job-search').oninput = renderJobs;
+el('job-filter').onchange = renderJobs;
+renderRuns();
+</script>
+</body>
+</html>

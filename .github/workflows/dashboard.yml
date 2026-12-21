@@ -1,0 +1,41 @@
+name: Publish history dashboard
+on:
+  workflow_run:
+    workflows: [Preserve run evidence]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [jobs_bot/dashboard.py, jobs_bot/dashboard.html, .github/workflows/dashboard.yml, config.toml]
+permissions:
+  contents: read
+concurrency:
+  group: history-dashboard
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - name: Build only the public dashboard files
+        run: python -m jobs_bot.dashboard --repository "$GITHUB_REPOSITORY" --output "$RUNNER_TEMP/dashboard"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/dashboard
+      - id: deploy
+        uses: actions/deploy-pages@v4

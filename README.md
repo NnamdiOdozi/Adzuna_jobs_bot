@@ -66,6 +66,11 @@ JSearch request. Model assessments can still cost money; replay does not by itse
 send an email or update sent-job history. The manual **Compare finance job rankings**
 workflow provides this experiment separately from the normal morning delivery.
 
+The public **[history dashboard](https://nnamdiodozi.github.io/Adzuna_jobs_bot/)**
+turns saved archives into searchable runs, numbered vacancies, decisions and
+prepared emails. It updates independently after archiving, without affecting
+delivery. Its settings view is read-only. See [dashboard setup and local use](docs/DASHBOARD.md).
+
 The diagram shows the daily route and its replay branch. GitHub also runs separate
 **Code checks** before delivery is allowed and **Preserve run evidence** afterwards,
 which saves candidates, assessments and available email reports for later inspection.

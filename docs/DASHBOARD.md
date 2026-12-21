@@ -1,0 +1,62 @@
+# Public run-history dashboard
+
+The dashboard turns the existing `archive/` evidence into a browsable website.
+Use **Run history** to choose a dated attempt, search its vacancies, see saved
+assessments and open its prepared email. Fetched numbers identify search order;
+email numbers identify shortlist positions. **Current settings** shows selected
+non-secret settings from the build checkout, not historical settings or controls
+that change the bot.
+
+The GitHub run and original archive remain the authoritative records. Missing
+archive evidence is displayed as missing, not inferred to be a failed search.
+Older runs can lack a reason for excluding a vacancy. A selected vacancy is not
+proof of eligibility, and Gmail acceptance is not proof of inbox delivery.
+
+## How it stays current
+
+After **Preserve run evidence** finishes, the independent **Publish history
+dashboard** workflow checks out the latest default branch, builds the site and
+deploys it to GitHub Pages. This also runs when dashboard code or `config.toml`
+changes on main. It has a manual **Run workflow** button. Archive commits made
+by GitHub's built-in token do not trigger ordinary push workflows, which is why
+the completion trigger is used instead.
+
+The daily email does not depend on the dashboard. A failed build or deployment
+appears as a failed Actions run; no separate notification channel is added.
+The last successful website normally remains available, so check its build time
+and latest evidence date. Missing archives or an absent publishing invocation
+cannot be diagnosed by this website alone. Rerun the publisher after correcting
+the failure; it regenerates the view without changing evidence or sending mail.
+
+## Local use
+
+Python 3.11+ is the only build dependency. From the repository root:
+
+```bash
+python -m jobs_bot.dashboard --output /tmp/adzuna-dashboard
+python -m http.server 8000 --bind 127.0.0.1 --directory /tmp/adzuna-dashboard
+```
+
+Open `http://localhost:8000` in your browser, then press Ctrl+C in the terminal
+when finished. A local server is needed because vacancy details load from
+separate JSON files. Building uses saved evidence only: no job-provider, Exa or
+Jev requests, no email, and no history writes. Output must be outside the source
+tree. Rebuilding replaces generated dashboard files, not source evidence.
+
+## GitHub setup and verification
+
+Under **Settings → Pages → Build and deployment → Source**, select
+**GitHub Actions**. Under **Actions → Publish history dashboard → Run workflow**,
+choose **main**, then **Run workflow**. The successful deployment provides the
+website address. Its latest evidence should match the newest archive on main;
+open a run and compare its selected count and email with the original files.
+
+Only the generated dashboard directory is uploaded, never the repository tree.
+Settings use an explicit list of display fields; credential files are not read.
+Adverts and email bodies are displayed as text, so embedded HTML cannot execute.
+The site makes no external advert requests and uses no external scripts or fonts.
+It is public: publish only evidence already approved for the public archive.
+
+Offline tests check exported fields, joins, missing evidence, invalid JSON and
+HTML injection handling. These checks do not prove model decisions are correct
+or that GitHub Pages is available. Live publication must be verified separately.
