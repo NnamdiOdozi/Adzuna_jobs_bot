@@ -108,6 +108,11 @@ Run commands from the project root with Python 3.12 or later. The bot uses only
 Python's built-in libraries, so there are no application dependencies to install
 and no virtual environment is required.
 
+Dependabot checks GitHub Actions versions monthly and proposes updates as pull
+requests, without merging them or using AI tokens. Minor updates are grouped;
+major upgrades are separate. See [dependency maintenance](docs/DEPENDENCIES.md)
+for coverage and the generated-workflow exception.
+
 Your credential setup must supply `JSEARCH_API_KEY` for the current JSearch source.
 `ADZUNA_APP_ID` and `ADZUNA_API_KEY` are needed only if you select Adzuna again. Names
 are case-sensitive. Sending also needs `gmail_app_password`. Keep their values
