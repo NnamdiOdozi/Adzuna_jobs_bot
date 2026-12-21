@@ -6,24 +6,46 @@
   <meta name="referrer" content="no-referrer">
   <title>London finance jobs · Run history</title>
   <style>
-    :root { font:16px/1.55 system-ui,sans-serif; color:#203047; background:#f3f5f8; }
+    :root { font:16px/1.55 system-ui,sans-serif; color:#203047; background:#edf4fc; }
     body { max-width:1150px; margin:auto; padding:24px; }
-    h1 { margin-bottom:0; }
-    h2 { font-size:1.3rem; }
-    header,section,details { background:white; border:1px solid #d9e0e8; border-radius:10px; padding:18px; margin:16px 0; }
+    h1 { margin:8px 0 12px; font-size:2.2rem; letter-spacing:-.03em; }
+    h2 { font-size:1.3rem; color:#123f75; }
+    header,section,details { background:white; border:1px solid #cbdcf0; border-radius:10px; padding:18px; margin:16px 0; }
+    header { background:#123b6b; color:#fff; border:0; border-bottom:5px solid #39a9e8; padding:28px 32px; }
+    header .muted { color:#c5def7; }
+    header > p:first-child { color:#85d0ff; font-size:.8rem; font-weight:700; letter-spacing:.12em; }
+    #freshness { font-size:.9rem; color:#d5e8fb; border-top:1px solid #41658c; padding-top:14px; }
+    section { box-shadow:0 3px 12px #123b6b08; }
+    nav { display:flex; gap:8px; margin:22px 0; }
     button,select,input { font:inherit; padding:8px; border:1px solid #acb9c9; border-radius:5px; background:white; color:inherit; }
     button,summary { cursor:pointer; }
+    button { background:#1764b2; color:#fff; border-color:#1764b2; font-weight:600; padding:8px 16px; }
+    button:hover { background:#104e91; border-color:#104e91; }
+    nav button { background:#fff; color:#164b80; border-color:#b5cce5; }
+    body:has(#history:not([hidden])) nav [data-view="history"],
+    body:has(#settings:not([hidden])) nav [data-view="settings"] { background:#164f89; border-color:#164f89; color:#fff; }
+    nav button:hover { background:#dbeafb; color:#123b6b; }
+    input:focus,select:focus { outline:3px solid #a8d3fa; border-color:#1764b2; }
     a { color:#195b9c; }
     table { width:100%; border-collapse:collapse; }
     th,td { text-align:left; padding:10px; border-bottom:1px solid #e3e8ef; vertical-align:top; }
-    th { font-size:.85rem; }
+    th { font-size:.85rem; background:#164f89; color:#fff; border-bottom:0; }
+    th:first-child { border-radius:6px 0 0 0; }
+    th:last-child { border-radius:0 6px 0 0; }
+    tbody tr:nth-child(even) { background:#f3f8fe; }
+    tbody tr:hover { background:#e3effc; }
+    #count,#job-count { color:#164f89; background:#eaf3fe; border-left:3px solid #3992df; padding:10px 14px; font-size:.9rem; }
+    details { border-left:3px solid #3992df; }
+    summary { color:#164f89; }
+    details[open] > summary { border-bottom:1px solid #d7e5f5; padding-bottom:12px; margin-bottom:12px; }
     pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; }
     .muted { color:#526477; }
     .scroll { overflow-x:auto; }
     summary { font-weight:600; }
     label { display:inline-block; margin:5px; }
     #message { color:#9b3219; }
-    button:focus-visible,a:focus-visible { outline:3px solid #488ce1; }
+    button:focus-visible,a:focus-visible { outline:3px solid #3992df; outline-offset:3px; }
+    @media (max-width:600px) { body { padding:12px; } header { padding:20px; } h1 { font-size:1.8rem; } }
   </style>
 </head>
 <body>
