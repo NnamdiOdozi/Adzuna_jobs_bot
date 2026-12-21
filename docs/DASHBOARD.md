@@ -60,3 +60,11 @@ It is public: publish only evidence already approved for the public archive.
 Offline tests check exported fields, joins, missing evidence, invalid JSON and
 HTML injection handling. These checks do not prove model decisions are correct
 or that GitHub Pages is available. Live publication must be verified separately.
+
+Verified on 2026-12-21: 306/306 Python tests passed, with 89.89% overall
+coverage. The five dashboard tests are included in that total. An offline
+JavaScript check exercised run selection, vacancy search, shortlist filtering
+and failed detail loads against saved evidence. GitHub Code checks and Pages
+deployment both succeeded for commit `0f0adbf`. The live page and latest detail
+file returned HTTP 200, showing 30 archived attempts and 65 fetched / 8 selected
+vacancies for 21 December. Browser appearance has not been visually verified.
