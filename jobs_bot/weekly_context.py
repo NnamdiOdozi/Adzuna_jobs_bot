@@ -15,10 +15,13 @@ import re
 import tomllib
 from pathlib import Path
 
+from jobs_bot.operational_logs import weekly_summary
 from jobs_bot.weekly_sample import choose_deep, extracts, group, margin, summarise
 
 _BUDGETS = (
     "max_initial_words",
+    "max_operations_words",
+    "max_total_words",
     "max_lessons_chars",
     "max_history_reviews",
     "max_history_chars",
@@ -322,6 +325,19 @@ def prepare_context(root, inventory, output):
     for policy in _POLICIES:
         sections.append(f"### {policy}\n" + _path(root, policy).read_text("utf-8"))
     sections.append("## Owner-approved lessons\n" + lessons)
+    operations_text = (
+        "## Operational errors and recovery\n"
+        "Review warnings even when the run eventually succeeded. Missing logs mean "
+        "unknown, not error-free. Steps still running were not recorded as finished.\n"
+        + weekly_summary(root, inventory)
+    )
+    operations_words = len(operations_text.split())
+    if operations_words > settings["max_operations_words"]:
+        raise ValueError(
+            f"Operational section needs {operations_words} words; "
+            f"max_operations_words is {settings['max_operations_words']}. "
+            "No operational errors omitted."
+        )
     missing = [] if inventory["complete"] else ["Inventory reports incomplete evidence"]
     cases, duplicates, unrecorded = _weekly_cases(
         root, inventory, missing, settings["review"]
@@ -403,12 +419,21 @@ def prepare_context(root, inventory, output):
     included = total
     text += "".join(entries)
     text += footer.replace(f"{total} digest", "0 digest")
+    vacancy_pack_words = len(text.split())
+    text += "\n\n" + operations_text + "\n"
+    if len(text.split()) > settings["max_total_words"]:
+        raise ValueError(
+            "Combined review pack exceeds max_total_words; nothing omitted"
+        )
     manifest = {
+        "operations_review_required": True,
         "settings": settings,
         "monday": inventory["monday"],
         "friday": inventory["friday"],
         "initial_characters": len(text),
         "initial_words": len(text.split()),
+        "vacancy_pack_words": vacancy_pack_words,
+        "operations_words": operations_words,
         "candidate_total": total,
         "candidate_included": included,
         "candidate_omitted": total - included,

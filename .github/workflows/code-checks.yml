@@ -16,6 +16,7 @@ on:
       - state/seen.json
       - state/delivery.json
       - archive/[0-9]*/manifest.json
+      - archive/[0-9]*/job-operations/operations.json
       - archive/[0-9]*/job-candidates/[0-9a-f]*.json
       - archive/[0-9]*/job-candidates/snapshot.json
       - archive/[0-9]*/job-ranking-receipts/ranking-[0-9a-f]*.json
@@ -87,6 +88,8 @@ jobs:
           node-version: '22'
       - name: Run mocked Python tests
         run: python -m unittest discover -s tests
+      - name: Run offline operational command integrations
+        run: python -m unittest discover -s tests -p operational_integration.py
       - name: Run mocked Cloudflare tests
         run: node --test cloudflare/worker.test.mjs
   agentic-definition:

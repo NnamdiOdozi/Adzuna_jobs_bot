@@ -1,5 +1,30 @@
 # Design choices
 
+## 2026-12-23 — Archive operational evidence without capturing email text
+
+The daily workflow wraps existing commands with a collector. A dedicated logger
+pipe carries only allowlisted metadata; stdout remains unchanged and cannot
+forge events from a vacancy description. The pure schema is separate from the
+collector so the archive can validate it without importing command-running code.
+The collector is the only operations.json writer; the archive preserves its
+validated original bytes and fingerprint. Failed/unfinished steps and recovered
+warnings remain available to the weekly review, including post-email history
+publication trouble. Evidence-write failure warns without blocking normal work.
+
+The weekly context has separate word allowances: 80,000 for the existing pack,
+5,000 for operations and 85,000 overall. Repeated warnings retain counts, phases
+and attempt numbers. Overflow is explicit and does not silently discard evidence.
+Publication requires a nonempty operational section; that proves presence, not
+correct interpretation. Missing historical logs remain unknown. Real GitHub
+upload/scheduled execution is not established by the offline checks.
+
+Unit tests respect the central coverage gate's subprocess prohibition. The same
+assertions run with real local processes in a separate offline integration suite
+that Code checks explicitly runs. No coverage threshold or audit safeguard was
+relaxed. Jev lint was used for advisory review and numeric evidence is in the
+central user-level log; its judgments are not proof of correctness.
+
+
 ## 2026-12-23 — Bound retries without repeating a whole search
 
 JSearch uses three attempts with two 300-second waits. Valid empty lists and

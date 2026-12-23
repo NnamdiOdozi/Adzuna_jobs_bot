@@ -3,6 +3,9 @@
 [context]
 min_quote_chars = 40
 max_initial_words = 80000
+# Operational evidence has its own allowance; it cannot displace vacancy entries.
+max_operations_words = 5000
+max_total_words = 85000
 max_lessons_chars = 6000
 max_history_reviews = 6
 max_history_chars = 6000

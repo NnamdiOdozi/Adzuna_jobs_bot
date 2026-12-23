@@ -138,6 +138,15 @@ excerpts are unapproved suggestions, not lessons or fresh evidence. Use the
 Python facts as given; do not recount them. Do not bulk-read inventory.json,
 archives, historical reports or descriptions, and do not use Git history.
 
+Read "Operational errors and recovery" in the bundle as well as the vacancy
+decisions. Discuss every recorded warning/error group, including failures that
+later recovered, failed/unfinished steps and discarded events. Missing historical
+logs mean unknown, never error-free. Cite the operations.json evidence paths.
+Report infrastructure outages as operational observations, not invented ranking
+patches. "Material findings: yes" still requires an allowed application patch;
+an operational observation alone may use "no" while clearly stating its impact
+and what the maintainer should investigate.
+
 ## Work in this order (turns are limited; save as you go)
 
 1. Write a light verdict for every LIGHT line to `artifacts/weekly/verdicts.json`.
@@ -217,6 +226,10 @@ given, copy it exactly and replace only the {placeholders}.
    Evidence: "{exact wording}". If acted on: {what would change}.
 
 ## Unassessed vacancies
+
+## Operational errors and recovery
+- {run/evidence path}: {what failed or was retried, whether it recovered, and what needs investigation}.
+- {which runs lack operational evidence, or "All available run logs were reviewed"}.
 
 ## Checks and observations
 Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdicts: {counts}.

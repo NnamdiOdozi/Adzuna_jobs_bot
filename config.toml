@@ -82,6 +82,12 @@ enabled = true
 directory = "artifacts/run-report"
 artifact_name = "job-run-report"
 
+[operations]
+directory = "artifacts/operations"
+artifact_name = "job-operations"
+max_events = 1000
+max_event_bytes = 4096
+
 [candidate]
 profile = "Master's in International Finance and Banking, completed at a UK university in 2025, with a mark of 82/100 and Dean's List recognition; bachelor's degree in Auditing (accounting-related); three years of total professional experience. Seeking graduate or junior accounting and general finance roles in London and the Home Counties first; other UK locations are possible where relocation is feasible, but rank below otherwise comparable local roles. Graduate risk, operational-risk, resilience and control programmes are also in scope. She does not hold a STEM degree and is not on a sandwich course or seeking a placement year as a current student. Relevant financial-services complaints/operations and graduate investment banking schemes offering training are eligible. Exclude legal occupations and mid-level/senior roles. Do not require prior derivatives or investment expertise where a graduate programme teaches it. Spoken languages are English and Vietnamese; she does not speak other languages, including French. Written/business-language proficiency is not established. She has no prior insurance, underwriting or Lloyd's-market experience. She has neither a British passport nor permanent UK work rights; current permission, expiry and sponsorship needs are unconfirmed. She has no Python or SQL skills. ERP/accounting-system and contact-centre experience, undergraduate degree classification, professional accreditation, UCAS-equivalent qualifications and exact graduation month are unknown. A high UK master's mark does not establish a particular undergraduate classification or UCAS equivalence."
 

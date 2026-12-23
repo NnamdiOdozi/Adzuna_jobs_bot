@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from jobs_bot.weekly_context import load_settings, prepare_context
 
@@ -20,6 +21,8 @@ class WeeklyContextTests(unittest.TestCase):
         self.settings = {
             "min_quote_chars": 10,
             "max_initial_words": 5000,
+            "max_operations_words": 500,
+            "max_total_words": 5500,
             "max_lessons_chars": 1000,
             "max_history_reviews": 2,
             "max_history_chars": 400,
@@ -176,10 +179,36 @@ class WeeklyContextTests(unittest.TestCase):
         self.add_run(
             "06-30-00", [self.job(str(i), "Long finance title " * 5) for i in range(30)]
         )
-        self.settings["max_initial_words"] = 200
+        full = prepare_context(self.root, self.inventory, self.output)
+        self.settings["max_initial_words"] = full["vacancy_pack_words"] - 1
         self.write_config()
         with self.assertRaisesRegex(ValueError, "complete vacancy digest.*required"):
             prepare_context(self.root, self.inventory, self.output)
+
+    def test_operational_words_have_separate_and_combined_limits(self):
+        """Operational growth cannot consume the vacancy allowance or vanish."""
+        self.add_run("06-30-00", [self.job("one")])
+        with patch(
+            "jobs_bot.weekly_context.weekly_summary", return_value="event " * 150
+        ):
+            full = prepare_context(self.root, self.inventory, self.output)
+            self.settings["max_initial_words"] = full["vacancy_pack_words"]
+            self.write_config()
+            self.assertEqual(
+                prepare_context(self.root, self.inventory, self.output)[
+                    "candidate_included"
+                ],
+                1,
+            )
+            self.settings["max_operations_words"] = full["operations_words"] - 1
+            self.write_config()
+            with self.assertRaisesRegex(ValueError, "Operational section needs"):
+                prepare_context(self.root, self.inventory, self.output)
+            self.settings["max_operations_words"] = full["operations_words"]
+            self.settings["max_total_words"] = full["initial_words"] - 1
+            self.write_config()
+            with self.assertRaisesRegex(ValueError, "Combined review pack"):
+                prepare_context(self.root, self.inventory, self.output)
 
     def test_archive_status_is_separate_from_reading_limits(self):
         """A valid archive remains complete when an older excerpt is shortened."""

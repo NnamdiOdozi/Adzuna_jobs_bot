@@ -8,6 +8,7 @@ actual code, configuration and prompt changes still require passing checks.
 
 import argparse
 import json
+import logging
 import os
 import re
 import subprocess
@@ -51,6 +52,9 @@ def _passed_run(request, timeout, wait_seconds, poll_seconds):
             )
         delay = min(poll_seconds, remaining)
         print(f"event=code_check state=unverified->waiting retry_in_seconds={delay:g}")
+        logging.info(
+            "event=code_check state=unverified->waiting retry_in_seconds=%g", delay
+        )
         time.sleep(delay)
 
 
@@ -155,10 +159,16 @@ def main():
             poll_seconds=args.poll_seconds,
         )
     except CodeCheckBlocked as error:
+        logging.error(
+            "event=code_check state=unverified->blocked reason=%s", error.reason
+        )
         print(f"event=code_check state=unverified->blocked reason={error.reason}")
         print(f"::error::{error}")
         return 1
     except Exception as error:
+        logging.error(
+            "event=code_check state=unverified->blocked type=%s", type(error).__name__
+        )
         print(f"event=code_check state=unverified->blocked type={type(error).__name__}")
         print(
             "::error::No search or email: code-check verification is unavailable. "
@@ -170,4 +180,7 @@ def main():
 
 
 if __name__ == "__main__":
+    from jobs_bot.operational_logs import install
+
+    install()
     raise SystemExit(main())

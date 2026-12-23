@@ -427,5 +427,8 @@ def main():
 
 
 if __name__ == "__main__":
+    from jobs_bot.operational_logs import install
+
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    install()
     raise SystemExit(main())

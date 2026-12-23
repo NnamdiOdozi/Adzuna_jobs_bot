@@ -14,6 +14,10 @@ acknowledgements are checked before publication. See the
 [weekly review guide](docs/RUN_TRAIL.md#weekly-quality-review) for limits,
 manual runs and the record of accepted decisions.
 
+Daily runs also archive safe operational events: retries, errors, recovery and
+command outcomes. The weekly report discusses these even when a run recovered.
+Operational evidence has a separate reading allowance so it cannot displace jobs.
+
 Intentional skips and failures have explicit run-page explanations. Independent
 acceptance receipts support recovery when an email was accepted but its history
 push failed. See [delivery controls and credential recovery](docs/DELIVERY_RELIABILITY.md)

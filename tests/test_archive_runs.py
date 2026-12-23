@@ -33,6 +33,18 @@ def zipped(files):
 class ArchiveTests(unittest.TestCase):
     """Keep source identity, ZIP safety and immutable archive contents together."""
 
+    def test_operational_artifact_is_validated_and_preserved(self):
+        """Only schema-safe operations JSON can enter the public archive."""
+        data = {"schema_version": 1, "events": [], "steps": [], "discarded_events": 0}
+        self.artifact["name"] = "job-operations"
+        self.payload = zipped([("operations.json", json.dumps(data))])
+        destination, _ = self.invoke()
+        self.assertTrue((destination / "job-operations/operations.json").exists())
+        self.assertTrue(archive_data_path("archive/123/job-operations/operations.json"))
+        data["raw_headers"] = "PRIVATE"
+        with self.assertRaisesRegex(ValueError, "Unsafe operational evidence"):
+            _members("job-operations", zipped([("operations.json", json.dumps(data))]))
+
     def setUp(self):
         """Create a temporary destination and a completed synthetic source run."""
         self.temporary = tempfile.TemporaryDirectory()

@@ -22,7 +22,10 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
+from jobs_bot.operational_schema import validate as validate_operational_log
+
 ARTIFACT_FILES = {
+    "job-operations": r"operations\.json",
     "job-candidates": r"(?:[0-9a-f]{32}|snapshot)\.json",
     "job-ranking-receipts": r"ranking-[0-9a-f]{32}\.json",
     "job-run-report": (
@@ -61,6 +64,7 @@ _SAFE_VALIDATION_REASONS = frozenset(
         "Non-finite JSON value",
         "Archive destination contains a symlink",
         "Archive evidence conflicts with existing data",
+        "Unsafe operational evidence",
     }
 )
 
@@ -155,7 +159,12 @@ def _members(name, content):
             data = archive.read(entry)
             text = data.decode("utf-8")
             if path.suffix == ".json":
-                json.loads(text, parse_constant=lambda _: _invalid_json())
+                decoded = json.loads(text, parse_constant=lambda _: _invalid_json())
+                if name == "job-operations":
+                    try:
+                        validate_operational_log(decoded)
+                    except (ValueError, TypeError, KeyError):
+                        raise ValueError("Unsafe operational evidence") from None
             files[entry.filename] = data
     if not files:
         raise ValueError("Artifact contains no evidence")

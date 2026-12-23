@@ -75,6 +75,9 @@ def daily_settings(config):
         values[f"checks_{name}"] = str(value)
     for name in ("receipt_directory", "artifact_name"):
         values[f"receipt_{name}"] = config["delivery_recovery"][name]
+    if "operations" in config:
+        values["operations_directory"] = config["operations"]["directory"]
+        values["operations_artifact_name"] = config["operations"]["artifact_name"]
     for value in values.values():
         # A newline would let a setting inject an extra GitHub step output.
         if not isinstance(value, str) or re.search(r"[\r\n]", value):

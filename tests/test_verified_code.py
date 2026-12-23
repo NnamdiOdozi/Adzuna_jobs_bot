@@ -58,6 +58,7 @@ class VerifiedCodeTests(unittest.TestCase):
             changed="state/seen.json\0archive/123/manifest.json\0"
             "archive/123/job-run-report/email.txt\0"
             "archive/123/ranking-comparison/comparison.md\0"
+            "archive/123/job-operations/operations.json\0"
         )
         for path in (
             "archive/123/run.py",

@@ -196,3 +196,58 @@ existing failure-alert job. Missing/expired artifacts and permission failures
 will usually still fail on retry; the retry is intended for temporary connection
 failures such as GitHub's observed ECONNRESET. Inference, tests and publication
 are not automatically repeated, avoiding duplicate paid reviews or pull requests.
+
+
+## Operational errors and retries
+
+Every new daily attempt uploads `job-operations/operations.json` after history
+persistence. The independent archive writer preserves it under the matching
+`archive/<London timestamp>/job-operations/` folder with its fingerprint. This
+includes failed test-gate, recovery, search/ranking and history-publication steps,
+even when search never started. An interrupted step remains marked running if
+its final result could not be saved.
+
+Only approved event names, reason/state codes, timestamps, numeric metadata and
+exit statuses are retained. A dedicated pipe from Python's logger separates
+these events from email or vacancy text printed to the console. Raw messages,
+exception bodies, URLs, environment displays, headers and command arguments are
+not archived. The archive independently validates the schema before publishing.
+The record is operational evidence, not a complete copy of the Actions log.
+
+The weekly bundle groups matching warnings/errors, retaining their phases,
+counts and attempt numbers, alongside recorded command outcomes and evidence
+links. Copilot must discuss the operational section even after successful
+recovery. A publication check requires a nonempty section, but cannot prove that
+the agent interpreted every event correctly. Older missing logs mean unknown;
+we do not reconstruct or claim error-free historical runs.
+
+`config.weekly-review.toml` allows 80,000 words for the existing vacancy pack,
+5,000 separate words for operational evidence and 85,000 overall. These are word
+budgets, not exact token counts or the model's full conversation size. Overflow
+stops the weekly preparation with an explanation; it never silently removes jobs
+or errors and does not affect the daily email. Full safe events remain archived.
+
+`config.toml` sets the output directory, artifact name, event count and line-byte
+limits under `[operations]`. Exceeding capture limits increments
+`discarded_events`; reviews must acknowledge the missing evidence. Logging/disk
+failures warn without suppressing normal work. A broken pipe, lost runner or
+cancelled upload can prevent full evidence preservation, so this cannot prove
+that every application/library message was captured.
+
+The collector is also usable locally, without GitHub YAML:
+
+```bash
+python3 -m jobs_bot.operational_logs search -- python3 -m jobs_bot
+```
+
+That example performs a real preview and can consume search/enrichment/model
+credits. The tests below are offline, with no job-provider calls or emails:
+
+```bash
+check-coverage
+python3 -m unittest discover -s tests -p operational_integration.py
+```
+
+The central coverage runner deliberately blocks subprocesses. Unit tests use a
+fake process boundary; the same assertions run against real local processes in
+the separate integration suite, explicitly included in GitHub Code checks.

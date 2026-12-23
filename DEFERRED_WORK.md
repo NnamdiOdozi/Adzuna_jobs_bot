@@ -1,5 +1,11 @@
 # Open work
 
+- 2026-12-23 — Source: requested temporary Cloudflare holiday schedules. Live:
+  daily trigger is Monday/Tuesday; Saturday trigger was already absent. Open:
+  restore Saturday cron on 2026-12-27 for the 2027-01-02 review, then restore
+  Monday–Friday daily cron on 2027-01-05. Restorations are manual, not scheduled.
+  Exact expressions and deployment scope are in cloudflare/README.md.
+
 - 2026-12-07 — Source: delivery reliability review. The 07:00 watchdog shares
   the Cloudflare Worker and configuration with the trigger. If no invocation
   runs, it cannot alert. Consider an independent expected-completion monitor;

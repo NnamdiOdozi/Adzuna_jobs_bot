@@ -430,8 +430,18 @@ def patch_paths(patch):
     return paths
 
 
-def check_outcome(review, patch):
+def check_outcome(review, patch, *, require_operations=False):
     """Require a declared finding status; material findings need a safe patch."""
+    if require_operations:
+        section = re.search(
+            r"^## Operational errors and recovery\s*\n(.*?)(?=^## |\Z)",
+            review,
+            re.MULTILINE | re.DOTALL,
+        )
+        if not section or not section[1].strip():
+            raise ValueError(
+                "Weekly report must discuss operational errors and recovery"
+            )
     found = re.findall(r"^Material findings: (yes|no)[ \t]*$", review, re.MULTILINE)
     if len(found) != 1:
         raise ValueError("Review must declare exactly one 'Material findings: yes|no'")
@@ -457,7 +467,14 @@ def main():
     if args.check_outcome:
         review, patch = args.check_outcome
         patch_text = patch.read_text(encoding="utf-8") if patch.exists() else ""
-        for path in check_outcome(review.read_text(encoding="utf-8"), patch_text):
+        manifest_path = review.parent / "context_manifest.json"
+        required = (
+            manifest_path.exists()
+            and _read_json(manifest_path).get("operations_review_required") is True
+        )
+        for path in check_outcome(
+            review.read_text(encoding="utf-8"), patch_text, require_operations=required
+        ):
             print(path)
         return
     root = Path.cwd()

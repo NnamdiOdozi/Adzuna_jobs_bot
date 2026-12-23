@@ -34,6 +34,7 @@ from jobs_bot.exa_contents import enrich_jobs
 from jobs_bot.jev_ranking import rank_jobs as rank_jev
 from jobs_bot.jsearch import fetch_jsearch
 from jobs_bot.model_ranking import RankingFailure, rank_jobs
+from jobs_bot.operational_logs import install as install_operational_log
 from jobs_bot.qwen_ranking import rank_jobs as rank_qwen
 from jobs_bot.run_reports import record_run, save_skipped
 from jobs_bot.screening import screen_jobs
@@ -431,6 +432,7 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO, format=f"%(asctime)s run={uuid4().hex} %(message)s"
     )
+    install_operational_log()
     try:
         _run()
     except Exception as error:

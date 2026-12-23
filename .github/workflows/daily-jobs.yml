@@ -39,7 +39,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: >-
-          python -m jobs_bot.verified_code --workflow code-checks.yml
+          python -m jobs_bot.operational_logs code_gate -- python -m jobs_bot.verified_code --workflow code-checks.yml
           --branch "$DEFAULT_BRANCH"
           --timeout "${{ steps.archive.outputs.checks_request_timeout_seconds }}"
           --wait-seconds "${{ steps.archive.outputs.checks_wait_seconds }}"
@@ -54,11 +54,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$RUN_MODE" = 'send-again-today' ]; then
-            python -m jobs_bot.delivery_history --recover --allow-unknown
+            python -m jobs_bot.operational_logs recovery -- python -m jobs_bot.delivery_history --recover --allow-unknown
           else
-            python -m jobs_bot.delivery_history --recover
+            python -m jobs_bot.operational_logs recovery -- python -m jobs_bot.delivery_history --recover
           fi
-          python -m jobs_bot.delivery_history --persist
+          python -m jobs_bot.operational_logs recovery_persist -- python -m jobs_bot.delivery_history --persist
       - name: Search and optionally send
         id: search
         env:
@@ -75,10 +75,10 @@ jobs:
           RUN_MODE: ${{ inputs.mode }}
         run: |
           case "$RUN_MODE" in
-            send-again-today) python -m jobs_bot --send --force-send ;;
-            send) python -m jobs_bot --send ;;
-            test) python -m jobs_bot --test-send ;;
-            preview) python -m jobs_bot ;;
+            send-again-today) python -m jobs_bot.operational_logs search -- python -m jobs_bot --send --force-send ;;
+            send) python -m jobs_bot.operational_logs search -- python -m jobs_bot --send ;;
+            test) python -m jobs_bot.operational_logs search -- python -m jobs_bot --test-send ;;
+            preview) python -m jobs_bot.operational_logs search -- python -m jobs_bot ;;
             *) exit 1 ;;
           esac
       - name: Preserve the submission receipt independently of history push
@@ -128,7 +128,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python -m jobs_bot.delivery_history --persist
+          python -m jobs_bot.operational_logs history_persist -- python -m jobs_bot.delivery_history --persist
+
+      - name: Preserve operational errors and recovered retries
+        if: ${{ always() && steps.archive.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.archive.outputs.operations_artifact_name }}
+          path: ${{ steps.archive.outputs.operations_directory }}/operations.json
+          retention-days: ${{ steps.archive.outputs.retention_days }}
+          if-no-files-found: warn
 
   notify-failure:
     needs: shortlist

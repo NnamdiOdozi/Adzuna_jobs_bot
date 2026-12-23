@@ -1,5 +1,18 @@
 # Daily jobs timer and completion check
 
+## Temporary holiday schedule — 23 December 2026
+
+The live `adzuna-jobs-timer` schedules were inspected and changed through Wrangler.
+The sole daily cron is now `0,30,45 5,6,7,8 * * MON,TUE`. The Saturday trigger
+was already absent. Disabled preview URLs were preserved. No Worker code,
+credentials, timing variables or other Workers were changed by this operation.
+
+These cron expressions do not have an expiry date. Restore `0 1,2 * * SAT` on
+27 December so weekly reviews resume on 2 January. Restore the daily expression
+to `0,30,45 5,6,7,8 * * MON-FRI` on 5 January, after the requested period through
+4 January. These restorations are not automatically scheduled. Planned holiday
+gaps should not be mistaken for provider failures in subsequent reviews.
+
 Cloudflare supplies the clock. GitHub searches Adzuna, sends the jobs email and
 saves its delivery record. The same Cloudflare Worker also checks completion
 and can notify the operator through Ntfy. No new Worker, email-alert service,

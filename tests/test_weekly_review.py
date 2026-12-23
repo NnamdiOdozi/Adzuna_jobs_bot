@@ -397,6 +397,17 @@ class PatchValidationTests(unittest.TestCase):
             check_outcome("Material findings: yes\n", patch), ["config.toml"]
         )
         self.assertEqual(check_outcome("Material findings: no\n", ""), [])
+        with self.assertRaisesRegex(ValueError, "must discuss operational"):
+            check_outcome("Material findings: no\n", "", require_operations=True)
+        self.assertEqual(
+            check_outcome(
+                "Material findings: no\n## Operational errors and recovery\n"
+                "Legacy logs were not recorded; errors remain unknown.\n",
+                "",
+                require_operations=True,
+            ),
+            [],
+        )
         for review, text in (
             ("Material findings: yes\n", ""),
             ("Material findings: no\n", patch),
