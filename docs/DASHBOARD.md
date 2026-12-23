@@ -68,3 +68,11 @@ and failed detail loads against saved evidence. GitHub Code checks and Pages
 deployment both succeeded for commit `0f0adbf`. The live page and latest detail
 file returned HTTP 200, showing 30 archived attempts and 65 fetched / 8 selected
 vacancies for 21 December. Browser appearance has not been visually verified.
+
+On 2026-12-23, two publications built and uploaded the site, but
+`deploy-pages@v4` reported zero artifacts while GitHub's REST API listed the
+uploaded `github-pages` artifact. A fresh retry reproduced the failure. Updating
+`upload-pages-artifact` and `deploy-pages` together to v5 resolved it in the next
+deployment (run 51340147192). The live site returned HTTP 200 and showed the
+three-year experience setting and 23 December evidence. This establishes that
+the updated pair published successfully, not the exact underlying GitHub cause.
