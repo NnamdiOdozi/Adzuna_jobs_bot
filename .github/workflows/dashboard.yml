@@ -34,8 +34,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build only the public dashboard files
         run: python -m jobs_bot.dashboard --repository "$GITHUB_REPOSITORY" --output "$RUNNER_TEMP/dashboard"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/dashboard
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
