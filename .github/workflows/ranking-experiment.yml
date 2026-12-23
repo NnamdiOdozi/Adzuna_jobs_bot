@@ -108,7 +108,7 @@ jobs:
             core.setOutput('run_id', run);
       - name: Download archived candidates
         if: ${{ !inputs.fresh_search && !inputs.example_data && steps.archive.outputs.directory == '' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ steps.settings.outputs.archive_name }}
           run-id: ${{ steps.archive.outputs.run_id }}
@@ -165,7 +165,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ranking-input
           path: artifacts/ranking
@@ -205,11 +205,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ranking-input
           path: artifacts/ranking
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         id: direct_artifact
         continue-on-error: true
         with:
@@ -235,7 +235,7 @@ jobs:
           PY
       - name: Download successful agent output as untrusted data
         if: ${{ inputs.include_agent && needs.agent.result == 'success' }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ranking-agent
           path: artifacts/ranking
