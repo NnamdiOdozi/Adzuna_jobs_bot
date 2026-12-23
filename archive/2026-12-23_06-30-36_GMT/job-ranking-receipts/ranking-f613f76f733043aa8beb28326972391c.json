@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "method": "jev",
+  "receipt": {
+    "model": "jev-1.14.0",
+    "calls": 0,
+    "attempted_calls": 0,
+    "assessments": [],
+    "token_usage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "input_hash": "dbe2f6d309f7b543c8e8c65cd0308221c159ca539260b37795e2c3ac24792e3d",
+    "truncation": [],
+    "salary_exclusions": [],
+    "elapsed_seconds": 3.915999997161634e-06,
+    "exclusions": []
+  }
+}
