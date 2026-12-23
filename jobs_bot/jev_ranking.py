@@ -301,6 +301,7 @@ def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
     ]
     acceptable.sort(
         key=lambda row: (
+            config["ranking"]["selected_labels"].index(row["suitability"]),
             -(
                 row["probabilities"]["strong_fit"]
                 + row["probabilities"]["possible_fit"]

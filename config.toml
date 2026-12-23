@@ -15,8 +15,8 @@ results_per_page = 400
 fallback_results_per_page = 100
 shortlist_size = 20
 # Maximum applicant experience to target when checking mandatory requirements.
-max_experience_years = 2
-# Exclude known annual GBP salaries above this upper bound, including estimates.
+max_experience_years = 3
+# Exclude annual GBP pay only when its known lower bound exceeds this cap; estimates count.
 max_salary_gbp = 50000
 timeout_seconds = 30
 # Required finance evidence in the title, using whole words/phrases.
@@ -83,7 +83,7 @@ directory = "artifacts/run-report"
 artifact_name = "job-run-report"
 
 [candidate]
-profile = "Recent master's graduate in Finance and Accounting, completed in 2025; zero to two years of professional experience; seeking graduate or junior accounting and general finance roles in London and the Home Counties. Relevant financial-services complaints/operations and graduate investment banking schemes offering training are eligible. Exclude legal occupations and mid-level/senior roles. Do not require prior derivatives or investment expertise where a graduate programme teaches it. Spoken languages are English and Vietnamese; she does not speak other languages, including French. Written/business-language proficiency is not established. She has no prior insurance, underwriting or Lloyd's-market experience. Professional accreditation, work authorization, current student status and exact graduation month are unknown."
+profile = "Master's in International Finance and Banking, completed at a UK university in 2025, with a mark of 82/100 and Dean's List recognition; bachelor's degree in Auditing (accounting-related); three years of total professional experience. Seeking graduate or junior accounting and general finance roles in London and the Home Counties first; other UK locations are possible where relocation is feasible, but rank below otherwise comparable local roles. Graduate risk, operational-risk, resilience and control programmes are also in scope. She does not hold a STEM degree and is not on a sandwich course or seeking a placement year as a current student. Relevant financial-services complaints/operations and graduate investment banking schemes offering training are eligible. Exclude legal occupations and mid-level/senior roles. Do not require prior derivatives or investment expertise where a graduate programme teaches it. Spoken languages are English and Vietnamese; she does not speak other languages, including French. Written/business-language proficiency is not established. She has no prior insurance, underwriting or Lloyd's-market experience. She has neither a British passport nor permanent UK work rights; current permission, expiry and sponsorship needs are unconfirmed. She has no Python or SQL skills. ERP/accounting-system and contact-centre experience, undergraduate degree classification, professional accreditation, UCAS-equivalent qualifications and exact graduation month are unknown. A high UK master's mark does not establish a particular undergraduate classification or UCAS equivalence."
 
 [ranking]
 # Daily switch: rules (no model), jev, or qwen. Agentic experiments are separate.
@@ -104,6 +104,7 @@ max_reason_chars = 1200
 max_evidence_chars = 2000
 temperature = 0
 allowed_labels = ["strong_fit", "possible_fit", "unlikely_fit", "insufficient_information"]
+# Accepted categories in preference order: strong matches precede possible ones.
 selected_labels = ["strong_fit", "possible_fit"]
 
 [jev]

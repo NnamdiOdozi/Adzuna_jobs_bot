@@ -9,18 +9,26 @@ from jobs_bot.services import _salary_line
 
 
 class ScreeningTests(unittest.TestCase):
-    """Keep unknown pay eligible while enforcing comparable upper salaries."""
+    """Keep unknown pay eligible and use a salary band's lower boundary."""
 
     def test_annual_cap_includes_estimates_and_overlapping_ranges(self):
-        """Retain the boundary and exclude upper amounts exceeding it."""
+        """Keep overlapping ranges; exclude only known lower bounds above cap."""
         jobs = [
             {"id": "boundary", "salary_max": 50000},
             {"id": "range", "salary_min": 45000, "salary_max": 55000},
-            {"id": "estimate", "salary_max": 51000, "salary_is_predicted": "1"},
+            {
+                "id": "estimate",
+                "salary_min": 51000,
+                "salary_max": 60000,
+                "salary_is_predicted": "1",
+            },
+            {"id": "upper-only", "salary_max": 65000},
             {"id": "missing"},
         ]
         result = screen_jobs(jobs, {"max_salary_gbp": 50000}, "adzuna")
-        self.assertEqual([j["id"] for j in result], ["boundary", "missing"])
+        self.assertEqual(
+            [j["id"] for j in result], ["boundary", "range", "upper-only", "missing"]
+        )
 
     def test_jsearch_requires_annual_gbp_and_numeric_pay(self):
         """Never compare dollars, day rates or missing units to annual pounds."""
@@ -31,6 +39,7 @@ class ScreeningTests(unittest.TestCase):
             {"id": "unknown"},
         ]
         for job in jobs:
+            job["salary_min"] = 60000
             job["salary_max"] = 60000
         result = screen_jobs(jobs, {"max_salary_gbp": 50000}, "jsearch")
         self.assertEqual([j["id"] for j in result], ["usd", "daily", "unknown"])
@@ -42,7 +51,7 @@ class ScreeningTests(unittest.TestCase):
         """Archive why each vacancy was screened out before any model call."""
         jobs = [
             {"id": "r", "title": "Graduate Recruitment Associate"},
-            {"id": "pay", "title": "Analyst", "salary_max": 60000},
+            {"id": "pay", "title": "Analyst", "salary_min": 60000, "salary_max": 60000},
             {"id": "kept", "title": "Analyst"},
         ]
         settings = {
@@ -60,6 +69,28 @@ class ScreeningTests(unittest.TestCase):
         self.assertEqual(exclusions[1]["limit_gbp"], 50000)
 
     @patch("jobs_bot.__main__.rank_jev")
+    def test_sales_ledger_phrase_is_not_a_sales_occupation(self, ranker):
+        """Preserve original accounting titles and still exclude actual selling."""
+        jobs = [
+            {
+                "id": "ledger",
+                "title": "Finance Sales Ledger and Credit Control Administrator",
+            },
+            {"id": "hyphen", "title": "Finance SALES-LEDGER Assistant"},
+            {"id": "sales", "title": "Finance Sales Launchpad"},
+            {"id": "both", "title": "Sales Ledger Clerk and Sales Executive"},
+        ]
+        original = dict(jobs[0])
+        kept = screen_jobs(
+            jobs,
+            {"exclude_role_title_keywords": ["finance sales", "sales executive"]},
+            "adzuna",
+        )
+        self.assertEqual([job["id"] for job in kept], ["ledger", "hyphen"])
+        self.assertEqual(kept[0], original)
+        ranker.assert_not_called()
+
+    @patch("jobs_bot.__main__.rank_jev")
     def test_selector_attaches_screen_exclusions_to_the_receipt(self, ranker):
         """The saved receipt carries removals so run_reports can archive them."""
         ranker.return_value = ([], {"calls": 0, "model": "test", "assessments": []})
@@ -68,7 +99,13 @@ class ScreeningTests(unittest.TestCase):
             "ranking": {"method": "jev", "model": "test"},
         }
         records = []
-        _select([{"id": "x", "salary_max": 60000}], set(), config, "adzuna", records)
+        _select(
+            [{"id": "x", "salary_min": 60000, "salary_max": 60000}],
+            set(),
+            config,
+            "adzuna",
+            records,
+        )
         self.assertEqual(
             [row["reason"] for row in records[0]["receipt"]["exclusions"]],
             ["above_salary_cap"],
@@ -86,7 +123,12 @@ class ScreeningTests(unittest.TestCase):
             "search": {"max_salary_gbp": 50000},
             "ranking": {"method": "jev", "model": "test"},
         }
-        _select([{"id": "expensive", "salary_max": 60000}], set(), config, "adzuna")
+        _select(
+            [{"id": "expensive", "salary_min": 60000, "salary_max": 60000}],
+            set(),
+            config,
+            "adzuna",
+        )
         self.assertEqual(ranker.call_args.args[0], [])
 
     def test_description_salary_figures_are_copied_not_estimated(self):

@@ -167,7 +167,13 @@ def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
         for row in receipt["assessments"]
         if row["suitability"] in settings["selected_labels"]
     ]
-    accepted.sort(key=lambda row: (-row["score"], row["id"]))
+    accepted.sort(
+        key=lambda row: (
+            settings["selected_labels"].index(row["suitability"]),
+            -row["score"],
+            row["id"],
+        )
+    )
     by_id = {job["id"]: job for job in candidates}
     receipt["elapsed_seconds"] = time.monotonic() - started
     return [

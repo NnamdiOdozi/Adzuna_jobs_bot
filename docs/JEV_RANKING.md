@@ -21,8 +21,10 @@ it to `"rules"` disables model assessment; `"qwen"` uses the compact Qwen client
    calls, elapsed time and description length. There is no automatic model retry
    or silent fallback to rules on inference failure.
 3. The anonymous candidate profile is under `[candidate]`. It now describes a
-   Finance and Accounting master's graduate with 0–2 years, includes relevant
-   complaints operations and graduate investment programmes with training, and
+   UK International Finance and Banking master's graduate (2025, 82/100 and
+   Dean's List), an Auditing bachelor's, and three years' experience. Python and
+   SQL skills are absent; ERP and contact-centre experience remain unknown.
+   It includes complaints operations, graduate risk and investment programmes, and
    excludes actual legal occupations and mid-level/senior work. The four outcome
    descriptions are editable in `prompts/jev_suitability.json`.
 4. Commit and push reviewed changes for GitHub to use them. A local edit alone
@@ -60,12 +62,20 @@ for the bounded standard-workflow client. The replay command also accepts `qwen`
 
 ## What selection and validation mean
 
-One question assesses each unseen, deduplicated advert. Up to twenty questions
-share one request; model outputs are categories and probabilities, not long
-generated explanations. Python retains strong/possible matches, sorts by their
-combined probability with strong-match probability as a tie-breaker, and takes
+Each unseen, deduplicated advert receives a suitability question and a separate
+salary question. The current batch is ten vacancies per request. Outputs are
+categories and probabilities, not long generated explanations. Python retains
+strong/possible matches, puts strong fits first, then sorts within each category
+by combined fit probability with strong-match probability as a tie-breaker, and takes
 up to the configured shortlist limit. It never fills spare places with rejected
 or insufficient-information jobs. The numbers are not interview probabilities.
+
+The salary cap uses the lower end of a known annual GBP band. £31k–£68k is
+eligible; £60k–£74k is excluded. Employer pay takes precedence over estimates.
+`crosses_cap` remains a recorded category but is not an exclusion. London and
+the Home Counties are preferred; suitable other UK locations can be possible
+fits with relocation. These are model-guided location decisions, not a verified
+geographical ordering: a misclassification can still rank a location incorrectly.
 
 Coverage, category and numeric checks establish a complete, structurally valid
 result. They do not establish applicant eligibility or probability calibration.

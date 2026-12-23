@@ -20,11 +20,11 @@ push failed. See [delivery controls and credential recovery](docs/DELIVERY_RELIA
 for the limits, Ntfy alerts and Gmail app-password replacement steps.
 
 JSearch is currently selected, with Adzuna fallback disabled. Its eight-page
-search is followed by Jev ranking. A £50,000 cap excludes known annual GBP salary
-figures above that amount, including estimates; missing pay or unknown units
+search is followed by Jev ranking. A £50,000 cap excludes annual GBP salaries
+whose known lower bound exceeds that amount, including estimates; missing pay or unknown units
 remain eligible, so this cannot guarantee that every selected job pays below the cap.
 In Jev mode a separate salary question also reads pay wording in the description.
-It excludes above-cap base pay and crossing ranges, while treating commission-only
+It permits ranges starting at or below the cap, while treating commission-only
 figures, fees and unstated base salaries as unknown. Decisions are saved in receipts;
 missing provider salary figures are not replaced with invented amounts.
 When a clear salary range is extracted from the description, emails label it
@@ -36,8 +36,8 @@ application does not separately scrape job boards or promise coverage of any
 particular recruitment website. Adzuna requires a finance category and finance
 title terms when rules are selected. JSearch rules can also use descriptions.
 Jev and Qwen instead assess the available advert text against the candidate
-profile and shared categories. The target is a Finance and Accounting master's
-graduate with 0–2 years' experience; graduate training and relevant complaints
+profile and shared categories. The target has a UK International Finance and Banking master's and an Auditing bachelor's
+degree, with three years' experience; graduate training and relevant complaints
 operations are eligible, while legal occupations and mid-level/senior work are
 excluded. This screens for plausible matches, not verified eligibility.
 See [switching sources](docs/JSEARCH.md) and [model selection](docs/JEV_RANKING.md).
@@ -178,7 +178,7 @@ in `[search]`:
 | Setting | Effect |
 |---|---|
 | `category` | Restrict the request and returned jobs to `accounting-finance-jobs`. Missing or different categories are excluded. |
-| `max_experience_years` | Set the experience limit used to assess explicit mandatory applicant requirements. The default is 2 years. Zero and fractional values are supported. |
+| `max_experience_years` | Set the experience limit used to assess explicit mandatory applicant requirements. The current limit is 3 years. Zero and fractional values are supported. |
 | `title_keywords` | Require at least one whole finance word/phrase in the title. |
 | `exclude_title_keywords` | Reject whole words/phrases such as senior, manager, director, VP and controller, plus recruiter titles. |
 | `preferred_title_keywords` | Prefer graduate, junior, trainee, entry-level and assistant titles within each experience group. |
@@ -198,13 +198,13 @@ and the first matching senior/recruiter title term, plus experience exclusions.
 
 Both providers use the same experience checks. These read the title and any
 available description. A recognized mandatory minimum above `max_experience_years`
-causes exclusion, even if the title says junior. Examples include `Requires 3+
+causes exclusion, even if the title says junior. Examples include `Requires 4+
 years experience` and `The successful candidate must have 5 years experience`.
-The default limit is two years. Changing this limit does not change the existing
+The configured limit is three years, matching the owner-confirmed experience. Changing this limit does not change the existing
 finance relevance or senior-title filters.
 
 Decimal values are compared as written. With the default limit, `1.5 years
-experience required` remains eligible; `2.5 years experience required` does not.
+experience required` remains eligible; `3.5 years experience required` does not.
 Ranges use their lower endpoint. This keeps `1–3 years` and `2+ years` eligible.
 A compatible mandatory requirement improves rank. So does an unconditional
 statement such as `no experience required`.

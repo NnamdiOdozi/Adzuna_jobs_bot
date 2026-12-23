@@ -259,12 +259,39 @@ class JevRankingTests(unittest.TestCase):
 
         opener.return_value.open.side_effect = salary_response
         selected, receipt = rank_jobs(self.jobs, set(), self.config, api_key="fake")
-        self.assertEqual({j["id"] for j in selected}, {"1", "3"})
-        self.assertEqual(receipt["salary_exclusions"], ["0", "2"])
+        self.assertEqual({j["id"] for j in selected}, {"1", "2", "3"})
+        self.assertEqual(receipt["salary_exclusions"], ["0"])
         self.assertEqual(
             [a["salary_category"] for a in receipt["assessments"]], statuses
         )
         self.assertEqual(opener.return_value.open.call_count, 1)
+
+    @patch("jobs_bot.jev_ranking.build_opener")
+    def test_strong_matches_precede_possible_matches_with_higher_combined_probability(
+        self, opener
+    ):
+        """Preserve configured category preference before comparing probabilities."""
+
+        def respond(request, **kwargs):
+            result = json.loads(self.response(request).getvalue())
+            result["answers"]["job_0"]["probabilities"] = {
+                "strong_fit": 0.4,
+                "possible_fit": 0.25,
+                "unlikely_fit": 0.2,
+                "insufficient_information": 0.15,
+            }
+            result["answers"]["job_1"]["choice"] = "possible_fit"
+            result["answers"]["job_1"]["probabilities"] = {
+                "strong_fit": 0.05,
+                "possible_fit": 0.9,
+                "unlikely_fit": 0.03,
+                "insufficient_information": 0.02,
+            }
+            return io.StringIO(json.dumps(result))
+
+        opener.return_value.open.side_effect = respond
+        selected, _ = rank_jobs(self.jobs[:2], set(), self.config, api_key="fake")
+        self.assertEqual([row["id"] for row in selected], ["one", "two"])
 
     @patch("jobs_bot.jev_ranking.build_opener")
     def test_missing_salary_answer_fails_instead_of_bypassing_cap(self, opener):
@@ -295,6 +322,4 @@ class JevRankingTests(unittest.TestCase):
                 json.loads(records[0].read_text())["receipt"],
                 {**receipt, "exclusions": []},
             )
-        model.assert_called_once_with(
-            self.jobs, set(), self.config, exclusions=[]
-        )
+        model.assert_called_once_with(self.jobs, set(), self.config, exclusions=[])

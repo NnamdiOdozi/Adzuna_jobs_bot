@@ -17,7 +17,7 @@ from jobs_bot.shortlist import _matching_terms
 
 
 def screen_jobs(jobs, settings, provider, exclusions=None):
-    """Exclude exact unwanted occupations and above-cap annual GBP pay.
+    """Exclude unwanted occupations and annual GBP lower bounds above the cap.
 
     The occupation list is separate from rules-only seniority heuristics, so
     Jev receives the agreed exclusions without losing junior credit collection.
@@ -29,7 +29,12 @@ def screen_jobs(jobs, settings, provider, exclusions=None):
     if terms:
         retained = []
         for job in jobs:
-            matches = _matching_terms(job.get("title", ""), terms)
+            # Sales Ledger is accounts work. Remove only this phrase from the
+            # temporary matching text, while retaining other sales exclusions.
+            title = re.sub(
+                r"\bsales[\s-]+ledger\b", " ", job.get("title", ""), flags=re.I
+            )
+            matches = _matching_terms(title, terms)
             if matches:
                 logging.info(
                     "event=role_screen state=fetched->excluded reason=role_title "
@@ -67,7 +72,11 @@ def screen_jobs(jobs, settings, provider, exclusions=None):
             "YEARLY",
             "ANNUALLY",
         }
-        excluded = comparable and values and max(values) > limit
+        lower = job.get("salary_min")
+        lower_known = type(lower) in (int, float) and math.isfinite(lower) and lower > 0
+        # A wide band is eligible if its lower end fits. An upper bound alone
+        # cannot establish that every available salary exceeds the cap.
+        excluded = comparable and lower_known and lower > limit
         logging.info(
             "event=salary_screen state=fetched->%s job_id=%s limit_gbp=%s "
             "currency=%s period=%s reason=%s",
@@ -79,6 +88,8 @@ def screen_jobs(jobs, settings, provider, exclusions=None):
             "above_cap"
             if excluded
             else "within_cap"
+            if comparable and values and min(values) <= limit
+            else "lower_salary_bound_unknown"
             if comparable and values
             else "pay_not_comparable",
         )

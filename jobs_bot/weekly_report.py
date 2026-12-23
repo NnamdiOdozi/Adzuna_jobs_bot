@@ -31,6 +31,31 @@ def _counts(mapping):
     return ", ".join(f"{name} {count}" for name, count in mapping.items()) or "none"
 
 
+def _audited_verdicts(directory):
+    """Join Copilot's judgement to the daily facts in the original reading index.
+
+    Missing historical facts stay null; in particular they must not become a
+    false claim that Jev rejected a vacancy or that it was absent from an email.
+    """
+    index = _load(directory / "context_index.json", {})
+    cases = index.get("cases", {})
+    verdicts = _load(directory / "verdicts.json", {})
+    for reference, verdict in verdicts.items():
+        case = cases.get(reference, {})
+        verdict["title"] = case.get("title")
+        verdict["daily_decision"] = {
+            "suitability": case.get("suitability"),
+            "selected_for_email": case.get("selected"),
+            "salary_category": case.get("salary_category"),
+            "suitability_margin": case.get("margin"),
+            "not_assessed_because": case.get("not_assessed_because"),
+        }
+        verdict["deep_review_reason"] = index.get("investigation", {}).get(reference)
+        verdict["evidence_path"] = case.get("path")
+        verdict["job_id"] = case.get("id")
+    return verdicts
+
+
 def review_context(directory, guide):
     """Return the Python-written header and the data kept beside the report."""
     context = json.loads((directory / "context_manifest.json").read_text())
@@ -73,7 +98,7 @@ def review_context(directory, guide):
         "retrieval": usage,
         "web_retrieval": web,
         "verdict_coverage": tiers,
-        "verdicts": _load(directory / "verdicts.json", {}),
+        "verdicts": _audited_verdicts(directory),
         "reading": _load(directory / "context_ack.json", {}),
     }
     return "\n".join(lines), kept

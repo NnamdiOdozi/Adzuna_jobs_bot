@@ -46,3 +46,9 @@ occupation mismatches such as finance-lawyer, recruitment or investment-bank PA
 roles. Treat location or internship eligibility as uncertain when the supplied
 information is inadequate. Do not claim that the model has verified hiring
 eligibility, contacted an employer or submitted an application.
+
+Graduate risk, resilience and control programmes are in scope alongside finance
+and accounting. London and the Home Counties are preferred; other UK locations
+can be possible fits if relocation is feasible. Prefer otherwise comparable local
+roles. Judge required skills against the supplied profile; do not invent Python,
+SQL or equivalent skills. A UK master's mark does not prove UCAS equivalence.

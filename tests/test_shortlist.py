@@ -22,10 +22,28 @@ class ShortlistTests(unittest.TestCase):
     """Exercise configured career-level rules before the shortlist limit."""
 
     def setUp(self):
-        """Use the same editable search preferences as normal bot runs."""
+        """Keep a fixed boundary for parsing tests as the personal profile changes."""
         with Path("config.toml").open("rb") as stream:
             self.config = tomllib.load(stream)["search"]
         self.config["provider"] = "adzuna"
+        self.config["max_experience_years"] = 2
+
+    def test_three_year_limit_keeps_three_and_excludes_four_year_minimum(self):
+        """The owner's revised experience changes eligibility at the boundary."""
+        self.config["max_experience_years"] = 3
+        jobs = [
+            {
+                **_job("three", "Finance Analyst"),
+                "description": "Requires 3 years experience.",
+            },
+            {
+                **_job("four", "Finance Analyst"),
+                "description": "Requires 4 years experience.",
+            },
+        ]
+        self.assertEqual(
+            [job["id"] for job in select_jobs(jobs, set(), self.config)], ["three"]
+        )
 
     def test_clearly_senior_titles_from_november_shortlist_are_excluded(self):
         """Reject all seven clear senior titles from the reported email."""

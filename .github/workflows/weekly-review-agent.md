@@ -168,6 +168,12 @@ languages, specialist qualifications, salary, misleading descriptions, location
 and duplicates. Absent information is not proof of eligibility or
 ineligibility. Nonselection is not rejection: caps and earlier emails explain it.
 
+The question is your investigation question, not Jev's question and not necessarily
+a request to the owner. State the daily suitability, salary treatment and whether
+the job entered the prepared email beside your verdict. When comparing listings,
+distinguish the same advertised role from identical text or merely similar roles.
+Different employers are not evidence of inconsistent treatment of one vacancy.
+
 ## Fresh webpage lookups
 
 Use the `investigate-advert` tool only when saved text leaves a concrete question
@@ -207,7 +213,7 @@ given, copy it exactly and replace only the {placeholders}.
 - Outcome: Material findings {yes|no}, because {reason}.
 
 ## Recommendations
-1. **{Decision for you|Watch example to add|Check next week|Code or policy change}:** {C refs} "{title}". {question or proposed action}
+1. **{Decision for you|Watch example to add|Unresolved evidence|Code or policy change}:** {C refs} "{title}". {question or proposed action}
    Evidence: "{exact wording}". If acted on: {what would change}.
 
 ## Unassessed vacancies
@@ -230,8 +236,12 @@ Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdic
 - **Recommendations:** always include, at most eight, most useful first.
   Decision for you = a question only the owner can answer, such as whether a
   town is in the target area. Watch example to add = a real case worth
-  monitoring. Check next week = an advert or pattern to read in full next time,
-  including every light `possible_mistake` not read now. Code or policy change =
+  monitoring, not an accepted expected decision or an automatic future task.
+  Read light `possible_mistake` adverts now using the remaining follow-up budget.
+  If it is exhausted, use Unresolved evidence and name the exact saved source.
+  Each weekly run covers a new week: do not promise to revisit a C-reference
+  unless the case is persisted and explicitly included in that later review.
+  Code or policy change =
   only for a demonstrated mistake. Write "No recommendations this week" only if
   there are none. Before proposing any change, read the original adverts of
   the protected examples it could affect (pass their P references to the
