@@ -8,14 +8,20 @@ database, package installation or public web endpoint is required.
 | London time, Monday–Friday | Action |
 |---|---|
 | 06:30 | Request the normal GitHub workflow, with bounded retries. |
-| 06:45 | Read today's delivery record. If missing, request one recovery run. |
-| 07:00 | Check again. If missing or unreadable, publish an Ntfy alert. |
+| 06:45 | If delivery is missing, check today's workflow runs. Recover only when none is active and the status is readable. |
+| 07:00 | Check again. If delivery is unconfirmed, explain whether work is still running, finished without a delivery record, never started, or could not be checked. |
 
 These are separate scheduled invocations, not a process waiting for 30 minutes.
 An unreadable record means unknown, not proof of failed delivery. The 06:45
 check does not dispatch recovery on unknown evidence. At 07:00 it still tries
 Ntfy even if GitHub is unreachable. If today's date is present, checks finish
 quietly. Preview and sender-only test modes disable recovery and alerts.
+
+The run-status check uses the existing token's Actions read permission. If that
+permission is absent, recovery is skipped rather than risking another paid search;
+the 07:00 alert explains that status could not be checked. A busy day with more than
+100 listed runs is also treated as unknown. The existing morning schedules stay
+unchanged. A 06:45 active-run skip does not create another later recovery slot.
 
 ## Deploy the update in your existing Cloudflare Worker
 

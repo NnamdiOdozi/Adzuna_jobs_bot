@@ -14,6 +14,7 @@ individual vacancies are logged and excluded; an entirely unusable batch fails.
 import json
 import logging
 import time
+from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -77,7 +78,14 @@ def fetch_jsearch(config, key):
                 request, timeout=config["timeout_seconds"]
             ) as response:
                 payload = json.load(response)
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as error:
+        except (
+            HTTPError,
+            URLError,
+            TimeoutError,
+            ConnectionError,
+            HTTPException,
+            json.JSONDecodeError,
+        ) as error:
             status = error.code if isinstance(error, HTTPError) else None
             retryable = status is None or 500 <= status <= 599
             if isinstance(error, HTTPError):

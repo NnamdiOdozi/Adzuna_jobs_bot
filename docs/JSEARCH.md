@@ -23,7 +23,7 @@ Both sources are merged and the ranker applies shared history/duplicate checks.
 Above 25, a nonempty surviving shortlist does not call JSearch. Set provider to
 jsearch for direct JSearch use instead. A successful empty top-up is not fetched
 again if no jobs survive. An unsuccessful top-up uses the existing explicit
-JSearch-failure notice, not a misleading no-matches message; no jobs are marked
+owner-only JSearch-failure notice, not a misleading no-matches message; no jobs are marked
 sent by that notice. Separate source snapshots and a final combined snapshot
 preserve replay of the pool actually assessed.
 JSearch is tried at most once per run, never cycling back to Adzuna. Add its
@@ -61,15 +61,16 @@ credits. Previews, sender-only tests, manual reruns and recovery searches share
 that allowance. No remaining-credit meter is implemented; check your account.
 
 The JSearch timeout is 60 seconds. Temporary errors and valid empty lists share
-at most five retries, two minutes apart: six total attempts, never separate
+two retries, five minutes apart: three total attempts, never separate
 retry loops. A nonempty result stops retries immediately. Authentication and
 quota errors stop without retrying. Empty responses can consume credits, so
 the retry budget also bounds repeated searches. If every attempt is empty, the
 email says the provider returned zero vacancies rather than blaming filtering.
+Interrupted downloads and connection resets also use this shared budget.
 Malformed response shapes remain failures. Logs distinguish empty, waiting and
 exhausted states. No smaller-page retry or Adzuna fallback is added.
 
-Verified on 2026-12-23 with mocked responses: recovery after an empty list,
+Originally verified on 2026-12-23 with mocked responses: recovery after an empty list,
 six-empty exhaustion, alternating empty/server failures sharing one budget,
 and immediate stopping on authentication/quota errors. All 316 Python tests
 passed with 89.97% coverage. No live search, model call, email or history write

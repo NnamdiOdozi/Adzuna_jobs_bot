@@ -67,5 +67,10 @@ before ranking, skips sent/duplicate vacancies and known salary exclusions,
 and retains original extracts and retrieval status in the run evidence.
 This build was checked offline; the earlier three-URL live trial is the live
 evidence, not a test of every future advert. Missing credentials or service
-failures visibly fall back to provider descriptions. No automatic retries are
-used here because extraction is optional and retrying can incur extra cost.
+failures visibly fall back to provider descriptions. Since 2026-12-23, daily
+enrichment retries temporary request failures after 10 and 30 seconds, configured
+by `exa.retry_delays_seconds`. One request carries all eligible unique URLs, up
+to `exa.max_pages`; retrying repeats that batch and may incur extra cost. Invalid
+credentials and malformed responses are not retried. After exhaustion, the daily
+run continues with the original descriptions. Weekly lookups keep their existing
+single-attempt behaviour and 20-advert investigation budget.

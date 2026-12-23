@@ -1,5 +1,32 @@
 # Design choices
 
+## 2026-12-23 — Bound retries without repeating a whole search
+
+JSearch uses three attempts with two 300-second waits. Valid empty lists and
+temporary request/download failures share that budget. All-empty exhaustion sends
+one honest empty-results email and records the day as delivered. Search failures
+send a technical notice only to the sender after attempts finish, leave delivery
+history unchanged and still fail visibly in Actions.
+
+Daily Exa calls retry after 10 and 30 seconds, then use original descriptions.
+Jev retries only the failed batch after 10 and 30 seconds, preserving earlier
+decisions and enriched adverts in memory. Every Jev attempt, including existing
+context-limit splits, consumes the shared ten-call and 600-second limits. Invalid
+credentials and invalid classification outputs are not transient failures.
+
+The Worker retains 06:45 recovery and 07:00 alerts. Before recovery, it checks
+today's daily workflow runs on the configured branch. Active/queued runs prevent
+another dispatch. Unreadable or incomplete run listings mean unknown, not absence.
+The alert distinguishes unfinished work from no run or a finished run without a
+delivery record. Deploying this requires updating the pasted Cloudflare Worker;
+committing Python alone does not deploy it. No timing variables need changing.
+
+These checks do not establish provider availability, billing rules, inbox delivery
+or exactly-once email delivery. After a completely failed run, later recovery can
+still repeat paid search/enrichment; cross-run resumption is outside this change.
+A 06:45 skipped recovery has no additional retry slot if that active run later
+fails. New behaviour is verified offline, without paid calls or email delivery.
+
 ## 2026-11-16 — Explicit daily Qwen and small Adzuna result top-up
 
 The user selected Jev for the next normal delivery and requested Qwen as another
@@ -47,7 +74,7 @@ The daily selector is the sole writer of ranking receipts. They use a directory
 separate from candidate snapshots so archive replay cannot mistake assessment
 JSON for a vacancy batch. Model errors remain failures, preserve valid completed
 batches and leave delivery history unchanged. Automatic inference retries were
-not added; the existing completion watchdog exposes absent deliveries. Valid JSON
+not originally added; see the 2026-12-23 hardening update at the top. Valid JSON
 and complete probability distributions do not prove correct interpretation.
 The evidence and limitations are in `reports/finance_model_faceoff_2026-11-16.md`.
 
@@ -187,18 +214,16 @@ The user clarified that a JSearch failure must itself produce an email, rather
 than leave recipients waiting or imply a successful zero-results search.
 JSearch fetch/configuration/response exceptions are caught only around the
 JSearch call. Raw exceptions, response bodies and credential-bearing URLs are
-never included in the message. Normal send uses the usual recipients and a
+never included in the message. Since 2026-12-23, normal send uses only the sender and a
 clear JSearch API failed subject/body. Preview prints without sending; sender-
 only test sends only to the sender and leaves normal history unchanged.
 
-After Gmail accepts a normal failure notice, the existing daily email date is
-saved and seen-job keys are left untouched. The search then raises a safe error
-so Actions reports failure; the existing persist step still commits the email
-date. The watchdog confirms an accepted email and stays quiet. This deliberately
-uses the day's email allowance, preventing automatic repeated failure notices;
-a later same-day search needs force_send. If Gmail rejects the notice, no date
-is saved and normal recovery/Ntfy remains available. If the history push fails,
-duplicate notices remain possible, as with ordinary delivery.
+The original implementation consumed the day's email allowance after a failure
+notice. This was superseded: accepted failure notices leave both delivery dates
+and seen-job keys unchanged, and the search raises a safe error so Actions reports
+failure. Recovery can therefore try again; technical notices from separate failed
+runs can repeat to the owner, but are no longer sent to the candidate. A successful
+empty-results bulletin still records the date and ends automatic sending that day.
 
 Offline tests cover failure preview, sender-only and normal notices, accepted
 date persistence, unchanged seen history, safe message text, and failed Gmail

@@ -62,6 +62,31 @@ async function deliveryStatus(env, context) {
   }
 }
 
+// Check the existing workflow before recovery pays for another search. Unknown
+// run status must not be treated as permission to dispatch a duplicate.
+async function workflowStatus(env, context) {
+  try {
+    const query = new URLSearchParams({ branch: env.GITHUB_REF, per_page: "100",
+      created: `>=${context.date}` });
+    const response = await request(env,
+      `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${env.GITHUB_WORKFLOW}/runs?${query}`,
+      { method: "GET", headers: githubHeaders(env) },
+      context, "workflow_read", "GitHub workflow read");
+    const data = await response.json();
+    const states = ["completed", "queued", "in_progress", "requested", "waiting", "pending"];
+    if (!Array.isArray(data.workflow_runs) || !Number.isInteger(data.total_count) ||
+        data.workflow_runs.some((run) => !states.includes(run.status) ||
+          typeof run.created_at !== "string")) return "unknown";
+    if (data.workflow_runs.some((run) => run.status !== "completed")) return "running";
+    // A full page cannot establish that older active runs are absent.
+    if (data.total_count > data.workflow_runs.length) return "unknown";
+    return data.workflow_runs.some((run) => run.created_at.slice(0, 10) === context.date)
+      ? "finished_without_delivery" : "not_started";
+  } catch {
+    return "unknown";
+  }
+}
+
 async function notify(env, context, status) {
   const server = new URL(env.NTFY_URL);
   if (server.protocol !== "https:" || server.username || server.password ||
@@ -71,9 +96,15 @@ async function notify(env, context, status) {
   const weekly = status === "weekly_dispatch_failed";
   const message = weekly
     ? `Adzuna jobs bot ${context.date}: unable to confirm weekly review dispatch after retries. Check Cloudflare logs and GitHub Actions before retrying; a request may have reached GitHub.`
+    : status === "running"
+    ? `Adzuna jobs bot ${context.date}: today's workflow is still running or queued. No email submission is confirmed yet; no duplicate search was started. Check GitHub Actions.`
+    : status === "not_started"
+    ? `Adzuna jobs bot ${context.date}: no workflow run was found today and no email submission is confirmed. Check Cloudflare dispatch logs and GitHub Actions.`
+    : status === "finished_without_delivery"
+    ? `Adzuna jobs bot ${context.date}: the workflow finished but today's email-submission record is missing. Check GitHub Actions for a failure or skipped run before sending again.`
     : status === "missing"
     ? `Adzuna jobs bot ${context.date}: today's email-submission record is missing. Check GitHub Actions; this does not prove inbox delivery failed.`
-    : `Adzuna jobs bot ${context.date}: unable to confirm today's email submission because GitHub history could not be checked. The email may or may not have been sent. Check GitHub Actions.`;
+    : `Adzuna jobs bot ${context.date}: unable to confirm today's email submission because GitHub delivery history or workflow status could not be checked. The email may or may not have been sent. Check GitHub Actions.`;
   await request(env, `${server.href.replace(/\/$/, "")}/${encodeURIComponent(env.NTFY_TOPIC)}`,
     { method: "POST", body: message, headers: {
       Title: weekly ? "Adzuna jobs bot: weekly dispatch unconfirmed" : "Adzuna jobs bot: delivery unconfirmed", Priority: "high", Tags: "warning",
@@ -127,8 +158,17 @@ export default {
       const status = await deliveryStatus(env, context);
       log(context, { event: "delivery_check", state: status });
       if (status === "confirmed") return;
-      if (alert) return notify(env, context, status);
-      if (status === "unknown") return;
+      if (status === "unknown") {
+        if (alert) return notify(env, context, status);
+        return;
+      }
+      const workflow = await workflowStatus(env, context);
+      log(context, { event: "workflow_check", state: workflow });
+      if (alert) return notify(env, context, workflow);
+      if (["running", "unknown"].includes(workflow)) {
+        log(context, { event: "recovery_skipped", reason: workflow });
+        return;
+      }
     }
     await request(env,
       `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${env.GITHUB_WORKFLOW}/dispatches`,

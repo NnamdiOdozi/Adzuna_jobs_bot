@@ -133,8 +133,27 @@ test("watchdog checks delivery before independent recovery and alerts", async (t
   const cases = [
     { name: "confirmed delivery prevents recovery", time: "06:45", history: ["2026-10-26"], actions: ["history"] },
     { name: "confirmed delivery prevents alert", time: "07:00", history: ["2026-10-26"], actions: ["history"] },
-    { name: "missing delivery triggers recovery", time: "06:45", history: ["2026-10-23"], actions: ["history", "dispatch"] },
-    { name: "missing delivery triggers alert", time: "07:00", history: [], actions: ["history", "alert"], message: /missing/i },
+    { name: "missing delivery triggers recovery", time: "06:45", history: ["2026-10-23"], actions: ["history", "runs", "dispatch"] },
+    { name: "missing delivery triggers alert", time: "07:00", history: [], actions: ["history", "runs", "alert"], message: /no workflow run/i },
+    ...["queued", "in_progress", "waiting", "pending", "requested"].map((status) => ({
+      name: `${status} prevents duplicate search`, time: "06:45", history: [],
+      runs: [{ status, created_at: "2026-10-26T06:30:00Z" }], actions: ["history", "runs"],
+    })),
+    { name: "running alert explains unfinished work", time: "07:00", history: [],
+      runs: [{ status: "in_progress", created_at: "2026-10-26T06:30:00Z" }],
+      actions: ["history", "runs", "alert"], message: /still running or queued/i },
+    { name: "completed without delivery allows recovery", time: "06:45", history: [],
+      runs: [{ status: "completed", created_at: "2026-10-26T06:30:00Z" }],
+      actions: ["history", "runs", "dispatch"] },
+    { name: "completed without delivery explains alert", time: "07:00", history: [],
+      runs: [{ status: "completed", created_at: "2026-10-26T06:30:00Z" }],
+      actions: ["history", "runs", "alert"], message: /finished.*record is missing/i },
+    { name: "unreadable run status prevents recovery", time: "06:45", history: [],
+      runStatuses: [403], actions: ["history", "runs"] },
+    { name: "invalid run listing prevents recovery", time: "06:45", history: [],
+      runs: [{ status: "unexpected" }], actions: ["history", "runs"] },
+    { name: "incomplete run listing prevents recovery", time: "06:45", history: [],
+      total: 101, actions: ["history", "runs"] },
     { name: "GitHub exhausted retries still alerts", time: "07:00", statuses: [500, 500, 500], actions: ["history", "history", "history", "alert"], message: /unable.*confirm|cannot.*confirm|unconfirmed/i },
     { name: "forbidden history is unknown", time: "07:00", statuses: [403], actions: ["history", "alert"], message: /unable.*confirm|cannot.*confirm|unconfirmed/i },
     { name: "invalid JSON is unknown", time: "07:00", malformed: true, actions: ["history", "alert"], message: /unable.*confirm|cannot.*confirm|unconfirmed/i },
@@ -144,26 +163,34 @@ test("watchdog checks delivery before independent recovery and alerts", async (t
     { name: "unreachable history does not trigger recovery", time: "06:45", statuses: ["network", "network", "network"], actions: ["history", "history", "history"] },
     { name: "Saturday recovery skips", date: "2026-10-24", time: "06:45", actions: [] },
     { name: "Sunday alert skips", date: "2026-10-25", time: "07:00", actions: [] },
-    { name: "summer recovery uses London time", date: "2026-07-20", time: "05:45", history: [], actions: ["history", "dispatch"] },
+    { name: "summer recovery uses London time", date: "2026-07-20", time: "05:45", history: [], actions: ["history", "runs", "dispatch"] },
     { name: "summer alert uses London date", date: "2026-07-20", time: "06:00", history: ["2026-07-20"], actions: ["history"] },
     ...["preview", "test"].flatMap((mode) => ["06:45", "07:00"].map((time) => ({ name: `${mode} skips ${time}`, mode, time, actions: [] }))),
-    { name: "recovery dispatch retries", time: "06:45", history: [], dispatch: [502, 204], actions: ["history", "dispatch", "dispatch"] },
-    { name: "notification retries then visibly fails safely", time: "07:00", history: [], alert: ["network", 503, 503], actions: ["history", "alert", "alert", "alert"], error: true },
+    { name: "recovery dispatch retries", time: "06:45", history: [], dispatch: [502, 204], actions: ["history", "runs", "dispatch", "dispatch"] },
+    { name: "notification retries then visibly fails safely", time: "07:00", history: [], alert: ["network", 503, 503], actions: ["history", "runs", "alert", "alert", "alert"], error: true },
   ];
   for (const scenario of cases) {
     await t.test(scenario.name, async (subtest) => {
       const actions = [], timeouts = [], waits = [], logs = [], notifications = [];
-      const counters = { history: 0, dispatch: 0, alert: 0 };
+      const counters = { history: 0, dispatch: 0, alert: 0, runs: 0 };
       subtest.mock.method(console, "log", (line) => logs.push(line));
       subtest.mock.method(globalThis, "setTimeout", (callback, delay) => { waits.push(delay); callback(); return 0; });
       subtest.mock.method(AbortSignal, "timeout", (delay) => { timeouts.push(delay); return new AbortController().signal; });
       subtest.mock.method(globalThis, "fetch", async (url, request) => {
-        const action = url.includes("/contents/") ? "history" : url.includes("ntfy.example") ? "alert" : "dispatch";
+        const action = url.includes("/runs?") ? "runs" : url.includes("/contents/") ? "history" : url.includes("ntfy.example") ? "alert" : "dispatch";
         actions.push(action);
         assert.ok(request.signal instanceof AbortSignal);
         const index = counters[action]++;
-        const status = (action === "history" ? scenario.statuses : scenario[action])?.[index] ?? 200;
-        if (action === "history") {
+        const status = (action === "history" ? scenario.statuses : action === "runs" ? scenario.runStatuses : scenario[action])?.[index] ?? 200;
+        if (action === "runs") {
+          const query = new URL(url).searchParams;
+          assert.equal(query.get("branch"), "main");
+          assert.equal(query.get("created"), `>=${scenario.date ?? "2026-10-26"}`);
+          return { ok: status === 200, status, json: async () => ({
+            total_count: scenario.total ?? scenario.runs?.length ?? 0,
+            workflow_runs: scenario.runs ?? [],
+          }) };
+        } else if (action === "history") {
           assert.equal(url, "https://api.github.com/repos/example/jobs/contents/state/delivery.json?ref=main");
           assert.equal(request.method ?? "GET", "GET");
           assert.equal(new Headers(request.headers).get("Accept"), "application/vnd.github.raw+json");

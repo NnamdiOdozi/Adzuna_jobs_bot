@@ -3,7 +3,8 @@
 Provider snapshots retain the original extracts. Returned records keep those
 extracts alongside the longer text used by Jev and saved in the run report.
 The shared ``fetch_contents`` request also serves targeted weekly checks.
-One bounded contents request is made per daily selection batch; failures leave the
+One contents request carries the batch, with bounded temporary-failure retries;
+failures leave the
 original descriptions usable so extraction cannot prevent the morning email.
 """
 
@@ -12,6 +13,8 @@ import logging
 import os
 import time
 from datetime import UTC, datetime
+from http.client import HTTPException
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -19,7 +22,7 @@ from jobs_bot.screening import screen_jobs
 from jobs_bot.shortlist import job_keys
 
 
-def fetch_contents(urls, timeout, *, max_characters=None):
+def fetch_contents(urls, timeout, *, max_characters=None, retry_delays=()):
     """Retrieve advert text through the shared daily and weekly Exa boundary.
 
     Parameters
@@ -30,6 +33,8 @@ def fetch_contents(urls, timeout, *, max_characters=None):
         Maximum seconds to wait for Exa's response.
     max_characters : int or None
         Optional per-page text limit; daily calls retain their existing setting.
+    retry_delays : sequence of int
+        Waits between transient failures; weekly lookups default to no retry.
 
     Returns
     -------
@@ -53,8 +58,36 @@ def fetch_contents(urls, timeout, *, max_characters=None):
         },
         method="POST",
     )
-    with urlopen(request, timeout=timeout) as response:
-        return json.load(response)
+    if len(retry_delays) > 5 or any(
+        type(delay) is not int or delay <= 0 for delay in retry_delays
+    ):
+        raise ValueError("Exa allows at most five positive integer retry delays")
+    for attempt in range(len(retry_delays) + 1):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return json.load(response)
+        except (
+            HTTPError,
+            URLError,
+            TimeoutError,
+            ConnectionError,
+            HTTPException,
+        ) as error:
+            status = error.code if isinstance(error, HTTPError) else None
+            retryable = status is None or 500 <= status <= 599
+            if isinstance(error, HTTPError):
+                error.close()
+            if not retryable or attempt == len(retry_delays):
+                raise
+            logging.warning(
+                "event=exa state=failed->waiting attempt=%d delay_seconds=%d "
+                "http_status=%s error_type=%s",
+                attempt + 1,
+                retry_delays[attempt],
+                status,
+                type(error).__name__,
+            )
+            time.sleep(retry_delays[attempt])
 
 
 def enrich_jobs(jobs, seen, config):
@@ -95,7 +128,11 @@ def enrich_jobs(jobs, seen, config):
             job["original_description"] = job.get("description", "")
             job["exa_status"] = "unavailable"
     try:
-        payload = fetch_contents(list(targets), settings["timeout_seconds"])
+        payload = fetch_contents(
+            list(targets),
+            settings["timeout_seconds"],
+            retry_delays=settings.get("retry_delays_seconds", []),
+        )
         fetched_at = datetime.now(UTC).isoformat()
         for result in payload.get("results", []):
             url, text = result.get("url"), result.get("text")

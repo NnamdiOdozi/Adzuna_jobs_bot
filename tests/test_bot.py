@@ -306,7 +306,7 @@ class BotTests(unittest.TestCase):
                 self.assertFalse(self.delivery.exists())
         self.assertEqual(len(messages), 2)
         self.assertEqual(messages[0]["To"], "sender@example.com")
-        self.assertIn("user@example.com", messages[1]["To"])
+        self.assertEqual(messages[1]["To"], "sender@example.com")
         for message in messages:
             self.assertIn("JSearch API failed", message["Subject"])
             self.assertNotIn("No matching jobs found today", message.get_content())

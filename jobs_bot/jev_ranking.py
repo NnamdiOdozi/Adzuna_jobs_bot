@@ -20,8 +20,9 @@ import os
 import re
 import time
 from datetime import datetime
+from http.client import HTTPException
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
 from zoneinfo import ZoneInfo
 
@@ -84,13 +85,20 @@ def _choice(answer, labels):
 
 
 def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
-    """Assess each unseen advert once; return selected jobs and probabilities."""
+    """Assess unseen adverts in bounded batches, retrying temporary failures."""
     settings = config["jev"]
     if settings["base_url"] != "https://api.typesafe.ai/v1/systemone":
         raise ValueError("Jev requires its intended HTTPS endpoint")
     for name in ("batch_size", "timeout_seconds"):
         if type(settings[name]) is not int or settings[name] <= 0:
             raise ValueError("Jev limits must be positive integers")
+    delays = settings.get("retry_delays_seconds", [])
+    if (
+        not isinstance(delays, list)
+        or len(delays) > 5
+        or any(type(delay) is not int or delay <= 0 for delay in delays)
+    ):
+        raise ValueError("Jev allows at most five positive integer retry delays")
     policy = json.loads(Path(settings["policy_path"]).read_text())
     labels = set(config["ranking"]["allowed_labels"])
     if set(policy["criteria"]) != labels:
@@ -137,6 +145,7 @@ def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
         "truncation": [job["id"] for job in candidates if job["description_truncated"]],
     }
     started = time.monotonic()
+    retries = {}
     pending = [
         candidates[start : start + settings["batch_size"]]
         for start in range(0, len(candidates), settings["batch_size"])
@@ -275,6 +284,39 @@ def rank_jobs(jobs, seen, config, *, api_key=None, exclusions=None):
                     len(batch) - middle,
                 )
                 continue
+            # Preserve earlier assessments and enriched adverts. Only transient
+            # failures repeat this batch, within the same paid-call/time limits.
+            retryable = (
+                500 <= details["http_status"] <= 599
+                if details["http_status"] is not None
+                else isinstance(
+                    error, (URLError, TimeoutError, ConnectionError, HTTPException)
+                )
+            )
+            batch_key = tuple(job["id"] for job in batch)
+            used = retries.get(batch_key, 0)
+            if retryable and used < len(delays):
+                delay = delays[used]
+                remaining = config["ranking"]["max_elapsed_seconds"] - (
+                    time.monotonic() - started
+                )
+                if (
+                    receipt["attempted_calls"] < config["ranking"]["max_calls"]
+                    and remaining > delay
+                ):
+                    retries[batch_key] = used + 1
+                    pending.insert(0, batch)
+                    logging.warning(
+                        "event=jev_request state=failed->waiting batch=%d "
+                        "retry=%d delay_seconds=%d http_status=%s reason=%s",
+                        batch_number,
+                        used + 1,
+                        delay,
+                        details["http_status"],
+                        details["reason"],
+                    )
+                    time.sleep(delay)
+                    continue
             failure = RankingFailure(
                 "jev_request_failed",
                 batch=batch_number,

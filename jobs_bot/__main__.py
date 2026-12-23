@@ -347,6 +347,10 @@ def _run():
     }[provider]
     config["email"]["search_failed"] = search_error is not None
     config["email"]["fetched_count"] = len(jobs)
+    if search_error is not None:
+        # Search retries have finished. Technical notices go only to the owner;
+        # no delivery date is consumed, so a later recovery remains possible.
+        recipients = [config["email"]["sender"]]
     logging.info(
         "event=shortlist fetched=%d selected=%d history_keys=%d mode=%s",
         len(jobs),

@@ -163,14 +163,16 @@ class JevRankingTests(unittest.TestCase):
     @patch("jobs_bot.jev_ranking.build_opener")
     def test_http_failure_stops_without_retry_or_secret_text(self, opener):
         """Keep service failures visible without echoing sensitive error text."""
-        opener.return_value.open.side_effect = HTTPError(
-            "https://example.com", 429, "PRIVATE", {}, None
-        )
-        with self.assertRaises(RankingFailure) as raised:
-            rank_jobs(self.jobs, set(), self.config, api_key="fake")
-        self.assertEqual(opener.return_value.open.call_count, 1)
-        self.assertEqual(raised.exception.diagnostics["http_status"], 429)
-        self.assertNotIn("PRIVATE", str(raised.exception))
+        for status in (401, 429):
+            opener.return_value.open.reset_mock()
+            opener.return_value.open.side_effect = HTTPError(
+                "https://example.com", status, "PRIVATE", {}, None
+            )
+            with self.assertRaises(RankingFailure) as raised:
+                rank_jobs(self.jobs, set(), self.config, api_key="fake")
+            self.assertEqual(opener.return_value.open.call_count, 1)
+            self.assertEqual(raised.exception.diagnostics["http_status"], status)
+            self.assertNotIn("PRIVATE", str(raised.exception))
 
     @patch("jobs_bot.jev_ranking.build_opener")
     def test_missing_answer_cannot_be_a_successful_ranking(self, opener):
@@ -203,6 +205,7 @@ class JevRankingTests(unittest.TestCase):
     def test_later_failure_keeps_earlier_validated_batch(self, opener):
         """Retain already paid assessments while rejecting an incomplete run."""
         self.config["jev"]["batch_size"] = 2
+        self.config["jev"]["retry_delays_seconds"] = []
         calls = 0
 
         def fail_second(request, **kwargs):
@@ -218,6 +221,44 @@ class JevRankingTests(unittest.TestCase):
         self.assertEqual(raised.exception.receipt["calls"], 1)
         self.assertEqual(len(raised.exception.receipt["assessments"]), 2)
         self.assertEqual(opener.return_value.open.call_count, 2)
+
+    @patch("jobs_bot.jev_ranking.time.sleep")
+    @patch("jobs_bot.jev_ranking.build_opener")
+    def test_temporary_failure_retries_only_failed_batch(self, opener, sleep):
+        """A recovered batch preserves paid results and never repeats earlier jobs."""
+        self.config["jev"]["batch_size"] = 2
+        attempts = []
+
+        def respond(request, **kwargs):
+            attempts.append(request.data)
+            if len(attempts) == 2:
+                raise HTTPError("https://example.com", 503, "PRIVATE", {}, None)
+            if len(attempts) == 3:
+                raise TimeoutError("PRIVATE")
+            return self.response(request)
+
+        opener.return_value.open.side_effect = respond
+        selected, receipt = rank_jobs(self.jobs, set(), self.config, api_key="fake")
+        self.assertEqual(len(selected), 3)
+        self.assertEqual(receipt["attempted_calls"], 4)
+        self.assertEqual(receipt["calls"], 2)
+        self.assertEqual(attempts[1:], [attempts[1]] * 3)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [10, 30])
+
+    @patch("jobs_bot.jev_ranking.time.sleep")
+    @patch("jobs_bot.jev_ranking.build_opener")
+    def test_transient_retries_stop_at_attempt_or_time_budget(self, opener, sleep):
+        """No infinite retry or wait beyond the remaining ranking deadline."""
+        opener.return_value.open.side_effect = TimeoutError("PRIVATE")
+        for limit, elapsed, expected in ((10, 600, 3), (1, 600, 1), (10, 1, 1)):
+            with self.subTest(limit=limit, elapsed=elapsed):
+                opener.return_value.open.reset_mock()
+                self.config["ranking"].update(
+                    max_calls=limit, max_elapsed_seconds=elapsed
+                )
+                with self.assertRaises(RankingFailure):
+                    rank_jobs(self.jobs, set(), self.config, api_key="fake")
+                self.assertEqual(opener.return_value.open.call_count, expected)
 
     @patch("jobs_bot.jev_ranking.build_opener")
     def test_budget_and_endpoint_checks_precede_any_request(self, opener):

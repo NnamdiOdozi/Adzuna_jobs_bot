@@ -4,6 +4,7 @@ import io
 import json
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from jobs_bot.exa_contents import enrich_jobs
 from jobs_bot.shortlist import job_keys
@@ -51,6 +52,62 @@ class ExaTests(unittest.TestCase):
         with patch("jobs_bot.exa_contents.urlopen") as request:
             self.assertEqual(enrich_jobs([job], (), self.config), [job])
         request.assert_not_called()
+
+    def test_daily_exa_retries_then_enriches_or_falls_back(self):
+        """Repeat the URL batch after temporary failures, then stop or fall back."""
+        self.config["exa"]["retry_delays_seconds"] = [10, 30]
+        for recover in (True, False):
+            with (
+                self.subTest(recover=recover),
+                patch.dict("os.environ", {"EXA_API_KEY": "offline-placeholder"}),
+                patch("jobs_bot.exa_contents.urlopen") as request,
+                patch("jobs_bot.exa_contents.time.sleep") as sleep,
+            ):
+                response = io.BytesIO(
+                    json.dumps(
+                        {
+                            "results": [
+                                {
+                                    "url": "https://example.com/job",
+                                    "text": "Longer description",
+                                }
+                            ]
+                        }
+                    ).encode()
+                )
+                request.side_effect = [
+                    HTTPError("https://example.com", 503, "PRIVATE", {}, None),
+                    ConnectionResetError(),
+                    response if recover else TimeoutError(),
+                ]
+                result = enrich_jobs([vacancy()], (), self.config)
+                self.assertEqual(request.call_count, 3)
+                self.assertEqual([c.args[0] for c in sleep.call_args_list], [10, 30])
+                self.assertEqual(
+                    result[0]["exa_status"], "enriched" if recover else "unavailable"
+                )
+
+    def test_authentication_rejection_does_not_retry(self):
+        """A rejected key must fall back immediately instead of repeating calls."""
+        self.config["exa"]["retry_delays_seconds"] = [10, 30]
+        with (
+            patch.dict("os.environ", {"EXA_API_KEY": "offline-placeholder"}),
+            patch(
+                "jobs_bot.exa_contents.urlopen",
+                side_effect=HTTPError(
+                    "https://example.com",
+                    401,
+                    "PRIVATE",
+                    {},
+                    None,
+                ),
+            ) as request,
+            patch("jobs_bot.exa_contents.time.sleep") as sleep,
+        ):
+            result = enrich_jobs([vacancy()], (), self.config)
+        self.assertEqual(request.call_count, 1)
+        sleep.assert_not_called()
+        self.assertEqual(result[0]["exa_status"], "unavailable")
 
     def test_disabled_and_seen_do_not_request(self):
         """Verify the documented extraction boundary offline."""

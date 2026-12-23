@@ -3,6 +3,7 @@
 import io
 import json
 import unittest
+from http.client import IncompleteRead
 from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
@@ -245,6 +246,26 @@ class JSearchTests(unittest.TestCase):
                 fetch_jsearch(self.config, "synthetic")
         self.assertEqual(opener.return_value.open.call_count, 3)
         self.assertEqual(sleep.call_count, 2)
+
+    def test_interrupted_download_retries_with_five_minute_spacing(self):
+        """Body-read failures and resets consume the same three-attempt budget."""
+        class InterruptedBody(io.BytesIO):
+            def read(self, *args):
+                raise IncompleteRead(b"partial")
+
+        self.config["retry_delays_seconds"] = [300, 300]
+        with (
+            patch("jobs_bot.jsearch.build_opener") as opener,
+            patch("jobs_bot.jsearch.time.sleep") as sleep,
+        ):
+            opener.return_value.open.side_effect = [
+                InterruptedBody(), ConnectionResetError(),
+                io.StringIO(json.dumps({"data": {"jobs": [self.job]}})),
+            ]
+            jobs = fetch_jsearch(self.config, "synthetic")
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(opener.return_value.open.call_count, 3)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [300, 300])
 
     def test_incomplete_vacancy_does_not_discard_valid_jobs_or_retry(self):
         """A single missing field must not prevent the remaining jobs reaching Jev."""
