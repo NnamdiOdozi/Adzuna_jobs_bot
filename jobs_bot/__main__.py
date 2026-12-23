@@ -346,6 +346,7 @@ def _run():
         "combined": "Adzuna + JSearch",
     }[provider]
     config["email"]["search_failed"] = search_error is not None
+    config["email"]["fetched_count"] = len(jobs)
     logging.info(
         "event=shortlist fetched=%d selected=%d history_keys=%d mode=%s",
         len(jobs),

@@ -138,6 +138,86 @@ class JSearchTests(unittest.TestCase):
         self.assertEqual(opener.return_value.open.call_count, 6)
         self.assertEqual(sleep.call_count, 5)
 
+    def test_empty_response_retries_then_returns_vacancies(self):
+        """A valid empty list can recover without making an extra success call."""
+        self.config["retry_delays_seconds"] = [120] * 5
+        with (
+            patch("jobs_bot.jsearch.build_opener") as opener,
+            patch("jobs_bot.jsearch.time.sleep") as sleep,
+        ):
+            opener.return_value.open.side_effect = [
+                io.StringIO(json.dumps({"data": {"jobs": []}})),
+                io.StringIO(json.dumps({"data": {"jobs": [self.job]}})),
+            ]
+            rows = fetch_jsearch(self.config, "synthetic")
+        self.assertEqual([row["id"] for row in rows], ["jsearch:abc"])
+        self.assertEqual(opener.return_value.open.call_count, 2)
+        sleep.assert_called_once_with(120)
+
+    def test_six_empty_responses_stop_with_a_visible_exhaustion_record(self):
+        """An empty-search retry budget ends in a genuine empty result."""
+        self.config["retry_delays_seconds"] = [120] * 5
+        with (
+            patch("jobs_bot.jsearch.build_opener") as opener,
+            patch("jobs_bot.jsearch.time.sleep") as sleep,
+            self.assertLogs(level="INFO") as logs,
+        ):
+            opener.return_value.open.side_effect = [
+                io.StringIO(json.dumps({"data": {"jobs": []}})) for _ in range(6)
+            ]
+            self.assertEqual(fetch_jsearch(self.config, "synthetic"), [])
+        self.assertEqual(opener.return_value.open.call_count, 6)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [120] * 5)
+        self.assertIn("empty->waiting delay_seconds=120", " ".join(logs.output))
+        self.assertIn("empty->exhausted attempts=6", " ".join(logs.output))
+
+    def test_empty_and_http_failure_share_the_same_attempt_budget(self):
+        """Alternating server failures and empty lists must not reset retries."""
+        self.config["retry_delays_seconds"] = [120, 120]
+        with (
+            patch("jobs_bot.jsearch.build_opener") as opener,
+            patch("jobs_bot.jsearch.time.sleep") as sleep,
+        ):
+            opener.return_value.open.side_effect = [
+                io.StringIO(json.dumps({"data": {"jobs": []}})),
+                HTTPError(self.config["base_url"], 503, "unavailable", {}, None),
+                io.StringIO(json.dumps({"data": {"jobs": []}})),
+            ]
+            self.assertEqual(fetch_jsearch(self.config, "synthetic"), [])
+        self.assertEqual(opener.return_value.open.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_authentication_and_quota_errors_stop_after_an_initial_empty(self):
+        """A previous empty result must not make an HTTP 4xx retryable."""
+        self.config["retry_delays_seconds"] = [120] * 5
+        for status in (401, 403, 429):
+            with (
+                self.subTest(status=status),
+                patch("jobs_bot.jsearch.build_opener") as opener,
+                patch("jobs_bot.jsearch.time.sleep") as sleep,
+            ):
+                opener.return_value.open.side_effect = [
+                    io.StringIO(json.dumps({"data": {"jobs": []}})),
+                    HTTPError(self.config["base_url"], status, "stop", {}, None),
+                ]
+                with self.assertRaises(HTTPError):
+                    fetch_jsearch(self.config, "synthetic")
+                self.assertEqual(opener.return_value.open.call_count, 2)
+                sleep.assert_called_once_with(120)
+
+    def test_invalid_shape_does_not_use_the_empty_result_retry_path(self):
+        """A malformed successful response remains a visible failure."""
+        self.config["retry_delays_seconds"] = [120] * 5
+        with (
+            patch("jobs_bot.jsearch.build_opener") as opener,
+            patch("jobs_bot.jsearch.time.sleep") as sleep,
+        ):
+            opener.return_value.open.return_value = io.StringIO('{"data": {}}')
+            with self.assertRaises(ValueError):
+                fetch_jsearch(self.config, "synthetic")
+        opener.return_value.open.assert_called_once()
+        sleep.assert_not_called()
+
     def test_authentication_failure_does_not_retry(self):
         """Avoid repeating requests which need credential or subscription changes."""
         self.config["retry_delays_seconds"] = [120, 120]

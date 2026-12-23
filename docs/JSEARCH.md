@@ -60,9 +60,23 @@ advertised 200-credit monthly free limit, 23 weekday searches can consume 184
 credits. Previews, sender-only tests, manual reruns and recovery searches share
 that allowance. No remaining-credit meter is implemented; check your account.
 
-The JSearch timeout is 60 seconds. There are no automatic JSearch request
-retries, smaller-page retries or fallback back to Adzuna: these could repeat a
-paid batch. Adzuna's HTTP error or empty-shortlist fallback uses the configured
+The JSearch timeout is 60 seconds. Temporary errors and valid empty lists share
+at most five retries, two minutes apart: six total attempts, never separate
+retry loops. A nonempty result stops retries immediately. Authentication and
+quota errors stop without retrying. Empty responses can consume credits, so
+the retry budget also bounds repeated searches. If every attempt is empty, the
+email says the provider returned zero vacancies rather than blaming filtering.
+Malformed response shapes remain failures. Logs distinguish empty, waiting and
+exhausted states. No smaller-page retry or Adzuna fallback is added.
+
+Verified on 2026-12-23 with mocked responses: recovery after an empty list,
+six-empty exhaustion, alternating empty/server failures sharing one budget,
+and immediate stopping on authentication/quota errors. All 316 Python tests
+passed with 89.97% coverage. No live search, model call, email or history write
+was used to test this change. The 35-minute daily workflow timeout is unchanged;
+the new condition shares the existing retry ceiling rather than adding waits.
+
+Adzuna's HTTP error or empty-shortlist fallback uses the configured
 JSearch batch. Logs identify the source transition and HTTP status or reason
 without response bodies or credentials. If JSearch fails, normal send emails
 a distinct 'JSearch API failed' notice instead of claiming no matching jobs.

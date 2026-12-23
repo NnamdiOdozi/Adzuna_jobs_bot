@@ -2,8 +2,8 @@
 
 The daily coordinator calls this provider when JSearch is selected directly,
 when Adzuna needs backup, or when a small Adzuna batch needs supplementation.
-One successful request asks for the configured pages. Temporary failures can
-retry after configured delays; every attempt may affect provider credits.
+One successful request asks for the configured pages. Temporary failures and
+valid empty lists share the configured retry budget; attempts may cost credits.
 
 Provider fields are normalized here so snapshots, ranking methods and the email
 builder can reuse the same records. This module does not select suitable jobs,
@@ -26,7 +26,7 @@ class _NoRedirect(HTTPRedirectHandler):
 
 
 def fetch_jsearch(config, key):
-    """Fetch pages with bounded retries for temporary transport/server failures.
+    """Retry temporary failures or valid empty lists within one shared budget.
 
     Parameters
     ----------
@@ -77,7 +77,6 @@ def fetch_jsearch(config, key):
                 request, timeout=config["timeout_seconds"]
             ) as response:
                 payload = json.load(response)
-            break
         except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as error:
             status = error.code if isinstance(error, HTTPError) else None
             retryable = status is None or 500 <= status <= 599
@@ -93,16 +92,39 @@ def fetch_jsearch(config, key):
             )
             if not retryable or attempt == len(delays):
                 raise
-            logging.info(
-                "event=jsearch_request state=failed->waiting delay_seconds=%d",
-                delays[attempt],
+            retry_state = "failed"
+        else:
+            if not isinstance(payload, dict) or not isinstance(
+                payload.get("data"), dict
+            ):
+                raise ValueError("JSearch returned an invalid response")
+            rows = payload["data"].get("jobs")
+            if not isinstance(rows, list):
+                raise ValueError("JSearch jobs must be a list")
+            if rows:
+                break
+            logging.warning(
+                "event=jsearch_request state=requested->empty attempt=%d pages=%d",
+                attempt + 1,
+                config["num_pages"],
             )
-            time.sleep(delays[attempt])
-    if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
-        raise ValueError("JSearch returned an invalid response")
-    rows = payload["data"].get("jobs")
-    if not isinstance(rows, list):
-        raise ValueError("JSearch jobs must be a list")
+            if attempt == len(delays):
+                logging.warning(
+                    "event=jsearch_request state=empty->exhausted attempts=%d "
+                    "message='JSearch returned zero vacancies "
+                    "after configured search attempts'",
+                    attempt + 1,
+                )
+                break
+            retry_state = "empty"
+        # Empty results do not start another loop: HTTP errors and empties use
+        # the same attempts and waits, so alternating responses stay bounded.
+        logging.info(
+            "event=jsearch_request state=%s->waiting delay_seconds=%d",
+            retry_state,
+            delays[attempt],
+        )
+        time.sleep(delays[attempt])
     jobs = []
     rejected = 0
     for index, row in enumerate(rows, 1):

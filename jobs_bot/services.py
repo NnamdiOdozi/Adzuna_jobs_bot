@@ -165,9 +165,12 @@ def build_message(jobs, config, recipients, date):
     message["Subject"] = f"{subject} — {date} ({len(jobs)} new)"
     lines = [f"Previously unseen London-area finance jobs, sourced from {source}.", ""]
     if not jobs:
-        lines.append(
-            "No matching jobs found today. No new vacancies passed the filters."
+        detail = (
+            f"{source} returned zero vacancies, so none were available to assess."
+            if config.get("fetched_count") == 0
+            else "No new vacancies passed the filters."
         )
+        lines.append(f"No matching jobs found today. {detail}")
     for index, job in enumerate(jobs, 1):
         lines.extend(
             [

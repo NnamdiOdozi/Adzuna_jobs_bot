@@ -51,7 +51,7 @@ num_pages = 8
 date_posted = "week"
 # Kilometres: includes a broad catchment around London, not county boundaries.
 radius = 50
-# One initial attempt plus at most five retries, two minutes apart.
+# Temporary failures and empty lists share five retries, two minutes apart.
 timeout_seconds = 60
 retry_delays_seconds = [120, 120, 120, 120, 120]
 

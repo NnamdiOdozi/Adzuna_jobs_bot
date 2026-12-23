@@ -271,6 +271,8 @@ class BotTests(unittest.TestCase):
         deliver.assert_called_once()
         message = deliver.call_args.args[0]
         self.assertIn("No matching jobs found today", message.get_content())
+        self.assertIn("JSearch returned zero vacancies", message.get_content())
+        self.assertNotIn("passed the filters", message.get_content())
         self.assertIn("JSearch", message["Subject"])
         self.assertEqual(json.loads(self.history.read_text()), [])
         self.assertEqual(json.loads(self.delivery.read_text()), ["2026-10-26"])
