@@ -90,4 +90,10 @@ without uploading again. Each deployment has a four-minute limit within a
 neither succeeds. The second attempt repeats the full deployment action, so
 it may repeat deployment creation if the first attempt failed after creation.
 The static dashboard can safely be published again; daily delivery is separate.
-Live verification results are recorded below when available.
+Verification: commit `f46996e` passed all 332 offline Python tests at 88.98%
+coverage, plus four publication-outcome checks. GitHub Code checks passed.
+Dashboard run 51543789761 published successfully on both attempt 1 and a deliberate
+rerun (attempt 2). The rerun used `github-pages-51543789761-2` and did not encounter
+the previous duplicate-name error. The public dashboard returned HTTP 200.
+Neither live attempt needed the delayed retry, so that recovery branch has only
+been checked offline. These results do not guarantee GitHub service availability.
