@@ -9,6 +9,11 @@ on:
     paths: [jobs_bot/dashboard.py, jobs_bot/dashboard.html, .github/workflows/dashboard.yml, config.toml]
 permissions:
   contents: read
+env:
+  # Rerunning a job retains earlier uploads. Never select them by a shared name.
+  PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+  PAGES_RETRY_DELAY_SECONDS: '30'
+  PAGES_DEPLOY_TIMEOUT_MS: '240000'
 concurrency:
   group: history-dashboard
   cancel-in-progress: false
@@ -16,14 +21,14 @@ jobs:
   publish:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     permissions:
       contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outcome == 'success' && steps.deploy.outputs.page_url || steps.deploy_retry.outcome == 'success' && steps.deploy_retry.outputs.page_url || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +41,35 @@ jobs:
         run: python -m jobs_bot.dashboard --repository "$GITHUB_REPOSITORY" --output "$RUNNER_TEMP/dashboard"
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: ${{ runner.temp }}/dashboard
       - id: deploy
+        name: Publish uploaded dashboard
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+          timeout: ${{ env.PAGES_DEPLOY_TIMEOUT_MS }}
+      # Retry the official artifact reader, not a different REST listing service.
+      # A retry may also repeat deployment creation; this only publishes static files.
+      - name: Wait before one deployment retry
+        if: ${{ !cancelled() && steps.deploy.outcome == 'failure' }}
+        run: sleep "$PAGES_RETRY_DELAY_SECONDS"
+      - id: deploy_retry
+        name: Retry publishing the same dashboard
+        if: ${{ !cancelled() && steps.deploy.outcome == 'failure' }}
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+          timeout: ${{ env.PAGES_DEPLOY_TIMEOUT_MS }}
+      - name: Report publication outcome
+        if: always()
+        env:
+          FIRST_OUTCOME: ${{ steps.deploy.outcome }}
+          RETRY_OUTCOME: ${{ steps.deploy_retry.outcome }}
+        run: |
+          printf '## Dashboard publication\n\nInitial deployment: %s. Retry: %s.\n' "$FIRST_OUTCOME" "$RETRY_OUTCOME" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$FIRST_OUTCOME" != success ] && [ "$RETRY_OUTCOME" != success ]; then
+            echo '::error::Dashboard was not published. See the failed upload or deployment step.'
+            exit 1
+          fi

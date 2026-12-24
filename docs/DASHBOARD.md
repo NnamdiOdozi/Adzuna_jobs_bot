@@ -72,7 +72,22 @@ vacancies for 21 December. Browser appearance has not been visually verified.
 On 2026-12-23, two publications built and uploaded the site, but
 `deploy-pages@v4` reported zero artifacts while GitHub's REST API listed the
 uploaded `github-pages` artifact. A fresh retry reproduced the failure. Updating
-`upload-pages-artifact` and `deploy-pages` together to v5 resolved it in the next
-deployment (run 51340147192). The live site returned HTTP 200 and showed the
+`upload-pages-artifact` and `deploy-pages` together to v5 allowed the next
+deployment to succeed (run 51340147192). The live site returned HTTP 200 and showed the
 three-year experience setting and 23 December evidence. This establishes that
 the updated pair published successfully, not the exact underlying GitHub cause.
+
+On 2026-12-24, run 51439917728 showed the failure was not fully resolved.
+Its first attempt found no artifact immediately after upload. Rerunning the job
+then found two artifacts with the same name. Later REST listings confirmed the
+uploads existed, but do not establish why the deployment service missed them.
+
+Each publication now uploads under a name containing its run ID and attempt
+number, so reruns cannot select earlier uploads. If publication fails, the
+workflow waits 30 seconds and retries the official deployment action once,
+without uploading again. Each deployment has a four-minute limit within a
+12-minute job limit. The summary names both outcomes and the job fails if
+neither succeeds. The second attempt repeats the full deployment action, so
+it may repeat deployment creation if the first attempt failed after creation.
+The static dashboard can safely be published again; daily delivery is separate.
+Live verification results are recorded below when available.
