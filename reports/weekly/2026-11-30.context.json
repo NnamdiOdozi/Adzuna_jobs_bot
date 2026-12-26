@@ -1,0 +1,66 @@
+{
+  "context": {
+    "settings": {
+      "min_quote_chars": 40,
+      "max_initial_chars": 40000,
+      "max_lessons_chars": 6000,
+      "max_history_reviews": 6,
+      "max_history_chars": 6000,
+      "max_protected_cases": 12,
+      "max_case_summary_chars": 300,
+      "max_digest_entry_chars": 300,
+      "max_full_adverts": 12,
+      "max_retrieved_chars": 80000,
+      "max_advert_chars": 12000,
+      "lessons": "docs/WEEKLY_REVIEW_LESSONS.md",
+      "cases": "docs/weekly_review_cases.json",
+      "reviews_directory": "reports/weekly"
+    },
+    "monday": "2026-11-30",
+    "friday": "2026-12-04",
+    "initial_characters": 39928,
+    "candidate_total": 319,
+    "candidate_included": 210,
+    "candidate_omitted": 109,
+    "duplicates_collapsed": 0,
+    "prior_review_paths": [
+      "reports/weekly/2026-11-23.md"
+    ],
+    "prior_reviews_included": 1,
+    "prior_reviews_omitted": 0,
+    "missing_evidence": [],
+    "shortened_sections": [
+      "latest-week decision digest"
+    ],
+    "coverage": "limited",
+    "sha256": "24db2629bb666d400cf39b475a302bccdbd2682ff3a3286012b9140a69fecd35"
+  },
+  "retrieval": {
+    "characters": 60523,
+    "adverts": [
+      "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json#jsearch:R1RtaHFDd08yVk1XdzZnU0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXakUzY2pVMlIyMUZSbUp1VmpKMmVFSk1VVkJyY1hFNFRFNHlTRlYwZDJ0ek1uSndSV1YwTjNaMlFqVTJWREkxTmxSS0xXSkdiREEzZWkweVQwMWxkR3REZWpKbVdrRmxXa281VkRSRFpsSkxURGxQUTBJNE4yZElPSFZzWWtWRWJXMDVVVTVOUXpkYWExaGpiM05vU0c1d1RtRnFNM2R3YWxwMWQzUkRhakpsY2s5cmJrNFNGMHhTWjA1aExVUnVTVTVtZG5ObFRWQnlabnAwZDBGUkdpSkJTRTR3UlRkSWVVdGZOV3RRVlVrd016RlRNMDV2U25aV1FVRlBSMjlXTVMxMzo3MDE5MzBjMA",
+      "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json#jsearch:S2ZMRlI3bVRmYzQzT1d4NUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVkZpUm1GRFdqTlVRMUI2VDBkTWMycEJZVlJVTFhCRFFuQkJTRTFzYUVSMFJtbFhkSFpsWm1WZldETkdjRTVNY2xSaFFtMXZNME40WTJVeVNWTnJabkk1WjJWRE1FMDVabXcxYWtkRFNVdFJVRmQ0TmpaWlUyZHRlRzlXZGpkMFUwNVNZWGRsYjJSblJqRmlVVFEyVUhCNGVuVm9SRXRLVm0xVmNFUlpaR290YVdwME16Y1NGMDE0WjA1aFgya3dTRjlxWjNObFRWQXpjMGgzTWxGUkdpSkJTRTR3UlRkRkxVOUxla3hzYVVKdVdXdEZNblprU1hKaFJIVkJTRGxwTmpGMzo0NzA2MjM1MQ",
+      "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json#jsearch:Zm1BZ3NOLThTcFk5RFVFd0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVWxuYWs1V2VscHplbFZEV2tRMFl6RTBaWEZDWldGVFFXeDRaRjl4VkhoS1ZuSnFWVzlXV1V4V1JYQlRUMmhQWjJaVlNDMXBVa1pFTWxsR1pFUk9kSEpYZUdWTWVrcFlkMG90WW1KcWJIRmpia3hST0dFMmFGVTNVRkpIUjNCRU16bHFkbEU1VEdaSWMwdEpiV2g1VDNwcGNqQlZPRGRWZWxOR1VYWnBhRTVTVDE5SlJtNFNGMHhvWjA1aE9GTTNUbVJ4VkhObFRWQXlaWFZJTWxGckdpSkJTRTR3UlRkR1pXSmZaR1I0YVZwSlN6RXRhbUowVDJRMFIxY3RXVU5wVVVabjo2YjBkMzc2ZA",
+      "archive/2026-12-01_06-30-44_GMT/job-run-report/candidates.json#jsearch:dWpiVXJJX2ZfNWkyVEt4T0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXWFpGWWxnNVZYRkxTRmhXU1ZWaE4wTnJkV05KVDFaS015MWFVRFZ0TlVGeVFVeEZZVEZZZVZscVZXNVFSRzFwTjNCamNITlFWemcwY25wZk1qZFVSbDlQYVZCWk5GQllhMUpMU1dWSVJUVjFiRU5oUTNSRGNUaGpOamRYVlZkcWFEbHphMDFNU0hSb01IWTFibmQxTVY5Zk5IcGhORlJYY1ZONk5FdFNXblJUVlhSakxVd1NGMjR5YTA5aE56Tm5RemRRZG5samExQnVUamR3ZDFGUkdpSkJTRTR3UlRkR2FEaDBkR1pKYUc1d1lsOHRlbXByUm01aVREbEZlRzQxYjJWUjo5ZDE0YzVlYw",
+      "archive/2026-11-30_06-30-44_GMT/job-run-report/candidates.json#jsearch:NzNwNklWNTZGb24wcXE2LUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXblJoWW1vMmJYUlpXRUl5TVZZeloxZHNWRWx4TVUxM09VbHRSSE00Vkd0MVNXUk9aMnR0U3pGMVVEbE5ORkZuYnpkYVdGcEpUWFF6VmxoNVgxOTZUVlZSYWtoUFluRnZOVlEwUVY5dVJHeHVTRTlKVldKUE5uWlhOa3BqVTFGc1IzSmFiekoyYmtkaGNrc3pWMVpQYVhoelNrNUlSMjVLZFZwQmJFaEdTVzV2WlRNMU9Hb1NGMGhTWjA1aE5DMHpSRTVNVW10UVNWQjJjMWRsTkVGdkdpSkJTRTR3UlRkSWNWZEdWbGhOUVVVM04ybFlWV1ZCYUVob2RVRjJZVTR5U1Y5MzpmYTA0MThhNA",
+      "archive/2026-12-01_06-30-44_GMT/job-run-report/candidates.json#jsearch:Ym5TR2hvamd6ZkxLM3I3MkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa3RuYTE5NWVIVkRXRzB4TWtKVFFVdFlNVEZKTWpWQ05FdzVlVU56U25sdlRVbFlRbmRMTlRCU1YwUm9RbUV5UnpCVGFFNXRVUzA0YjIxcFdGTm1ORkJTWWxneFdVZFRWRlZ4U1ZBNVRWTTVhR2RrY0dkU0xWcFFRVXA2V1Mxb04zcDRkR1JYTWxkbFRXOWhlR0ZXYVRsUFkxcDFPRlJSVm1oc1gyY3dTbU4wTmtWWVRGTVNGMjR5YTA5aE5XSmlUVXBFU1dkTVVWQnpTVFpxZDBGakdpSkJTRTR3UlRkSWRtWXhSSFZwVDJsM09IVjJWbEJ5WjBGamFEZEhUR1JQVUZwQjplZDIzY2QzNQ",
+      "archive/2026-12-01_06-30-44_GMT/job-run-report/candidates.json#jsearch:ZlIwcVVpRFQ1Wm1qVlRlN0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa1I0UlY4eU1rTlhVRnBaTUMxcVVXRmZlWGhKY1ZZeFdsaG9TazVvV2kxa05HcHBNbWRaWlVOSWEyRm1TbEF3VFROTGFGRnBjR000ZVVWZmFIZFhNVWRtY0dGWlgwaERUbkE0YkdsVlpHVmllVlZuZHpsUVJUZHJXRm94WW1kZmFUWnZYM1V3U0dsZldtbG1VVEpETFdZNE1VcHNXRlZxYm5Nd05WWmFTbDl0YWpoVVZEa1NGMjV0YTA5aE5reHFSbGwyZUhsamExQnpMVzVYTkZGckdpSkJTRTR3UlRkR01HVlhWRzFRYzFVelJsYzJZalJPYjFKbFZVbEdVekJSZFc5QjowNDE0NjFmYg",
+      "archive/2026-12-01_06-30-44_GMT/job-run-report/candidates.json#jsearch:dFN5Y0Z1TnlTdzdKRkt3U0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbEJWU2sxV1dXeGpha0pJTmpSblZrOXdOVUpXUlVsS09HNXpOVnB3UTFkNVVHdHZSMjVMU1dwQldtczVabXhSVERJNVkxZERkVTlXZVZoeFZYRlpSRUpwTURobWMxWlFOVmRzYmxkbk5ITTVPRWxCU2t3MlMyOXlTemQyZHpCTFVtWTJUamt0UjNGbFptVmhVRzE2YVRBNFdHTm1WMXBxWVROYVJUQjJXVVZPYUhCaWFDMFNGMjR5YTA5aE56Tm5RemRRZG5samExQnVUamR3ZDFGUkdpSkJTRTR3UlRkR2JWcGxWVWxtWkdwbk9URk5TRTR4U3pKZldXcElWMU5ZYUdoMzowMzQ5MDVlYQ"
+    ],
+    "calls": 8,
+    "denied": 0
+  },
+  "reading": {
+    "bundle_sha256": "24db2629bb666d400cf39b475a302bccdbd2682ff3a3286012b9140a69fecd35",
+    "sources": {
+      "docs/WEEKLY_REVIEW_LESSONS.md": {
+        "quote": "Missing evidence\nmeans a limited review, not proof that there are no problems.",
+        "application": "One uncertain sales-type vacancy (C019) is not a material demonstrated error, so no change is proposed or edited."
+      },
+      "reports/weekly/2026-11-23.md": {
+        "quote": "have the ranker resolve actual work location from the substantive advert before trusting provider metadata",
+        "application": "The earlier Jersey and predicted-salary proposals are already accepted in lessons and present in current prompts; they are not rediscovered as new findings."
+      }
+    }
+  }
+}
