@@ -1,5 +1,10 @@
 # Open work
 
+- 2026-12-27 — Source: runner-cost review. Keep the weekly workflow on its current
+  runners until one review with the new operational evidence succeeds. Reconsider
+  Slim for preparation/verification/publication only then; no runner-cost savings
+  apply in this public repository. Daily delivery and main agent runners stay unchanged.
+
 - 2026-12-23 — Source: requested temporary Cloudflare holiday schedules. Live:
   daily trigger is Monday/Tuesday; Saturday trigger was already absent. Open:
   restore Saturday cron on 2026-12-27 for the 2027-01-02 review, then restore
