@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:14.621065+00:00",
+      "level": "INFO",
+      "event": "delivery_receipt",
+      "state": "written"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:14.622628+00:00",
+      "level": "INFO",
+      "event": "jsearch_request",
+      "state": "ready->requested",
+      "attempt": 1,
+      "pages": 8
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:51.374233+00:00",
+      "level": "INFO",
+      "event": "jsearch_request",
+      "state": "requested->received",
+      "jobs": 68,
+      "pages": 8,
+      "returned": 68,
+      "rejected": 0
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:51.391330+00:00",
+      "level": "INFO",
+      "event": "snapshot",
+      "state": "fetched->saved",
+      "jobs": 68
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:57.027024+00:00",
+      "level": "INFO",
+      "event": "exa",
+      "state": "requested->completed",
+      "pages": 51
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:57.044150+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 1,
+      "questions": 20,
+      "request_bytes": 137416,
+      "description_characters": 36586
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:57.237262+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 2,
+      "questions": 20,
+      "request_bytes": 138704,
+      "description_characters": 36968
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:57.406016+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 3,
+      "questions": 20,
+      "request_bytes": 145956,
+      "description_characters": 40727
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:57.638019+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 4,
+      "questions": 20,
+      "request_bytes": 157196,
+      "description_characters": 45592
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:57.823761+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 5,
+      "questions": 20,
+      "request_bytes": 135286,
+      "description_characters": 35264
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:57.986609+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 6,
+      "questions": 2,
+      "request_bytes": 21008,
+      "description_characters": 5696
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:58.086869+00:00",
+      "level": "INFO",
+      "event": "ranking_receipt",
+      "state": "assessed->saved"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:58.087005+00:00",
+      "level": "INFO",
+      "event": "ranking",
+      "state": "candidates->assessed"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:58.087106+00:00",
+      "level": "INFO",
+      "event": "shortlist",
+      "fetched": 68,
+      "selected": 11,
+      "history_keys": 1284
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:58.186755+00:00",
+      "level": "INFO",
+      "event": "run_report",
+      "state": "updated"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:58.187443+00:00",
+      "level": "INFO",
+      "event": "delivery_receipt",
+      "state": "written"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:59.344293+00:00",
+      "level": "INFO",
+      "event": "email",
+      "state": "pending->accepted",
+      "recipients": 2
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:59.378451+00:00",
+      "level": "INFO",
+      "event": "run_report",
+      "state": "updated"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:59.379176+00:00",
+      "level": "INFO",
+      "event": "delivery_receipt",
+      "state": "written"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:59.381694+00:00",
+      "level": "INFO",
+      "event": "delivery",
+      "state": "unsent->saved"
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:59.382026+00:00",
+      "level": "INFO",
+      "event": "history",
+      "state": "loaded->saved",
+      "keys": 1306
+    },
+    {
+      "phase": "search",
+      "at": "2026-12-29T06:31:59.416149+00:00",
+      "level": "INFO",
+      "event": "run_report",
+      "state": "updated"
+    },
+    {
+      "phase": "history_persist",
+      "at": "2026-12-29T06:32:06.680278+00:00",
+      "level": "INFO",
+      "event": "delivery_history",
+      "state": "local->published",
+      "attempt": 1
+    }
+  ],
+  "steps": [
+    {
+      "phase": "code_gate",
+      "status": "completed",
+      "started_at": "2026-12-29T06:31:12.062080+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-29T06:31:12.750533+00:00"
+    },
+    {
+      "phase": "recovery",
+      "status": "completed",
+      "started_at": "2026-12-29T06:31:12.840398+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-29T06:31:14.121725+00:00"
+    },
+    {
+      "phase": "recovery_persist",
+      "status": "completed",
+      "started_at": "2026-12-29T06:31:14.178764+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-29T06:31:14.417715+00:00"
+    },
+    {
+      "phase": "search",
+      "status": "completed",
+      "started_at": "2026-12-29T06:31:14.491012+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-29T06:31:59.431489+00:00"
+    },
+    {
+      "phase": "history_persist",
+      "status": "completed",
+      "started_at": "2026-12-29T06:32:05.388210+00:00",
+      "returncode": 0,
+      "finished_at": "2026-12-29T06:32:06.692094+00:00"
+    }
+  ],
+  "discarded_events": 0
+}
