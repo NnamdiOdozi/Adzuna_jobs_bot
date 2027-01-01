@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:08.337321+00:00",
+      "level": "INFO",
+      "event": "delivery_receipt",
+      "state": "written"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:08.339075+00:00",
+      "level": "INFO",
+      "event": "jsearch_request",
+      "state": "ready->requested",
+      "attempt": 1,
+      "pages": 8
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:14.001285+00:00",
+      "level": "INFO",
+      "event": "jsearch_request",
+      "state": "requested->received",
+      "jobs": 53,
+      "pages": 8,
+      "returned": 53,
+      "rejected": 0
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:14.017821+00:00",
+      "level": "INFO",
+      "event": "snapshot",
+      "state": "fetched->saved",
+      "jobs": 53
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:17.468090+00:00",
+      "level": "INFO",
+      "event": "exa",
+      "state": "requested->completed",
+      "pages": 46
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:17.482213+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 1,
+      "questions": 20,
+      "request_bytes": 179750,
+      "description_characters": 56898
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:17.710936+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 2,
+      "questions": 20,
+      "request_bytes": 140050,
+      "description_characters": 37197
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:17.871375+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 3,
+      "questions": 20,
+      "request_bytes": 187706,
+      "description_characters": 60831
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:18.090922+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 4,
+      "questions": 20,
+      "request_bytes": 162516,
+      "description_characters": 48238
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:18.254999+00:00",
+      "level": "INFO",
+      "event": "jev_request",
+      "state": "ready->requested",
+      "batch": 5,
+      "questions": 12,
+      "request_bytes": 122362,
+      "description_characters": 40122
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:18.450691+00:00",
+      "level": "INFO",
+      "event": "ranking_receipt",
+      "state": "assessed->saved"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:18.450802+00:00",
+      "level": "INFO",
+      "event": "ranking",
+      "state": "candidates->assessed"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:18.450902+00:00",
+      "level": "INFO",
+      "event": "shortlist",
+      "fetched": 53,
+      "selected": 5,
+      "history_keys": 1340
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:18.540934+00:00",
+      "level": "INFO",
+      "event": "run_report",
+      "state": "updated"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:18.541358+00:00",
+      "level": "INFO",
+      "event": "delivery_receipt",
+      "state": "written"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:19.507812+00:00",
+      "level": "INFO",
+      "event": "email",
+      "state": "pending->accepted",
+      "recipients": 2
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:19.544220+00:00",
+      "level": "INFO",
+      "event": "run_report",
+      "state": "updated"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:19.545007+00:00",
+      "level": "INFO",
+      "event": "delivery_receipt",
+      "state": "written"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:19.547648+00:00",
+      "level": "INFO",
+      "event": "delivery",
+      "state": "unsent->saved"
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:19.548338+00:00",
+      "level": "INFO",
+      "event": "history",
+      "state": "loaded->saved",
+      "keys": 1350
+    },
+    {
+      "phase": "search",
+      "at": "2027-01-01T06:31:19.584179+00:00",
+      "level": "INFO",
+      "event": "run_report",
+      "state": "updated"
+    },
+    {
+      "phase": "history_persist",
+      "at": "2027-01-01T06:31:24.857246+00:00",
+      "level": "INFO",
+      "event": "delivery_history",
+      "state": "local->published",
+      "attempt": 1
+    }
+  ],
+  "steps": [
+    {
+      "phase": "code_gate",
+      "status": "completed",
+      "started_at": "2027-01-01T06:31:06.244069+00:00",
+      "returncode": 0,
+      "finished_at": "2027-01-01T06:31:06.674865+00:00"
+    },
+    {
+      "phase": "recovery",
+      "status": "completed",
+      "started_at": "2027-01-01T06:31:06.769227+00:00",
+      "returncode": 0,
+      "finished_at": "2027-01-01T06:31:07.682138+00:00"
+    },
+    {
+      "phase": "recovery_persist",
+      "status": "completed",
+      "started_at": "2027-01-01T06:31:07.808671+00:00",
+      "returncode": 0,
+      "finished_at": "2027-01-01T06:31:08.094303+00:00"
+    },
+    {
+      "phase": "search",
+      "status": "completed",
+      "started_at": "2027-01-01T06:31:08.213373+00:00",
+      "returncode": 0,
+      "finished_at": "2027-01-01T06:31:19.599501+00:00"
+    },
+    {
+      "phase": "history_persist",
+      "status": "completed",
+      "started_at": "2027-01-01T06:31:22.888860+00:00",
+      "returncode": 0,
+      "finished_at": "2027-01-01T06:31:24.868875+00:00"
+    }
+  ],
+  "discarded_events": 0
+}
