@@ -275,7 +275,7 @@ class WeeklyReviewTests(unittest.TestCase):
             self.assertEqual(extra["errors"], [])
             self.assertIn("reason", " ".join(extra["warnings"]))
             rendered = markdown(result)
-            self.assertIn("5/5", rendered)
+            self.assertIn("5 of 5", rendered)
             self.assertIn("earlier bulletin", rendered)
             # The exception must not conceal a corrupted empty record.
             (later / "job-run-report/candidates.json").write_text("[{}]")

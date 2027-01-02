@@ -217,6 +217,14 @@ always state what the daily run decided. Write Jev's labels in words: "strong
 fit", "possible fit", "unlikely fit", "not enough information". Write your own
 verdicts in words too: "looks right", "possible mistake", "not enough evidence". Copy
 quotations, titles, IDs, file paths, configuration keys and numbers exactly.
+Call the owner "you" and the candidate "she"; never ask the owner about "your"
+right to work or study. Refer to yourself as "I", never "we" or "us". Always
+name which system acted: Jev (the daily ranking), Python (screening, pay checks
+and repeat checks) or you (Copilot, this review). Do not use internal terms
+such as reader, refused, deep advert, bundle, follow-up budget, Python facts,
+step names or return codes; say in ordinary words what happened and whether it
+matters. Before each section, ask what the owner will be puzzled by, and answer
+it in one sentence.
 
 The first line must be exactly `Material findings: yes` or `Material findings: no`.
 Python prints the counts and the reading guide after your review, so do not
@@ -225,14 +233,14 @@ keep its structure and labels and replace the {placeholders}.
 
 ```
 ## Review summary
-- Checked: {listings} listings ({light} light, {deep} deep).
+- Checked: {listings} listings ({deep} read in full, {light} judged from a summary).
 - Not checked: {a required check that could not be done, and why; or "nothing required was missed"}. Unused optional web lookups are not a gap.
 - Main concern: {the most important doubt, or "none"}.
 - Outcome: Material findings {yes|no}, because {reason}.
 
 ## Recommendations
 1. **{Decision for you|Watch example to add|Change a saved example|Unresolved evidence|Code or policy change}:** {C refs} "{title}"
-   - Daily decision: Jev said "{strong fit|possible fit|unlikely fit|not enough information}" on {date}; {sent in that day's email | not sent, because {reason}}. For several listings, give one line each.
+   - Daily decision: Jev said "{strong fit|possible fit|unlikely fit|not enough information}" on {date}; {sent in that day's email | not sent, because only strong and possible fits are emailed | not sent although a {strong|possible} fit, because {the daily limit was full | pay was above the cap | another reason}}. For several listings, give one line each.
    - What happened: {which listings, employers, days and locations; what the bot did with them}.
    - Why it matters: {the practical effect on her job search or on the bot's reliability}.
    - Recommendation: {the action, or the exact question only you can answer}.
@@ -242,30 +250,35 @@ keep its structure and labels and replace the {placeholders}.
 ## Unassessed vacancies
 
 ## Operational errors and recovery
-- {run/evidence path}: {what failed or was retried, whether it recovered, and what needs investigation}.
-- {which runs lack operational evidence, or "All available run logs were reviewed"}.
+{If every day ran cleanly: one sentence, such as "All five daily runs finished without errors or retries." Otherwise one line per affected day: the date, what failed or was retried in ordinary words, whether it recovered, and what needs investigating.}
 
 ## Checks and observations
-I read {deep} adverts in full: {n} of Jev's closest calls, {n} random checks, {n} salary close calls, {n} with missing advert text and {n} title-rule removals. I judged the other {light} from one-line summaries.
-Result: {n} decisions look right, {n} look like possible mistakes and {n} lack enough evidence. The list below shows only the {n} possible mistakes and {n} with too little evidence; the rest are in verdicts.json.
+I read {deep} adverts in full, chosen by Python: {n} of Jev's closest calls, {n} random checks, {n} salary close calls, {n} with missing advert text and {n} removed by a title rule. I judged the other {light} from one-line summaries.
+Result: {n} of Jev's decisions look right, {n} look like possible mistakes and {n} lack enough evidence. Below are only the possible mistakes and those lacking evidence, because they may need action; the rest are in verdicts.json.
 
 ### Possible mistakes ({n})
-- {C ref} "{title}", {employer}, {location}. Picked because: {closest call|random check|salary close call|missing advert text|title-rule removal|summary only}. Jev said "{label in words}"; {sent | not sent}. Question: {question} Evidence: "{exact wording}" ([evidence]({relative path from reports/weekly/})). {conclusion}
+**{C ref} "{title}"**, {employer}, {location}
+- How checked: {read in full as a closest call|read in full as a random check|read in full as a salary close call|read in full because advert text was missing|read in full after a title-rule removal|judged from a summary}
+- Jev said: "{label in words}"; {sent | not sent}
+- Question: {question}
+- Evidence: "{exact wording}" ([evidence]({relative path from reports/weekly/}))
+- Conclusion: {conclusion}
 
 ### Not enough evidence ({n})
-- {same line format}
+{same block format}
 
 ## Protected and watch examples
-P stands for past case. Protected and watch examples share one numbering, and a number never changes when a watch example is promoted.
+P stands for past case. Protected and watch examples share one numbering, and a number never changes when a watch example is promoted. "No similar job this week" means nothing this week could test or affect that example.
 
 ### Protected: the owner has settled the right decision ({n})
-- {P ref} "{title}": {touched by C refs | not touched this week}. {any effect on a recommendation, or "No effect."}
+- {P ref} "{title}": {no similar job this week | similar to {C refs}: {whether the daily decision agreed with the expected decision}}.
 
 ### Watch: the right decision is still open ({n})
 - {same line format}
 
-## Exa lookups
-- Fresh lookups: {n} of {limit}.
+## Live web page checks (Exa)
+I fetch the current web page only when the saved advert text cannot answer a specific question. {limit} checks are allowed; this is a cap, not a target.
+- Checks used: {n} of {limit}.
 - {C ref}: {question} Result: {what the page showed | unavailable}.
 - None needed, because {reason}.
 
@@ -290,15 +303,22 @@ P stands for past case. Protected and watch examples share one numbering, and a 
   the protected examples it could affect (pass their P references to the
   reader), compare it with the accepted lessons, and state which examples you
   read. One bad week does not justify a blanket rule.
-- **Unassessed vacancies:** explain each reason in the Python facts in plain
-  words. `role_title` = the title contained the quoted excluded word.
+  When a daily decision conflicts with a protected example, say which system
+  decided (usually Jev), what it decided, what the example expects, and
+  whether the daily run came before the example's "saved" date; a run before
+  that date used older rules, so the conflict is expected, not a new failure.
+  Do not label a problem already fixed as Unresolved evidence; say what fixed
+  it and when, or leave it out.
+- **Unassessed vacancies:** start with one sentence saying these jobs were
+  never sent to Jev, and why that is normal. Give each reason in plain words,
+  never as a code. `role_title` = the title contained the quoted excluded word.
   `above_salary_cap` = comparable annual pay exceeded the cap.
   `already_emailed` = an earlier email sent it. `duplicate_in_run` = another
   listing of the same vacancy was kept. Other `prepare` reasons = a malformed
   record. `not_recorded` is expected for runs in `runs_without_skip_reasons`.
   Report every "unexplained" entry as a pipeline gap.
 - **Checks and observations:** list only `possible_mistake` and
-  `insufficient_evidence`, using the template line; `supported` verdicts stay
+  `insufficient_evidence`, using the template block; `supported` verdicts stay
   in verdicts.json.
 - **Exa lookups:** one line per fresh lookup, or the "None needed" line.
 - **Prior reviews and lessons:** say which earlier recommendations are already

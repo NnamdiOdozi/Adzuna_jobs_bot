@@ -289,13 +289,21 @@ def _evidence_problem(error):
     )
 
 
+# Plain-English outcome for each saved daily run state.
+_STATE_WORDS = {
+    "accepted_history_saved": "Gmail accepted the email and the sent-job history was saved",
+    "skipped_already_sent": "Skipped: that day's email had already been sent",
+    "skipped_non_send_day": "Skipped: not a sending day",
+}
+
+
 def markdown(inventory):
     """Render a deterministic inventory that cannot be hidden by model output."""
     lines = [
         f"# Weekly review: {inventory['monday']} to {inventory['friday']}",
         "",
-        "**Evidence status: "
-        + ("complete**" if inventory["complete"] else "review incomplete**"),
+        "**Evidence: "
+        + ("complete.**" if inventory["complete"] else "review incomplete.**"),
         "",
     ]
     saved_days = sum(
@@ -308,9 +316,9 @@ def markdown(inventory):
     )
     lines.extend(
         [
-            f"Saved accepted bulletins: {saved_days}/5 weekdays. "
-            "Fetched means returned by a job API; assessed means given a ranking "
-            "decision; selected means included in the prepared email.",
+            f"Daily emails saved: {saved_days} of 5 weekdays. Python checked that "
+            "each day's files exist and are intact; it does not judge the jobs. "
+            "Copilot's review follows.",
             "",
         ]
     )
@@ -333,8 +341,7 @@ def markdown(inventory):
     else:
         lines.extend(
             [
-                "All expected saved evidence passed the file checks. "
-                "This does not mean every job was examined in depth.",
+                "Every expected file passed these checks.",
                 "",
             ]
         )
@@ -350,12 +357,12 @@ def markdown(inventory):
             manifest = run.get("manifest") or {}
             lines.append(
                 f"- [{run['directory']}](../../{run['directory']}/): "
-                f"run {manifest.get('source_run_id', 'unknown')}, "
-                f"conclusion {manifest.get('conclusion', 'unknown')}, "
-                f"mode {report.get('mode', 'unknown')}, "
-                f"delivery {report.get('state', 'unknown')}; "
-                f"fetched / assessed / selected: {report.get('fetched', '?')} / "
-                f"{report.get('assessed', '?')} / {report.get('selected', '?')}."
+                f"GitHub run {manifest.get('source_run_id', 'unknown')} "
+                f"({manifest.get('conclusion', 'unknown')}). "
+                f"{_STATE_WORDS.get(report.get('state'), f"Outcome code {report.get('state', 'unknown')}")}. "
+                f"Jobs found {report.get('fetched', '?')}, judged by Jev "
+                f"{report.get('assessed', '?')}, emailed {report.get('selected', '?')}."
+                + (" Test run: no real email." if report.get("mode") == "test" else "")
             )
             state = report.get("state")
             if state == "skipped_already_sent":
@@ -375,9 +382,9 @@ def markdown(inventory):
         lines.append("")
     lines.extend(
         [
-            "Attempts are listed separately, not counted as separate daily bulletins. "
-            "Gmail acceptance does not prove inbox delivery. This inventory covers "
-            "saved archives only; it cannot establish that no runs were unarchived.",
+            "A day with several attempts lists each one but still counts as one "
+            "daily email. Gmail accepting an email does not prove it reached the "
+            "inbox. This list covers saved evidence only.",
             "",
         ]
     )

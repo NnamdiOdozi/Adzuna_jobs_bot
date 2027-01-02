@@ -27,8 +27,26 @@ def _load(path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
-def _counts(mapping):
-    return ", ".join(f"{name} {count}" for name, count in mapping.items()) or "none"
+# Plain words for codes that appear in the saved facts.
+_TEXT_SOURCE = {
+    "enriched": "fuller web page (fetched by Exa)",
+    "none": "search listing only (no fetch tried)",
+    "original_longer": "search listing (longer than the web page)",
+    "unavailable": "search listing only (web page unavailable)",
+}
+_UNASSESSED = {
+    "already_emailed": "already emailed earlier",
+    "duplicate_in_run": "repeat listing on the same day",
+    "role_title": "excluded word in the title",
+    "above_salary_cap": "pay above the cap",
+}
+
+
+def _words(mapping, names):
+    """Render code counts as plain phrases, keeping any unknown code visible."""
+    return ", ".join(
+        f"{names.get(name, name)} {count}" for name, count in mapping.items()
+    ) or "none"
 
 
 def _audited_verdicts(directory):
@@ -71,22 +89,29 @@ def review_context(directory, guide):
     )
     limit = context["settings"]["max_retrieved_chars"]
     lines = [
-        "## Review context",
+        "## Counts behind this review",
         "",
-        f"- Daily run evidence: {evidence}.",
-        f"- Vacancies: {context['candidate_total']}, grouped into "
-        f"{context.get('distinct_adverts', '?')} distinct listings.",
-        f"- Verdicts written: deep {tiers['deep_done']}/{tiers['deep_total']}, "
-        f"light {tiers['light_done']}/{tiers['light_total']}. "
-        f"Missing: {', '.join(tiers['missing']) or 'none'}.",
-        f"- Full adverts read: {len(usage.get('deep_adverts', []))} deep; "
-        f"{len(usage.get('adverts', []))} follow-up, using "
-        f"{usage.get('characters', 0)} of {limit} follow-up characters.",
-        f"- Saved advert text by Exa status: {_counts(facts.get('exa_status', {}))}.",
-        "- Unassessed vacancies by reason: "
-        f"{_counts(facts.get('unassessed_by_reason', {}))}.",
-        f"- Runs saved before skip reasons were recorded: {len(unrecorded)}.",
-        f"- Fresh webpage checks: {len(web['attempts'])}.",
+        "Python wrote this section from saved files, so the counts are exact.",
+        "",
+        f"- Daily evidence: {evidence}.",
+        f"- Job listings: {context['candidate_total']}, which are "
+        f"{context.get('distinct_adverts', '?')} distinct adverts once repeats "
+        "are grouped.",
+        f"- Copilot verdicts written: read in full {tiers['deep_done']} of "
+        f"{tiers['deep_total']}, judged from a summary {tiers['light_done']} of "
+        f"{tiers['light_total']}. Missing: {', '.join(tiers['missing']) or 'none'}.",
+        f"- Extra full adverts Copilot read: {len(usage.get('adverts', []))}, "
+        f"using {usage.get('characters', 0)} of the {limit} characters allowed.",
+        "- Where each day's advert text came from: "
+        f"{_words(facts.get('exa_status', {}), _TEXT_SOURCE)}.",
+        "- Jobs never judged by Jev, by reason: "
+        f"{_words(facts.get('unassessed_by_reason', {}), _UNASSESSED)}.",
+        *(
+            [f"- Runs saved before skip reasons were recorded: {len(unrecorded)}."]
+            if unrecorded
+            else []
+        ),
+        f"- Live web page checks by Copilot: {len(web['attempts'])}.",
         "- These counts show what was read. They do not show that each "
         "judgement is right.",
         "",

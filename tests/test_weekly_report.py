@@ -100,11 +100,11 @@ class WeeklyReportTests(unittest.TestCase):
             # Phone order: title and status, review, then inventory and guide.
             self.assertLess(text.index("Status"), text.index("Material"))
             self.assertLess(text.index("Material"), text.index("## Evidence inventory"))
-            self.assertLess(text.index("## Evidence inventory"), text.index("## Review context"))
+            self.assertLess(text.index("## Evidence inventory"), text.index("## Counts behind this review"))
             self.assertLess(text.index("Material"), text.index("Protected example"))
-            self.assertIn("deep 1/1, light 0/1. Missing: C002.", text)
-            self.assertIn("enriched 2, none 1", text)
-            self.assertIn("role_title 1", text)
+            self.assertIn("read in full 1 of 1, judged from a summary 0 of 1. Missing: C002.", text)
+            self.assertIn("fuller web page (fetched by Exa) 2, search listing only (no fetch tried) 1", text)
+            self.assertIn("excluded word in the title 1", text)
             kept = json.loads(path.with_suffix(".context.json").read_text())
             self.assertEqual(kept["verdicts"]["C003"]["verdict"], "supported")
             audited = kept["verdicts"]["C003"]

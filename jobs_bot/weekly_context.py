@@ -245,7 +245,9 @@ def _protected(root, settings, missing):
         }
         summaries.append(
             _short(
-                f"{reference} [{case['status']}] {case['title']}: "
+                f"{reference} [{case['status']}"
+                + (f", saved {case['saved']}" if case.get("saved") else "")
+                + f"] {case['title']}: "
                 f"{case['expected_treatment']}",
                 settings["max_case_summary_chars"],
             )

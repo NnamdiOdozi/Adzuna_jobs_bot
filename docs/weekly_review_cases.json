@@ -71,7 +71,8 @@
       "status": "accepted",
       "expected_treatment": "Do not reject a graduate role because a job-listing site adds a requirement box, such as '10+ Years work experience', that contradicts the employer's own description. Trust the employer's text.",
       "evidence_path": "archive/2027-01-01_06-30-59_GMT/job-run-report/candidates.json",
-      "job_id": "jsearch:Q18yN19yT1pzak43OEtUaEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZWE0yV1RsWGRGOTBNeTE2U2xkd1N6SnhZa1JLUzFNMlJqTlNVMUJyZUY4NVYzSkxia2xCZGpka2NVZHVlVzVKZEZCVmJGUkNjbG8yV0VSMmRETllRV3RSYWw5SVJWbHpTemR1VnpWemMyTkJXSFZDWlZsV00wSkhhblE1TXpKWk1GUnlRMmR0TVhFM2RGTm5YMlZPYm1aeFNVMXRXVnBDVHpCS2RWWmhURW95ZWxjMldsUVNGMHhyWnpOaE5WaGlTMDlIYjNKMVJWQm9ORVJCTWtGbkdpSkJTRTR3UlRkR1NUVlBYMkpPYkRadE5qa3hjRXhOT1ZNNGFYSlhkVlJmWjB4Mzo0MTYxYmVmMw"
+      "job_id": "jsearch:Q18yN19yT1pzak43OEtUaEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZWE0yV1RsWGRGOTBNeTE2U2xkd1N6SnhZa1JLUzFNMlJqTlNVMUJyZUY4NVYzSkxia2xCZGpka2NVZHVlVzVKZEZCVmJGUkNjbG8yV0VSMmRETllRV3RSYWw5SVJWbHpTemR1VnpWemMyTkJXSFZDWlZsV00wSkhhblE1TXpKWk1GUnlRMmR0TVhFM2RGTm5YMlZPYm1aeFNVMXRXVnBDVHpCS2RWWmhURW95ZWxjMldsUVNGMHhyWnpOaE5WaGlTMDlIYjNKMVJWQm9ORVJCTWtGbkdpSkJTRTR3UlRkR1NUVlBYMkpPYkRadE5qa3hjRXhOT1ZNNGFYSlhkVlJmWjB4Mzo0MTYxYmVmMw",
+      "saved": "2027-01-02"
     },
     {
       "reference": "P10",
@@ -79,7 +80,8 @@
       "status": "watch",
       "expected_treatment": "NHS role accepting 'Working towards CCAB qualification or equivalent experience'. Do not reject for lacking CCAB when equivalent experience is accepted; with the owner's management-accounts assumption it may be a possible fit. Other essential requirements still need checking.",
       "evidence_path": "archive/2026-12-30_06-30-59_GMT/job-run-report/candidates.json",
-      "job_id": "jsearch:MHRramE3QU82eHpnUmpLb0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbmhzWkRBMVdXUXdNRFZGY1ZkT2R5MW9UbGd4TUdSUFExcDBha2RyU1d4VmRtTTVRMWhSUVhWbFJVYzFRMHRqWlZsdlN6QkVTVlJWVnpSM1VuYzFXVGxLTTNwMGRuUk1helJNV1VoU1N6Tm5SRUkyY1dzeloxUk9NV2xCTUdWbVluaHNUVmhJWDBGdU5VNUtORmx1UmxWbldrcHBPRk0wVkZoc2NVY3RiVVo0TkZkd1dEQVNGMDAyVlRCaExWOXdSRGxpZHpkTk9GQnBXVlJZYVVGUkdpSkJTRTR3UlRkSGREZHBVMVYwYWs1RlRHbElZWHAxVFcxdlYycE5jRVV3YkRCQjo2ODA1ZTQ5Yg"
+      "job_id": "jsearch:MHRramE3QU82eHpnUmpLb0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbmhzWkRBMVdXUXdNRFZGY1ZkT2R5MW9UbGd4TUdSUFExcDBha2RyU1d4VmRtTTVRMWhSUVhWbFJVYzFRMHRqWlZsdlN6QkVTVlJWVnpSM1VuYzFXVGxLTTNwMGRuUk1helJNV1VoU1N6Tm5SRUkyY1dzeloxUk9NV2xCTUdWbVluaHNUVmhJWDBGdU5VNUtORmx1UmxWbldrcHBPRk0wVkZoc2NVY3RiVVo0TkZkd1dEQVNGMDAyVlRCaExWOXdSRGxpZHpkTk9GQnBXVlJZYVVGUkdpSkJTRTR3UlRkSGREZHBVMVYwYWs1RlRHbElZWHAxVFcxdlYycE5jRVV3YkRCQjo2ODA1ZTQ5Yg",
+      "saved": "2027-01-02"
     }
   ]
 }
