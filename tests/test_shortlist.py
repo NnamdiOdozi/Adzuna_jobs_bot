@@ -407,6 +407,30 @@ class ShortlistTests(unittest.TestCase):
         selected = select_jobs(jobs, job_keys(sent), self.config)
         self.assertEqual([job["id"] for job in selected], ["junior", "trainee"])
 
+    def test_identical_advert_under_another_location_is_a_repeat(self):
+        """Suppress one advert relabelled by location, but keep distinct text."""
+        text = "Finance duties and requirements. " * 40
+        first = {**_job("first", "Graduate Finance Assistant"), "description": text}
+        moved = {
+            **first,
+            "id": "moved",
+            "location": {"display_name": "Surrey"},
+            "description": "Fetched page with navigation.",
+            "original_description": text,
+        }
+        other = {**moved, "id": "other", "original_description": text + "Treasury."}
+        self.assertEqual(select_jobs([first, moved], set(), self.config), [first])
+        self.assertEqual(select_jobs([moved], job_keys(first), self.config), [])
+        self.assertEqual(
+            select_jobs([other], job_keys(first), self.config),
+            [other],
+        )
+        short = {**first, "description": "Finance snippet."}
+        relabelled = {**short, "id": "short", "location": {"display_name": "Surrey"}}
+        self.assertEqual(
+            select_jobs([relabelled], job_keys(short), self.config), [relabelled]
+        )
+
     def test_shortlist_does_not_pad_with_excluded_roles(self):
         """Return one eligible vacancy when the other adverts are too senior."""
         junior = _job("junior", "Graduate Finance Analyst")

@@ -8,6 +8,7 @@ decisions. This module returns selections and keys; it neither calls external
 services nor writes the sent-job history or builds an email.
 """
 
+import hashlib
 import logging
 import math
 import re
@@ -112,13 +113,20 @@ def _matching_terms(title, terms):
     return [term for term in terms if f" {_normalise(term)} " in normalised]
 
 
+# Short provider snippets are too generic to prove two listings are one advert.
+_MIN_TEXT_KEY_CHARS = 1000
+# Below the ranking truncation limit, so stored and fetched copies hash alike.
+_TEXT_KEY_CHARS = 10000
+
+
 def job_keys(job):
-    """Identify a listing by source ID and employer/title/location.
+    """Identify a listing by source ID, role details and advert text.
 
     Parameters
     ----------
     job : dict
-        Normalized vacancy with an ID, employer, title and location.
+        Normalized vacancy with an ID, employer, title, location and optional
+        provider description.
 
     Returns
     -------
@@ -133,6 +141,13 @@ def job_keys(job):
     ]
     if all(parts):
         keys.add("role:" + "|".join(_normalise(part) for part in parts))
+    # Boards repost one advert under several locations. Prefer provider text,
+    # because fetched pages add navigation that differs between copies.
+    text = job.get("original_description") or job.get("description") or ""
+    text = _normalise(text[:_TEXT_KEY_CHARS])
+    if all(parts[:2]) and len(text) >= _MIN_TEXT_KEY_CHARS:
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        keys.add(f"text:{_normalise(parts[0])}|{_normalise(parts[1])}|{digest}")
     return keys
 
 
