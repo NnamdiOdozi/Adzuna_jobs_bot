@@ -256,7 +256,11 @@ Result: {n} decisions look right, {n} look like possible mistakes and {n} lack e
 - {same line format}
 
 ## Protected and watch examples
-- {P ref} ({accepted|watch}): {touched by C refs | not touched this week}. {any effect on a recommendation, or "No effect."}
+### Protected: the owner has settled the right decision ({n})
+- {P ref} "{title}": {touched by C refs | not touched this week}. {any effect on a recommendation, or "No effect."}
+
+### Watch: the right decision is still open ({n})
+- {same line format}
 
 ## Exa lookups
 - Fresh lookups: {n} of {limit}.
