@@ -14,8 +14,9 @@ max_case_summary_chars = 300
 max_digest_entry_chars = 700
 # Follow-up reads only: the deep tier (review.deep_sample_size adverts, each
 # capped at max_advert_chars) has its own allowance so it cannot starve these.
-max_full_adverts = 12
-max_retrieved_chars = 80000
+# Protected examples (P refs) are tallied separately and never count here.
+max_full_adverts = 20
+max_retrieved_chars = 130000
 max_advert_chars = 12000
 
 [review]

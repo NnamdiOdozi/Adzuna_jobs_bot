@@ -34,7 +34,7 @@ class WeeklyContextReadTests(unittest.TestCase):
         self.index = {
             "cases": {
                 key: {"id": value, "path": "archive/day/candidates.json"}
-                for key, value in (("C001", "a"), ("C002", "b"))
+                for key, value in (("C001", "a"), ("C002", "b"), ("P01", "b"))
             },
             "settings": {
                 "max_advert_chars": 20,
@@ -71,6 +71,17 @@ class WeeklyContextReadTests(unittest.TestCase):
         self.assertEqual(
             read_case(self.root, self.directory, "C001")["status"], "budget_exhausted"
         )
+
+    def test_protected_examples_are_read_after_follow_up_cap(self):
+        """A used-up follow-up allowance must not block a protected example."""
+        read_case(self.root, self.directory, "C001")
+        self.assertEqual(
+            read_case(self.root, self.directory, "C002")["status"], "budget_exhausted"
+        )
+        self.assertEqual(read_case(self.root, self.directory, "P01")["title"], "Analyst")
+        usage = json.loads((self.directory / "context_usage.json").read_text())
+        self.assertEqual(usage["protected_adverts"], ["P01"])
+        self.assertEqual(usage["adverts"], ["archive/day/candidates.json#a"])
 
     def test_parallel_calls_do_not_lose_charges(self):
         """Serialize accounting even when the agent starts concurrent tools."""

@@ -24,8 +24,8 @@ safe-outputs:
   report-missing-data: false
   noop:
     report-as-issue: false
-timeout-minutes: 12
-max-turns: 60
+timeout-minutes: 20
+max-turns: 80
 engine:
   id: copilot
   harness:
@@ -204,15 +204,23 @@ wording. Verification blocks publication if any is missing or wrong.
 
 ## review.md
 
-Write in the style of ASD-STE100 Simplified Technical English, for an actuary
-who uses code: active voice, one statement per sentence, under 20 words, and
-"because" or "thus" for each reason. Give each doubt its own sentence. Copy
+Write for the owner: an actuary who uses code, reads this on a phone and does
+not hold this week's context. Each recommendation must make sense on its own.
+Say what happened, why it matters to the candidate, what you recommend and
+what could go wrong. Use active voice and plain connected sentences of about
+25 words at most; give "because" for each reason and each doubt its own
+sentence. Use ASD-STE100 Simplified Technical English only for action lines.
+Explain any term that is not in the reading guide, such as a code function or
+a config key, in ordinary words. The owner does not remember C references or
+past decisions: name the employer and location beside each C reference, and
+always state what the daily run decided. Write Jev's labels in words: "strong
+fit", "possible fit", "unlikely fit", "not enough information". Copy
 quotations, titles, IDs, file paths, configuration keys and numbers exactly.
 
 The first line must be exactly `Material findings: yes` or `Material findings: no`.
-The published report already explains its terms and states Python's counts, so
-add no introductions. Use these sections in this order. Where a template is
-given, copy it exactly and replace only the {placeholders}.
+Python prints the counts and the reading guide after your review, so do not
+repeat them. Use these sections in this order. Where a template is given,
+keep its structure and labels and replace the {placeholders}.
 
 ```
 ## Review summary
@@ -222,8 +230,13 @@ given, copy it exactly and replace only the {placeholders}.
 - Outcome: Material findings {yes|no}, because {reason}.
 
 ## Recommendations
-1. **{Decision for you|Watch example to add|Unresolved evidence|Code or policy change}:** {C refs} "{title}". {question or proposed action}
-   Evidence: "{exact wording}". If acted on: {what would change}.
+1. **{Decision for you|Watch example to add|Unresolved evidence|Code or policy change}:** {C refs} "{title}"
+   - Daily decision: Jev said "{strong fit|possible fit|unlikely fit|not enough information}" on {date}; {sent in that day's email | not sent, because {reason}}. For several listings, give one line each.
+   - What happened: {which listings, employers, days and locations; what the bot did with them}.
+   - Why it matters: {the practical effect on her job search or on the bot's reliability}.
+   - Recommendation: {the action, or the exact question only you can answer}.
+   - If this is wrong: {what the change or answer could lose, and how likely that is}.
+   - Evidence: "{exact wording}".
 
 ## Unassessed vacancies
 
@@ -233,7 +246,7 @@ given, copy it exactly and replace only the {placeholders}.
 
 ## Checks and observations
 Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdicts: {counts}.
-- {C ref} "{title}" ({selection reason}): {verdict}. Question: {question} Evidence: "{exact wording}" ([evidence]({relative path from reports/weekly/})). {conclusion}
+- {C ref} "{title}", {employer}, {location} ({selection reason}): {verdict}. Jev said "{label in words}"; {sent | not sent}. Question: {question} Evidence: "{exact wording}" ([evidence]({relative path from reports/weekly/})). {conclusion}
 
 ## Protected and watch examples
 - {P ref} ({accepted|watch}): {touched by C refs | not touched this week}. {any effect on a recommendation, or "No effect."}
@@ -246,7 +259,9 @@ Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdic
 ## Prior reviews and lessons
 ```
 
-- **Recommendations:** always include, at most eight, most useful first.
+- **Recommendations:** always include, at most eight, most useful first. Give
+  each one about 80 to 150 words, so the owner understands it without
+  opening other sections. Merge recommendations about the same listings.
   Decision for you = a question only the owner can answer, such as whether a
   town is in the target area. Watch example to add = a real case worth
   monitoring, not an accepted expected decision or an automatic future task.

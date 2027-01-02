@@ -89,14 +89,19 @@ class WeeklyReportTests(unittest.TestCase):
             }
             for file_name, value in files.items():
                 (directory / file_name).write_text(json.dumps(value))
-            (directory / "inventory.md").write_text("# Inventory\n")
+            (directory / "inventory.md").write_text(
+                "# Inventory\n\nStatus\n\n## Evidence inventory\n\n- run\n"
+            )
             (directory / "review.md").write_text("Material findings: no\n")
             guide = Path(name) / "guide.md"
             guide.write_text("### How to read this report\n- **Protected example.**")
             path = compose(directory, guide, "2026-12-07", output)
             text = path.read_text()
-            self.assertLess(text.index("# Inventory"), text.index("## Review context"))
-            self.assertLess(text.index("Protected example"), text.index("Material"))
+            # Phone order: title and status, review, then inventory and guide.
+            self.assertLess(text.index("Status"), text.index("Material"))
+            self.assertLess(text.index("Material"), text.index("## Evidence inventory"))
+            self.assertLess(text.index("## Evidence inventory"), text.index("## Review context"))
+            self.assertLess(text.index("Material"), text.index("Protected example"))
             self.assertIn("deep 1/1, light 0/1. Missing: C002.", text)
             self.assertIn("enriched 2, none 1", text)
             self.assertIn("role_title 1", text)

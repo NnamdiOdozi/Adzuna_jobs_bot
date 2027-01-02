@@ -9,6 +9,7 @@ These limits constrain this reader, not Copilot's other repository tools.
 import argparse
 import fcntl
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -46,6 +47,8 @@ def read_case(root, directory, reference, deep=False):
     allowance, which Python bounds by choosing the list and capping each
     advert; ``max_retrieved_chars`` and ``max_full_adverts`` then remain free
     for follow-up reads instead of being consumed by the deep tier.
+    Protected examples (``P`` references) are tallied separately for the same
+    reason: the prompt requires reading them before proposing any change.
     """
     index, case, candidate = _load_case(root, directory, reference)
     if deep and reference not in index.get("investigation", {}):
@@ -76,6 +79,18 @@ def read_case(root, directory, reference, deep=False):
             if usage_path.exists()
             else {"characters": 0, "adverts": [], "calls": 0, "denied": 0}
         )
+        # Protected examples (P01, P02...) must be read before any proposed
+        # change, so they get their own tally and cannot be crowded out by
+        # follow-up reads. Their number is already capped by max_protected_cases.
+        if re.fullmatch(r"P\d+", reference) and not deep:
+            usage["protected_characters"] = usage.get(
+                "protected_characters", 0
+            ) + len(serialized)
+            usage["protected_adverts"] = sorted(
+                set(usage.get("protected_adverts", [])) | {reference}
+            )
+            usage_path.write_text(json.dumps(usage, indent=2) + "\n")
+            return payload
         if deep:
             usage["deep_characters"] = usage.get("deep_characters", 0) + len(serialized)
             usage["deep_adverts"] = sorted(

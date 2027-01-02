@@ -115,8 +115,13 @@ def compose(directory, guide_path, monday, output_directory):
     header, kept = review_context(directory, guide_path.read_text(encoding="utf-8"))
     output = output_directory / f"{monday}.md"
     output.parent.mkdir(parents=True, exist_ok=True)
+    # Recommendations come first for phone reading: title and evidence status,
+    # then Copilot's review, then the inventory, counts and reading guide.
+    title, marker, details = inventory.partition("## Evidence inventory")
     output.write_text(
-        inventory + "\n" + header + "\n" + review.strip() + "\n", encoding="utf-8"
+        title.rstrip() + "\n\n" + review.strip() + "\n\n"
+        + marker + details.rstrip() + "\n\n" + header,
+        encoding="utf-8",
     )
     output.with_suffix(".context.json").write_text(json.dumps(kept, indent=2) + "\n")
     return output

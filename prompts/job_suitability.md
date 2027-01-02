@@ -51,4 +51,4 @@ Graduate risk, resilience and control programmes are in scope alongside finance
 and accounting. London and the Home Counties are preferred; other UK locations
 can be possible fits if relocation is feasible. Prefer otherwise comparable local
 roles. Judge required skills against the supplied profile; do not invent Python,
-SQL or equivalent skills. A UK master's mark does not prove UCAS equivalence.
+SQL or equivalent skills. Use the profile's stated degree-class and UCAS assumption.
