@@ -256,6 +256,8 @@ Result: {n} decisions look right, {n} look like possible mistakes and {n} lack e
 - {same line format}
 
 ## Protected and watch examples
+P stands for past case. Protected and watch examples share one numbering, and a number never changes when a watch example is promoted.
+
 ### Protected: the owner has settled the right decision ({n})
 - {P ref} "{title}": {touched by C refs | not touched this week}. {any effect on a recommendation, or "No effect."}
 
