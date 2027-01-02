@@ -214,7 +214,8 @@ Explain any term that is not in the reading guide, such as a code function or
 a config key, in ordinary words. The owner does not remember C references or
 past decisions: name the employer and location beside each C reference, and
 always state what the daily run decided. Write Jev's labels in words: "strong
-fit", "possible fit", "unlikely fit", "not enough information". Copy
+fit", "possible fit", "unlikely fit", "not enough information". Write your own
+verdicts in words too: "looks right", "possible mistake", "not enough evidence". Copy
 quotations, titles, IDs, file paths, configuration keys and numbers exactly.
 
 The first line must be exactly `Material findings: yes` or `Material findings: no`.
@@ -225,12 +226,12 @@ keep its structure and labels and replace the {placeholders}.
 ```
 ## Review summary
 - Checked: {listings} listings ({light} light, {deep} deep).
-- Not checked: {what could not be checked}, because {why}.
+- Not checked: {a required check that could not be done, and why; or "nothing required was missed"}. Unused optional web lookups are not a gap.
 - Main concern: {the most important doubt, or "none"}.
 - Outcome: Material findings {yes|no}, because {reason}.
 
 ## Recommendations
-1. **{Decision for you|Watch example to add|Unresolved evidence|Code or policy change}:** {C refs} "{title}"
+1. **{Decision for you|Watch example to add|Change a saved example|Unresolved evidence|Code or policy change}:** {C refs} "{title}"
    - Daily decision: Jev said "{strong fit|possible fit|unlikely fit|not enough information}" on {date}; {sent in that day's email | not sent, because {reason}}. For several listings, give one line each.
    - What happened: {which listings, employers, days and locations; what the bot did with them}.
    - Why it matters: {the practical effect on her job search or on the bot's reliability}.
@@ -245,8 +246,14 @@ keep its structure and labels and replace the {placeholders}.
 - {which runs lack operational evidence, or "All available run logs were reviewed"}.
 
 ## Checks and observations
-Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdicts: {counts}.
-- {C ref} "{title}", {employer}, {location} ({selection reason}): {verdict}. Jev said "{label in words}"; {sent | not sent}. Question: {question} Evidence: "{exact wording}" ([evidence]({relative path from reports/weekly/})). {conclusion}
+I read {deep} adverts in full: {n} of Jev's closest calls, {n} random checks, {n} salary close calls, {n} with missing advert text and {n} title-rule removals. I judged the other {light} from one-line summaries.
+Result: {n} decisions look right, {n} look like possible mistakes and {n} lack enough evidence. The list below shows only the {n} possible mistakes and {n} with too little evidence; the rest are in verdicts.json.
+
+### Possible mistakes ({n})
+- {C ref} "{title}", {employer}, {location}. Picked because: {closest call|random check|salary close call|missing advert text|title-rule removal|summary only}. Jev said "{label in words}"; {sent | not sent}. Question: {question} Evidence: "{exact wording}" ([evidence]({relative path from reports/weekly/})). {conclusion}
+
+### Not enough evidence ({n})
+- {same line format}
 
 ## Protected and watch examples
 - {P ref} ({accepted|watch}): {touched by C refs | not touched this week}. {any effect on a recommendation, or "No effect."}
@@ -265,6 +272,8 @@ Deep sample: {counts by selection reason}. Deep verdicts: {counts}. Light verdic
   Decision for you = a question only the owner can answer, such as whether a
   town is in the target area. Watch example to add = a real case worth
   monitoring, not an accepted expected decision or an automatic future task.
+  Change a saved example = propose that the owner promote a watch example to
+  protected, or retire one that no longer teaches anything; give the reason.
   Read light `possible_mistake` adverts now using the remaining follow-up budget.
   If it is exhausted, use Unresolved evidence and name the exact saved source.
   Each weekly run covers a new week: do not promise to revisit a C-reference

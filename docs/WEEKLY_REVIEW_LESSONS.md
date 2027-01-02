@@ -1,18 +1,19 @@
 # Accepted lessons for weekly job reviews
 
-Updated 2026-12-23. This is the owner's record of agreed decisions. Earlier
+Updated 2027-01-02. This is the owner's record of agreed decisions. Earlier
 reviews contain proposals, not accepted rules. The reviewer may propose an
 amendment but cannot edit these lessons or silently accept its own suggestions.
 
 ## Candidate and suitable work
 
-Owner correction, 2026-12-23: UK master's in International Finance and Banking,
-completed in 2025, mark 82/100 with Dean's List recognition; bachelor's in Auditing
-(accounting-related). Three years' professional experience; still targeting
-junior roles. No STEM degree, Python or SQL skills. Not on a sandwich course or
-seeking a student placement year. ERP/accounting-system and contact-centre
-experience, undergraduate degree classification and UCAS equivalence are unknown.
-The master's mark alone does not establish those separate entry requirements.
+Owner facts, 2027-01-02: Portsmouth master's in International Finance and
+Banking (2025, 82/100, Dean's List); Hanoi Academy of Finance bachelor's in
+Auditing. Three years' experience; targets junior roles. No STEM degree, Python,
+SQL or UK A-levels. Assume a 2:1, 112 UCAS points and management accounts
+experience. Not studying ACCA/CIMA/ACA; open to funded study. 12-month
+fixed-term roles and client-finding work are acceptable. About two years in the
+UK: SC or higher vetting is unsuitable; baseline (BPSS) is not. Driving licence,
+ERP and contact-centre experience are unknown. UK roles only.
 She speaks English and Vietnamese; reject required other languages, not optional
 ones. Do not invent specialist insurance, legal or derivatives experience.
 
